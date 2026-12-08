@@ -4,7 +4,7 @@
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
 <title>Personally Travel — Your Mediterranean, planned by someone who's been</title>
-<meta name="description" content="Bespoke Mediterranean itineraries written from scratch by local planners across Greece, Italy, Spain, Croatia and Portugal."/>
+<meta name="description" content="Bespoke Mediterranean itineraries written from scratch by local planners across Greece, Italy, Spain, Croatia, Portugal, France, Turkey and Austria."/>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&family=DM+Sans:opsz,wght@9..40,300..700&family=Caveat:wght@500;600&display=swap" rel="stylesheet"/>
@@ -208,7 +208,7 @@ nav.open .nav-toggle span::after{transform:translateY(-7px) rotate(-45deg)}
 /* ── DESTINATIONS ── */
 .dest{padding:0 0 8rem}
 .dest-head{display:flex;justify-content:space-between;align-items:flex-end;gap:2rem;margin-bottom:3rem;flex-wrap:wrap}
-.dest-grid{display:grid;grid-template-columns:1.25fr 1fr 1fr;grid-template-rows:280px 280px;gap:1.1rem}
+.dest-grid{display:grid;grid-template-columns:1.25fr 1fr 1fr;grid-template-rows:280px 280px 280px;gap:1.1rem}
 .poster{position:relative;border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;padding:1.6rem;color:var(--white);isolation:isolate;transition:transform .3s}
 .poster:hover{transform:translateY(-4px)}
 .poster::before{content:'';position:absolute;inset:0;z-index:-1;transition:transform .6s ease}
@@ -233,6 +233,16 @@ nav.open .nav-toggle span::after{transform:translateY(-7px) rotate(-45deg)}
 .pp::before{background:
   conic-gradient(from 45deg at 50% 50%,rgba(255,255,255,.14) 0 25%,transparent 0 50%,rgba(255,255,255,.14) 0 75%,transparent 0) 0 0/36px 36px,
   linear-gradient(160deg,#6F7D48,#3E4829)}
+.pf::before{background:
+  repeating-linear-gradient(100deg,rgba(255,255,255,.13) 0 6px,transparent 6px 22px),
+  linear-gradient(160deg,#8C6BB1,#4E3A78)}
+.pt::before{background:
+  radial-gradient(circle,rgba(255,255,255,.16) 0 5px,transparent 6px) 0 0/30px 30px,
+  linear-gradient(160deg,#1FA39A,#0E5E63)}
+.pa::before{background:
+  linear-gradient(135deg,rgba(255,255,255,.12) 25%,transparent 25%) -20px 0/40px 40px,
+  linear-gradient(225deg,rgba(255,255,255,.12) 25%,transparent 25%) -20px 0/40px 40px,
+  linear-gradient(170deg,#5B7387,#26394A)}
 
 /* ── STORIES ── */
 .stories{background:var(--ink);color:var(--limewash);padding:8rem 0;position:relative;overflow:hidden}
@@ -286,6 +296,13 @@ nav.open .nav-toggle span::after{transform:translateY(-7px) rotate(-45deg)}
 select.input{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%237A7166' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right .9rem center;background-size:16px;padding-right:2.4rem}
 textarea.input{resize:vertical;min-height:88px;margin-bottom:1.2rem}
 .form-card .btn{width:100%;justify-content:center;padding:1.1rem}
+.field-hint{font-size:.8rem;color:var(--muted);margin:.45rem 0 1.1rem}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.form-error{font-size:.85rem;color:var(--terracotta);margin-bottom:.9rem}
+.chips.invalid .chip,.input.invalid{border-color:var(--terracotta)}
+.form-error a{color:inherit;text-decoration:underline}
+.form-card .btn[disabled]{opacity:.7;cursor:wait}
+.form-ref{font-size:.85rem;color:var(--muted);margin-top:.6rem}
 .form-fine{text-align:center;font-size:.78rem;color:var(--muted);margin-top:.9rem}
 .form-done{display:none;text-align:center;padding:2.5rem 1rem}
 .form-done .sun{width:74px;height:74px;border-radius:50%;background:var(--saffron);margin:0 auto 1.2rem;display:grid;place-items:center;font-size:1.8rem}
@@ -331,8 +348,8 @@ footer a:hover{color:var(--saffron)}
   .hero-visual{max-width:420px}
   .sample-copy{position:static}
   .steps,.planner-grid{grid-template-columns:repeat(2,1fr)}
-  .dest-grid{grid-template-columns:1fr 1fr;grid-template-rows:340px 240px 240px}
-  .pg{grid-row:auto;grid-column:span 2}
+  .dest-grid{grid-template-columns:1fr 1fr;grid-template-rows:340px;grid-auto-rows:240px}
+  .pg,.pa{grid-row:auto;grid-column:span 2}
   .foot-grid{grid-template-columns:1fr 1fr}
   .margin-note{margin-right:-8px}
 }
@@ -348,8 +365,9 @@ footer a:hover{color:var(--saffron)}
   .how,.planners{padding:6rem 0 5rem}
   .sample,.stories,.start{padding:6rem 0}
   .steps,.planner-grid{grid-template-columns:1fr}
-  .dest-grid{grid-template-columns:1fr;grid-template-rows:none;grid-auto-rows:220px}
-  .pg{grid-column:auto;height:320px}
+  .dest-grid{grid-template-columns:1fr;grid-template-rows:320px;grid-auto-rows:220px}
+  .pg{grid-column:auto}
+  .pa{grid-column:auto}
   .doc-top,.tabs{padding-left:1.2rem;padding-right:1.2rem}
   .day{padding:1.4rem 1.2rem 2rem}
   .timeline li{grid-template-columns:40px 1fr;gap:1.3rem}
@@ -601,7 +619,7 @@ footer a:hover{color:var(--saffron)}
     <div class="dest-head reveal">
       <div>
         <span class="eyebrow">Where we'll take you</span>
-        <h2 class="h2">Five coastlines, <em>endless ways</em> to fall for them</h2>
+        <h2 class="h2">Eight countries, <em>endless ways</em> to fall for them</h2>
       </div>
       <a href="#start" class="link-arrow">Not sure where yet? Ask a planner <span>→</span></a>
     </div>
@@ -631,6 +649,21 @@ footer a:hover{color:var(--saffron)}
         <span class="poster-go" aria-hidden="true">→</span>
         <h3>Portugal</h3>
         <p class="poster-sub">Lisbon, the Alentejo, the Algarve &amp; the Douro Valley.</p>
+      </a>
+      <a href="#start" class="poster pf reveal" data-dest="France">
+        <span class="poster-go" aria-hidden="true">→</span>
+        <h3>France</h3>
+        <p class="poster-sub">Provence, the Côte d'Azur, Paris &amp; the Loire Valley.</p>
+      </a>
+      <a href="#start" class="poster pt reveal" data-dest="Turkey">
+        <span class="poster-go" aria-hidden="true">→</span>
+        <h3>Turkey</h3>
+        <p class="poster-sub">Istanbul, Cappadocia &amp; the Turquoise Coast.</p>
+      </a>
+      <a href="#start" class="poster pa reveal" data-dest="Austria">
+        <span class="poster-go" aria-hidden="true">→</span>
+        <h3>Austria</h3>
+        <p class="poster-sub">Vienna, Salzburg &amp; the lakes and peaks of the Alps.</p>
       </a>
     </div>
   </div>
@@ -690,6 +723,10 @@ footer a:hover{color:var(--saffron)}
           <span class="reassure-ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span>
           <div><strong>Looked after all the way</strong><span>24/7 support while you're travelling, and no hidden fees.</span></div>
         </div>
+        <div class="reassure">
+          <span class="reassure-ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 7V5a2 2 0 0 0-2-2H5a2 2 0 0 0 0 4h14a2 2 0 0 1 2 2v3"/><path d="M3 5v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-3"/><path d="M21 12h-4a2 2 0 0 0 0 4h4z"/></svg></span>
+          <div><strong>Built around your budget</strong><span>Tell us what you'd like to spend and we'll make it work.</span></div>
+        </div>
       </div>
     </div>
 
@@ -705,24 +742,29 @@ footer a:hover{color:var(--saffron)}
           <button type="button" class="chip" aria-pressed="false">Spain</button>
           <button type="button" class="chip" aria-pressed="false">Croatia</button>
           <button type="button" class="chip" aria-pressed="false">Portugal</button>
+          <button type="button" class="chip" aria-pressed="false">France</button>
+          <button type="button" class="chip" aria-pressed="false">Turkey</button>
+          <button type="button" class="chip" aria-pressed="false">Austria</button>
           <button type="button" class="chip" aria-pressed="false">Help me choose</button>
         </div>
 
         <div class="row">
           <div>
             <label class="field-label" for="when">When</label>
-            <select class="input" id="when">
+            <select class="input" id="when" required>
+              <option value="" selected disabled>Choose…</option>
               <option>Spring 2027</option>
-              <option selected>Summer 2027</option>
+              <option>Summer 2027</option>
               <option>Autumn 2027</option>
               <option>Not sure yet</option>
             </select>
           </div>
           <div>
             <label class="field-label" for="who">Who's going</label>
-            <select class="input" id="who">
+            <select class="input" id="who" required>
+              <option value="" selected disabled>Choose…</option>
               <option>Just me</option>
-              <option selected>A couple</option>
+              <option>A couple</option>
               <option>Family with kids</option>
               <option>Group of friends</option>
               <option>Honeymoon</option>
@@ -739,9 +781,24 @@ footer a:hover{color:var(--saffron)}
             <input class="input" id="email" type="email" placeholder="you@email.com" autocomplete="email" required/>
           </div>
         </div>
-        <label class="field-label" for="dream">The dream, in a sentence <span style="text-transform:none;letter-spacing:0;font-weight:400;color:var(--muted)">(optional)</span></label>
-        <textarea class="input" id="dream" placeholder="Slow mornings, a boat day, and one unforgettable dinner…"></textarea>
+        <label class="field-label" for="budget">Trip budget</label>
+        <select class="input" id="budget" required>
+          <option value="" selected disabled>Choose a range</option>
+          <option>Under $5k</option>
+          <option>$5k – $10k</option>
+          <option>$10k – $15k</option>
+          <option>$15k – $20k</option>
+          <option>$20k – $30k</option>
+          <option>$30k+</option>
+          <option>Not sure yet</option>
+        </select>
+        <p class="field-hint">We work within your budget, whatever it is.</p>
+        <label class="field-label" for="dream">The dream, in a sentence</label>
+        <textarea class="input" id="dream" required placeholder="Slow mornings, a boat day, and one unforgettable dinner…"></textarea>
 
+        <div class="hp" aria-hidden="true"><label for="website">Leave this empty</label><input id="website" type="text" tabindex="-1" autocomplete="off"/></div>
+        <p class="form-error" id="formInvalid" role="alert" hidden>Please fill in every field, and pick at least one destination.</p>
+        <p class="form-error" id="formError" role="alert" hidden>Sorry, that didn't send. Please try again, or email us at <a href="mailto:hello@personally.travel">hello@personally.travel</a>.</p>
         <button type="submit" class="btn">Send to a planner <span class="arrow">→</span></button>
         <p class="form-fine">We'll only use your details to plan your trip.</p>
       </form>
@@ -749,6 +806,7 @@ footer a:hover{color:var(--saffron)}
         <div class="sun">☀</div>
         <h3 id="doneTitle">Wonderful — it's started.</h3>
         <p>A planner will read your note personally and be in touch soon. Start thinking about what you'll pack.</p>
+        <p class="form-ref" id="leadRef" hidden></p>
       </div>
     </div>
   </div>
@@ -761,7 +819,7 @@ footer a:hover{color:var(--saffron)}
       <div>
         <a href="#top" class="logo">Personally <em>Travel</em></a>
         <div class="foot-tag">Your trip. Your story.</div>
-        <p class="foot-desc">Bespoke Mediterranean itineraries crafted by local experts across Greece, Italy, Spain, Croatia and Portugal.</p>
+        <p class="foot-desc">Bespoke itineraries crafted by local experts across the Mediterranean and beyond: Greece, Italy, Spain, Croatia, Portugal, France, Turkey and Austria.</p>
       </div>
       <div>
         <h4>Explore</h4>
@@ -776,7 +834,7 @@ footer a:hover{color:var(--saffron)}
         <h4>Contact</h4>
         <ul>
           <li><a href="mailto:hello@personally.travel">hello@personally.travel</a></li>
-          <li><a href="#">+30 210 000 0000</a></li>
+          <li><a href="tel:+15197889046">+1 519 788 9046</a></li>
           <li>Athens, Greece</li>
         </ul>
       </div>
@@ -815,7 +873,7 @@ nav.querySelectorAll('.nav-links a').forEach(a => a.addEventListener('click', ()
 }));
 
 // Hero: rotating destination word
-const words = ['Cycladic','Amalfi','Dalmatian','Andalusian','Sicilian','Algarve'];
+const words = ['Cycladic','Amalfi','Dalmatian','Provençal','Andalusian','Lycian','Sicilian','Alpine','Algarve'];
 const rot = document.getElementById('rotWord');
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 let wi = 0;
@@ -857,20 +915,69 @@ tabs.forEach((t, i) => {
 
 // Trip form: destination chips (also pre-selected from destination posters)
 const chips = [...document.querySelectorAll('.chip')];
-chips.forEach(c => c.addEventListener('click', () => c.setAttribute('aria-pressed', c.getAttribute('aria-pressed') !== 'true')));
+chips.forEach(c => c.addEventListener('click', () => { c.setAttribute('aria-pressed', c.getAttribute('aria-pressed') !== 'true'); c.parentElement.classList.remove('invalid'); }));
+document.querySelectorAll('#tripForm .input').forEach(f => f.addEventListener('input', () => f.classList.remove('invalid')));
 document.querySelectorAll('.poster').forEach(p => p.addEventListener('click', () => {
   const chip = chips.find(c => c.textContent === p.dataset.dest);
   if (chip) chip.setAttribute('aria-pressed', 'true');
 }));
 
-// Static draft: no backend yet — wire to email-templates/contact-form.php when going live
-document.getElementById('tripForm').addEventListener('submit', e => {
+// Trip form → Google Apps Script web app (see form-handler/README.md).
+// The script holds the recipient addresses, so they never appear in this page.
+const LEAD_ENDPOINT = 'https://script.google.com/macros/s/AKfycbxA5o80MozDiC4fppU1QwzcamRqgQY7e1SeoSZ0DTtUcrELg5BaD9WQRvzBvfx4Z3GmdQ/exec'; // Apps Script web app URL (form-handler/README.md)
+document.getElementById('tripForm').addEventListener('submit', async e => {
   e.preventDefault();
+  const form = e.target;
   const name = document.getElementById('name');
   const email = document.getElementById('email');
-  if (!name.value.trim()) return name.focus();
-  if (!email.checkValidity() || !email.value) return email.focus();
+  const err = document.getElementById('formError');
+  const invalidMsg = document.getElementById('formInvalid');
+  const chipGroup = document.querySelector('.chips');
+  const picked = chips.some(c => c.getAttribute('aria-pressed') === 'true');
+  const fields = ['when', 'who', 'name', 'email', 'budget', 'dream'].map(id => document.getElementById(id));
+  const bad = fields.filter(f => !f.value.trim() || !f.checkValidity());
+  chipGroup.classList.toggle('invalid', !picked);
+  fields.forEach(f => f.classList.toggle('invalid', bad.includes(f)));
+  if (!picked || bad.length) {
+    invalidMsg.hidden = false;
+    (picked ? bad[0] : chips[0]).focus();
+    return;
+  }
+  invalidMsg.hidden = true;
+  err.hidden = true;
+
+  const data = new URLSearchParams({
+    name: name.value.trim(),
+    email: email.value.trim(),
+    destinations: chips.filter(c => c.getAttribute('aria-pressed') === 'true').map(c => c.textContent).join(', '),
+    when: document.getElementById('when').value,
+    who: document.getElementById('who').value,
+    budget: document.getElementById('budget').value,
+    dream: document.getElementById('dream').value.trim(),
+    website: document.getElementById('website').value
+  });
+
+  const btn = form.querySelector('button[type="submit"]');
+  const label = btn.innerHTML;
+  let lead = '';
+  if (LEAD_ENDPOINT) {
+    btn.disabled = true; btn.textContent = 'Sending…';
+    try {
+      const res = await fetch(LEAD_ENDPOINT, { method: 'POST', body: data });
+      const out = await res.json();
+      if (!out.ok) throw new Error(out.error || 'failed');
+      lead = out.lead || '';
+    } catch (_) {
+      btn.disabled = false; btn.innerHTML = label;
+      err.hidden = false;
+      return;
+    }
+  } else {
+    console.warn('LEAD_ENDPOINT is not set: this enquiry was not sent anywhere.');
+  }
+
   document.getElementById('doneTitle').textContent = `Wonderful, ${name.value.trim()} — it's started.`;
+  if (lead) { const ref = document.getElementById('leadRef'); ref.textContent = `Your reference: ${lead}`; ref.hidden = false; }
   document.getElementById('formCard').classList.add('sent');
 });
 

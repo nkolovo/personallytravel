@@ -29,6 +29,11 @@ def plain(s):
     return html.unescape(re.sub(r"<[^>]+>", "", s))
 
 
+def article(word):
+    """'an' before a vowel or H (as Nik asked), otherwise 'a'."""
+    return "an" if word[:1].lower() in "aeiouh" else "a"
+
+
 def commons_page(f):
     return "https://commons.wikimedia.org/wiki/File:" + urllib.parse.quote(f.replace(" ", "_"))
 
@@ -293,7 +298,7 @@ def page(c, start, footer):
       <dl>
 {glance}
       </dl>
-      <a href="#start" class="btn">Ask a {esc(c["name"])} planner <span class="arrow">→</span></a>
+      <a href="#start" class="btn">Ask {article(c["name"])} {esc(c["name"])} planner <span class="arrow">→</span></a>
     </aside>
   </div>
 </section>

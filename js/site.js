@@ -97,7 +97,7 @@ function sourceFields() {
 
 // Trip form → Google Apps Script web app (see form-handler/README.md).
 // The script holds the recipient addresses, so they never appear in this page.
-const LEAD_ENDPOINT = 'https://script.google.com/macros/s/AKfycbxA5o80MozDiC4fppU1QwzcamRqgQY7e1SeoSZ0DTtUcrELg5BaD9WQRvzBvfx4Z3GmdQ/exec'; // Apps Script web app URL (form-handler/README.md)
+const LEAD_ENDPOINT = 'https://script.google.com/macros/s/AKfycbwUOmHGxKNnG2H1xtlKrSXOoztCXtkdBgkPbxzFUOX8361ZrukFQw7rzYZJ9D8uGBw2NA/exec'; // Apps Script web app URL (form-handler/README.md)
 const tripForm = document.getElementById('tripForm');
 if (tripForm) tripForm.addEventListener('submit', async e => {
   e.preventDefault();

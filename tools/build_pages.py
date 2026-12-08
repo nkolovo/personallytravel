@@ -350,7 +350,27 @@ def page(c, start, footer):
 '''
 
 
+def card_photos():
+    """Put each country's hero photo on its homepage destination card.
+
+    Greece is skipped: its card uses the homepage hero photo (see index.html)."""
+    path = os.path.join(ROOT, "index.html")
+    s = open(path, encoding="utf-8").read()
+    for c in COUNTRIES:
+        if c["slug"] == "greece":
+            continue
+        im = c["images"][0]
+        src = img_src(im, 900) if "file" in im else im["src"]
+        pat = re.compile(r'(<a href="' + c["slug"] + r'/" class="poster [^"]*?)( has-img)?( reveal")(?: style="[^"]*")?')
+        s, n = pat.subn(lambda m: f'{m.group(1)} has-img{m.group(3)} style="--card-img:url(&quot;{src}&quot;)"', s)
+        if not n:
+            print("no homepage card for", c["slug"])
+    open(path, "w", encoding="utf-8").write(s)
+    print("updated homepage card photos")
+
+
 def main():
+    card_photos()
     start, footer = from_index()
     today = datetime.date.today().isoformat()
     for c in COUNTRIES:

@@ -238,6 +238,12 @@ nav.open .nav-toggle span::after{transform:translateY(-7px) rotate(-45deg)}
   repeating-linear-gradient(90deg,rgba(255,255,255,.08) 0 2px,transparent 2px 52px),
   linear-gradient(160deg,#B0703A,#6B3D1C)}
 .wide{grid-column:span 2}
+/* Card photo: set by tools/build_pages.py from each country's hero image; the pattern stays as the fallback. */
+.poster.has-img{color:var(--white)}
+.poster.has-img::before{background:linear-gradient(to top,rgba(20,18,25,.8) 0%,rgba(20,18,25,.15) 55%,rgba(20,18,25,0) 75%),var(--card-img) center/cover,var(--poster-fallback,#3a3a3a)}
+.poster.has-img .poster-go{background:rgba(255,255,255,.18)}
+.dest-credit{margin-top:1rem;font-size:.75rem;color:var(--muted)}
+.dest-credit a{text-decoration:underline}
 
 /* ── STORIES ── */
 .stories{background:var(--ink);color:var(--limewash);padding:8rem 0;position:relative;overflow:hidden}

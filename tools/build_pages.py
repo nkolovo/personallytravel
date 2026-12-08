@@ -1,0 +1,373 @@
+#!/usr/bin/env python3
+"""Build the country pages, sitemap.xml and robots.txt.
+
+    python3 tools/build_pages.py
+
+Content lives in tools/countries.py. The trip form and the footer are copied
+from index.html each time, so edit them there and re-run this script.
+Writes <slug>/index.html for every country (served as /greece/, /italy/, ...).
+"""
+import datetime
+import html
+import json
+import os
+import re
+import sys
+import urllib.parse
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from countries import COUNTRIES, LICENSES  # noqa: E402
+
+SITE = "https://personallygreece.travel"
+BRAND = "Personally Travel"
+esc = html.escape
+
+
+def plain(s):
+    """Strip tags/entities from a fragment for meta and JSON-LD."""
+    return html.unescape(re.sub(r"<[^>]+>", "", s))
+
+
+def commons_page(f):
+    return "https://commons.wikimedia.org/wiki/File:" + urllib.parse.quote(f.replace(" ", "_"))
+
+
+def img_src(im, width):
+    if "src" in im:
+        return "../" + im["src"]
+    return ("https://commons.wikimedia.org/wiki/Special:FilePath/"
+            + urllib.parse.quote(im["file"].replace(" ", "_")) + f"?width={width}")
+
+
+def credit(im):
+    if "file" not in im:
+        return ""
+    lic = im["license"]
+    url = LICENSES.get(lic, "")
+    lic_html = f'<a href="{url}" rel="license noopener" target="_blank">{esc(lic)}</a>' if url else esc(lic)
+    return (f'Photo: <a href="{commons_page(im["file"])}" rel="noopener" target="_blank">{esc(im["author"])}'
+            f' / Wikimedia Commons</a>, {lic_html}')
+
+
+def from_index():
+    s = open(os.path.join(ROOT, "index.html"), encoding="utf-8").read()
+    start = re.search(r"<!-- START / CONTACT -->.*?</section>", s, re.S).group(0)
+    footer = re.search(r"<!-- FOOTER -->.*?</footer>", s, re.S).group(0)
+    # Homepage-relative links -> one level up
+    footer = re.sub(r'href="#([a-z]+)"', lambda m: 'href="../"' if m.group(1) == "top" else f'href="../#{m.group(1)}"', footer)
+    footer = re.sub(r'href="([a-z]+/)"', r'href="../\1"', footer)
+    return start, footer
+
+
+def nav():
+    return '''<nav id="nav" class="on-photo">
+  <div class="nav-inner">
+    <a href="../" class="logo" aria-label="Personally Travel home">Personally <em>Travel</em></a>
+    <button class="nav-toggle" aria-label="Open menu" aria-expanded="false"><span></span></button>
+    <ul class="nav-links">
+      <li><a href="../#how">How it works</a></li>
+      <li><a href="#itinerary">Example trip</a></li>
+      <li><a href="#planners">Your planner</a></li>
+      <li><a href="../#destinations">Destinations</a></li>
+      <li><a href="#start" class="btn">Start my trip <span class="arrow">→</span></a></li>
+    </ul>
+  </div>
+</nav>'''
+
+
+def planner_cards(c):
+    out = []
+    for p in c["experts"]:
+        portrait = (f'<img src="../{esc(p["photo"])}" alt="{esc(p["name"])}, {esc(c["name"])} planner" loading="lazy"/>'
+                    if p.get("photo") else f'<span class="initials">{esc(p["initials"])}</span>')
+        out.append(f'''      <article class="planner reveal">
+        <div class="portrait {p["color"]}">{portrait}</div>
+        <h3>{esc(p["name"])}</h3>
+        <div class="planner-region">{esc(p["region"])}</div>
+        <p class="planner-bio">{esc(p["bio"])}</p>
+        <div class="planner-secret">"{esc(p["secret"])}"</div>
+      </article>''')
+    if not out:
+        out.append(f'''      <article class="planner placeholder reveal">
+        <div class="portrait"><span class="initials">?</span></div>
+        <h3>Your {esc(c["name"])} planner</h3>
+        <div class="planner-region">Introduced personally</div>
+        <p class="planner-bio">Tell us about your trip and a planner who knows {esc(c["name"])} inside out will reply to you personally.</p>
+        <div class="planner-secret">"Ask me where the locals eat."</div>
+      </article>''')
+    return "\n".join(out)
+
+
+def itinerary(c):
+    it = c["itinerary"]
+    days = it["days"]
+    signer = c["experts"][0]["name"] if c["experts"] else "Your planner"
+    face = c["experts"][0]["initials"] if c["experts"] else "PT"
+    tabs, panels = [], []
+    for i, (title, place, stops, note, planb) in enumerate(days, 1):
+        on = i == 1
+        tabs.append(f'        <button class="tab" role="tab" aria-selected="{str(on).lower()}" aria-controls="d{i}" id="t{i}"{"" if on else " tabindex=\"-1\""}>Day {i}</button>')
+        lis = "\n".join(f'          <li><span class="t-time">{t}</span><div><div class="t-what">{what}</div><div class="t-why">{why}</div></div></li>' for t, what, why in stops)
+        extra = ""
+        if planb:
+            extra += f'\n        <div class="planb"><b>Plan B</b><span>{planb}</span></div>'
+        if note:
+            extra += f'\n        <div class="margin-note"><p>{note}</p><span>— {esc(signer)}</span></div>'
+        panels.append(f'''      <div class="day{" active" if on else ""}" role="tabpanel" id="d{i}" aria-labelledby="t{i}"{"" if on else " hidden"}>
+        <div class="day-head"><h3>{title}</h3><span class="day-place">{place}</span></div>
+        <ol class="timeline">
+{lis}
+        </ol>{extra}
+      </div>''')
+    return f'''<section class="sample" id="itinerary">
+  <div class="wrap sample-grid">
+    <div class="sample-copy reveal">
+      <span class="eyebrow">Example itinerary</span>
+      <h2 class="h2">A taste of <em>{esc(c["name"])}</em>, day by day</h2>
+      <p class="lede">This is one example of how we might plan {esc(c["name"])}. Yours will be written from scratch around who's travelling, when, and what you love.</p>
+      <ul class="checks">
+        <li><span><strong>Every transfer timed</strong> — trains, boats and drivers line up so you never wait.</span></li>
+        <li><span><strong>Tables chosen, not searched</strong> — the places locals go, booked ahead.</span></li>
+        <li><span><strong>A Plan B for every day</strong> — weather, strikes or crowds, already thought through.</span></li>
+      </ul>
+      <a href="#start" class="btn">Plan my {esc(c["name"])} trip <span class="arrow">→</span></a>
+    </div>
+    <div class="doc reveal">
+      <div class="doc-top">
+        <div>
+          <div class="doc-title">{it["title"]}</div>
+          <div class="doc-meta">{it["meta"]}</div>
+        </div>
+        <div class="doc-planner"><span class="face f1">{esc(face)}</span>Planned by {esc(signer)}</div>
+      </div>
+      <div class="tabs" role="tablist" aria-label="Itinerary days">
+{chr(10).join(tabs)}
+      </div>
+{chr(10).join(panels)}
+    </div>
+  </div>
+</section>'''
+
+
+def gallery(c):
+    ims = c["images"][1:]
+    if not ims:
+        return ""
+    figs = "\n".join(f'''      <figure class="reveal">
+        <img src="{img_src(im, 1200)}" alt="{esc(im["alt"])}" loading="lazy"/>
+        <figcaption>{esc(im["caption"])}<small>{credit(im)}</small></figcaption>
+      </figure>''' for im in ims)
+    return f'''<section class="c-gallery" id="photos">
+  <div class="wrap">
+    <span class="eyebrow">Postcards from {esc(c["name"])}</span>
+    <h2 class="h2">A few places <em>we'll take you</em></h2>
+    <div class="gallery n{len(ims)}">
+{figs}
+    </div>
+  </div>
+</section>'''
+
+
+def jsonld(c, url, hero):
+    days = c["itinerary"]["days"]
+    data = [
+        {
+            "@context": "https://schema.org",
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+                {"@type": "ListItem", "position": 1, "name": "Home", "item": SITE + "/"},
+                {"@type": "ListItem", "position": 2, "name": "Destinations", "item": SITE + "/#destinations"},
+                {"@type": "ListItem", "position": 3, "name": c["name"], "item": url},
+            ],
+        },
+        {
+            "@context": "https://schema.org",
+            "@type": "TouristDestination",
+            "name": c["name"],
+            "description": plain(" ".join(c["intro"][:2])),
+            "url": url,
+            "image": hero,
+            "includesAttraction": [{"@type": "TouristAttraction", "name": n, "description": d} for n, d in c["regions"]],
+        },
+        {
+            "@context": "https://schema.org",
+            "@type": "TouristTrip",
+            "name": plain(c["itinerary"]["title"]),
+            "description": plain(c["itinerary"]["meta"]) + ". An example private itinerary; every trip is planned from scratch.",
+            "touristType": [s.strip() for s in c["glance"][3][1].rstrip(".").replace(" and ", ", ").split(",")],
+            "provider": {"@type": "TravelAgency", "@id": SITE + "/#org", "name": BRAND, "url": SITE + "/"},
+            "itinerary": {
+                "@type": "ItemList",
+                "itemListElement": [
+                    {"@type": "ListItem", "position": i, "name": f"Day {i}: " + plain(t), "description": plain(p)}
+                    for i, (t, p, *_rest) in enumerate(days, 1)
+                ],
+            },
+        },
+    ]
+    return "\n".join(f'<script type="application/ld+json">\n{json.dumps(d, ensure_ascii=False, indent=1)}\n</script>' for d in data)
+
+
+def page(c, start, footer):
+    url = f"{SITE}/{c['slug']}/"
+    hero = c["images"][0]
+    hero_abs = img_src(hero, 2000) if "file" in hero else f"{SITE}/{hero['src']}"
+    others = [o for o in COUNTRIES if o["slug"] != c["slug"]]
+    more = "\n".join(f'      <a href="../{o["slug"]}/">{esc(o["name"])}<span>Explore →</span></a>' for o in others)
+    glance = "\n".join(f"        <div><dt>{esc(k)}</dt><dd>{esc(v)}</dd></div>" for k, v in c["glance"])
+    regions = "\n".join(f'''      <div class="region reveal">
+        <div class="region-num">0{i}</div>
+        <h3>{esc(n)}</h3>
+        <p>{esc(d)}</p>
+      </div>''' for i, (n, d) in enumerate(c["regions"], 1))
+    intro = "\n".join(f"        <p>{esc(p)}</p>" for p in c["intro"])
+    multi = len(c["experts"]) > 1
+    who = "planners" if multi else "planner"
+
+    start_c = start.replace(
+        "<h2 class=\"h2\">Where's <em>your</em> Mediterranean?</h2>",
+        f"<h2 class=\"h2\">Ready for <em>{esc(c['name'])}</em>?</h2>",
+    ).replace(
+        "A planner who knows the region will reply to you personally",
+        f"A planner who knows {esc(c['name'])} will reply to you personally",
+    )
+
+    return f'''<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>{esc(c["title"])}</title>
+<meta name="description" content="{esc(c["description"])}"/>
+<link rel="canonical" href="{url}"/>
+<meta property="og:type" content="website"/>
+<meta property="og:site_name" content="{BRAND}"/>
+<meta property="og:title" content="{esc(c["title"])}"/>
+<meta property="og:description" content="{esc(c["description"])}"/>
+<meta property="og:url" content="{url}"/>
+<meta property="og:image" content="{esc(hero_abs)}"/>
+<meta name="twitter:card" content="summary_large_image"/>
+<link rel="icon" href="../images/favicon.png"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&family=DM+Sans:opsz,wght@9..40,300..700&family=Caveat:wght@500;600&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="../css/site.css"/>
+{jsonld(c, url, hero_abs)}
+</head>
+<body data-country="{esc(c["name"])}">
+<!-- Generated by tools/build_pages.py from tools/countries.py. Edit those, not this file. -->
+
+{nav()}
+
+<header class="c-hero" id="top">
+  <img class="c-hero-img" src="{img_src(hero, 2000)}" alt="{esc(hero["alt"])}" fetchpriority="high"/>
+  <div class="wrap">
+    <ol class="crumbs" aria-label="Breadcrumb">
+      <li><a href="../">Home</a></li>
+      <li><a href="../#destinations">Destinations</a></li>
+      <li aria-current="page">{esc(c["name"])}</li>
+    </ol>
+    <span class="eyebrow">Tailor-made {esc(c["name"])} trips</span>
+    <h1>{c["h1"]}</h1>
+    <p class="c-hero-sub">{esc(c["lede"])}</p>
+    <div class="hero-actions">
+      <a href="#start" class="btn">Plan my {esc(c["name"])} trip <span class="arrow">→</span></a>
+      <a href="#itinerary" class="link-arrow">See an example itinerary <span>↓</span></a>
+    </div>
+  </div>
+  <p class="photo-credit">{esc(hero["caption"])}. {credit(hero)}</p>
+</header>
+
+<section class="c-intro">
+  <div class="wrap c-intro-grid">
+    <div class="reveal">
+      <span class="eyebrow">Why {esc(c["name"])}</span>
+      <h2 class="h2">{esc(c["name"])}, <em>personally planned</em></h2>
+      <div class="c-prose">
+{intro}
+      </div>
+    </div>
+    <aside class="glance reveal" aria-label="{esc(c["name"])} at a glance">
+      <h2>{esc(c["name"])} at a glance</h2>
+      <dl>
+{glance}
+      </dl>
+      <a href="#start" class="btn">Ask a {esc(c["name"])} planner <span class="arrow">→</span></a>
+    </aside>
+  </div>
+</section>
+
+<section class="c-regions">
+  <div class="wrap">
+    <span class="eyebrow">Where to go</span>
+    <h2 class="h2">The {esc(c["adjective"])} places <em>we know best</em></h2>
+    <div class="region-grid">
+{regions}
+    </div>
+  </div>
+</section>
+
+<section class="planners c-planners" id="planners">
+  <div class="wrap">
+    <div class="planners-head reveal">
+      <span class="eyebrow">Your {esc(c["name"])} {who}</span>
+      <h2 class="h2">Planned by someone <em>who's been</em></h2>
+      <p class="lede">Your trip is written by a planner who knows {esc(c["name"])} inside out, and who stays with you from first idea to final sunset.</p>
+    </div>
+    <div class="planner-grid">
+{planner_cards(c)}
+    </div>
+  </div>
+</section>
+
+{itinerary(c)}
+
+{gallery(c)}
+
+<section class="c-more">
+  <div class="wrap">
+    <span class="eyebrow">More destinations</span>
+    <h2 class="h2">Or combine {esc(c["name"])} <em>with…</em></h2>
+    <div class="more-grid">
+{more}
+    </div>
+  </div>
+</section>
+
+{start_c}
+
+{footer}
+
+<script src="../js/site.js"></script>
+</body>
+</html>
+'''
+
+
+def main():
+    start, footer = from_index()
+    today = datetime.date.today().isoformat()
+    for c in COUNTRIES:
+        d = os.path.join(ROOT, c["slug"])
+        os.makedirs(d, exist_ok=True)
+        with open(os.path.join(d, "index.html"), "w", encoding="utf-8") as f:
+            f.write(page(c, start, footer))
+        print("wrote", c["slug"] + "/index.html")
+    urls = [SITE + "/"] + [f"{SITE}/{c['slug']}/" for c in COUNTRIES]
+    with open(os.path.join(ROOT, "sitemap.xml"), "w", encoding="utf-8") as f:
+        f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n')
+        for u in urls:
+            f.write(f"  <url><loc>{u}</loc><lastmod>{today}</lastmod></url>\n")
+        f.write("</urlset>\n")
+    with open(os.path.join(ROOT, "robots.txt"), "w", encoding="utf-8") as f:
+        f.write("User-agent: *\n"
+                "# Template leftovers and drafts: keep them out of search results\n"
+                "Disallow: /demo-\nDisallow: /Draft\nDisallow: /palette-\n"
+                "Disallow: /animations.html\nDisallow: /destinations.html\nDisallow: /404.html\n"
+                f"\nSitemap: {SITE}/sitemap.xml\n")
+    print("wrote sitemap.xml, robots.txt")
+
+
+if __name__ == "__main__":
+    main()

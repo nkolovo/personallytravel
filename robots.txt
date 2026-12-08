@@ -1,0 +1,10 @@
+User-agent: *
+# Template leftovers and drafts: keep them out of search results
+Disallow: /demo-
+Disallow: /Draft
+Disallow: /palette-
+Disallow: /animations.html
+Disallow: /destinations.html
+Disallow: /404.html
+
+Sitemap: https://personallygreece.travel/sitemap.xml

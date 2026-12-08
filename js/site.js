@@ -49,6 +49,52 @@ if (pageCountry) {
 }
 document.querySelectorAll('#tripForm .input').forEach(f => f.addEventListener('input', () => f.classList.remove('invalid')));
 
+// Lead source tracking. Remembers where a visitor came from, so each enquiry
+// says which channel brought it: ad tags (utm_* parameters), ad click ids,
+// the referring site, and the first page they landed on.
+// First touch is kept for 90 days in this browser; the current visit is kept
+// for the session. No personal data is stored.
+const SOURCE_KEYS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content'];
+const CLICK_IDS = ['gclid', 'gbraid', 'wbraid', 'fbclid', 'msclkid'];
+function readTouch() {
+  const q = new URLSearchParams(location.search);
+  const touch = {};
+  SOURCE_KEYS.forEach(k => { if (q.get(k)) touch[k] = q.get(k).slice(0, 100); });
+  const click = CLICK_IDS.find(k => q.get(k));
+  if (click) touch.click_id = click;
+  let ref = '';
+  try {
+    const r = document.referrer && new URL(document.referrer);
+    if (r && r.hostname !== location.hostname) ref = (r.hostname + r.pathname).slice(0, 200);
+  } catch (_) {}
+  if (ref) touch.referrer = ref;
+  touch.landing_page = location.pathname;
+  touch.date = new Date().toISOString().slice(0, 10);
+  return touch;
+}
+const isNewSource = t => Object.keys(t).some(k => k !== 'landing_page' && k !== 'date');
+function store(area, key, value) { try { area.setItem(key, JSON.stringify(value)); } catch (_) {} }
+function load(area, key) { try { return JSON.parse(area.getItem(key) || 'null'); } catch (_) { return null; } }
+(() => {
+  const now = readTouch();
+  const first = load(localStorage, 'pt_first_touch');
+  const age = first ? (Date.now() - Date.parse(first.date)) / 864e5 : Infinity;
+  if (!first || age > 90) store(localStorage, 'pt_first_touch', now);
+  // Current visit: the first page of this session, or a new ad/referral click mid-session.
+  if (!load(sessionStorage, 'pt_visit') || isNewSource(now)) store(sessionStorage, 'pt_visit', now);
+})();
+function sourceFields() {
+  const first = load(localStorage, 'pt_first_touch') || {};
+  const visit = load(sessionStorage, 'pt_visit') || {};
+  const out = { form_page: location.pathname };
+  [...SOURCE_KEYS, 'click_id', 'referrer', 'landing_page'].forEach(k => {
+    if (visit[k]) out[k] = visit[k];
+    if (first[k]) out['first_' + k] = first[k];
+  });
+  if (first.date) out.first_visit = first.date;
+  return out;
+}
+
 // Trip form → Google Apps Script web app (see form-handler/README.md).
 // The script holds the recipient addresses, so they never appear in this page.
 const LEAD_ENDPOINT = 'https://script.google.com/macros/s/AKfycbxA5o80MozDiC4fppU1QwzcamRqgQY7e1SeoSZ0DTtUcrELg5BaD9WQRvzBvfx4Z3GmdQ/exec'; // Apps Script web app URL (form-handler/README.md)
@@ -82,7 +128,8 @@ if (tripForm) tripForm.addEventListener('submit', async e => {
     who: document.getElementById('who').value,
     budget: document.getElementById('budget').value,
     dream: document.getElementById('dream').value.trim(),
-    website: document.getElementById('website').value
+    website: document.getElementById('website').value,
+    ...sourceFields()
   });
 
   const btn = form.querySelector('button[type="submit"]');

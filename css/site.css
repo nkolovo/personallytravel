@@ -223,9 +223,6 @@ nav.open .nav-toggle span::after{transform:translateY(-7px) rotate(-45deg)}
 .pp::before{background:
   conic-gradient(from 45deg at 50% 50%,rgba(255,255,255,.14) 0 25%,transparent 0 50%,rgba(255,255,255,.14) 0 75%,transparent 0) 0 0/36px 36px,
   linear-gradient(160deg,#6F7D48,#3E4829)}
-.pf::before{background:
-  repeating-linear-gradient(100deg,rgba(255,255,255,.13) 0 6px,transparent 6px 22px),
-  linear-gradient(160deg,#8C6BB1,#4E3A78)}
 .pt::before{background:
   radial-gradient(circle,rgba(255,255,255,.16) 0 5px,transparent 6px) 0 0/30px 30px,
   linear-gradient(160deg,#1FA39A,#0E5E63)}
@@ -349,6 +346,7 @@ footer a:hover{color:var(--saffron)}
   .steps,.planner-grid{grid-template-columns:repeat(2,1fr)}
   .dest-grid{grid-template-columns:1fr 1fr;grid-template-rows:340px;grid-auto-rows:240px}
   .pg{grid-row:auto;grid-column:span 2}
+  .wide{grid-column:auto}
   .foot-grid{grid-template-columns:1fr 1fr}
   .margin-note{margin-right:-8px}
 }

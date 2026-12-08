@@ -312,60 +312,6 @@ COUNTRIES = [
     ],
   },
   {
-    "slug": "france", "name": "France", "adjective": "French",
-    "title": "France Tailor-Made Trips: Provence, Riviera & Paris | Personally Travel",
-    "description": "Bespoke France itineraries from a local planner: Paris, Provence, the Côte d'Azur and the Loire Valley. See an example trip and start planning yours.",
-    "h1": "France, <em>village by village</em>",
-    "lede": "Hilltop villages, lavender in July, markets on a Sunday morning and the Riviera at golden hour. France, planned around the good life.",
-    "intro": [
-      "France is a country of regions, each with its own food, wine and pace. Paris is the classic start, but the trips people remember are often in the countryside: Provence's markets and hill towns, the perched villages above the Riviera, the châteaux of the Loire.",
-      "We plan France around the small things that make it: the right market day in each village, a table booked at a family bistro, a driver who knows the back roads through the lavender, and Paris museums at the quiet hours.",
-      "Your planner shapes it to you, from a first trip to Paris and Provence to a slow week on the Côte d'Azur.",
-    ],
-    "glance": [
-      ("Best time to go", "May to June and September. Lavender blooms from late June to late July."),
-      ("Ideal length", "8 to 12 days for Paris plus one region."),
-      ("Getting around", "TGV trains between regions, drivers for the villages."),
-      ("Perfect for", "Food and wine lovers, couples and art lovers."),
-    ],
-    "regions": [
-      ("Paris", "Museums at the quiet hours, neighbourhood bistros and the Seine at night."),
-      ("Provence", "The Luberon's hill villages, markets and lavender fields."),
-      ("The Côte d'Azur", "Nice, Èze, Saint-Paul-de-Vence and the coast to Monaco."),
-      ("The Loire Valley", "Châteaux, vineyards and quiet cycling paths."),
-    ],
-    "experts": [],
-    "itinerary": {
-      "title": "Provence &amp; the Riviera", "meta": "Example · 8 days · Luberon, Nice, Èze",
-      "days": [
-        ("Market <em>morning</em>", "The Luberon", [
-          ("08:30", "Market day in a hill village", "Cheese, olives and lavender honey, with time for a coffee in the square."),
-          ("13:00", "Lunch under the plane trees", "A three-course menu du jour, the French way."),
-          ("18:00", "Sunset in Gordes", "The village glowing gold on its hill."),
-        ], "Each village has its own market day. We plan your week around them.", None),
-        ("Ochre &amp; <em>lavender</em>", "Roussillon &amp; Sénanque", [
-          ("09:30", "The ochre trail in Roussillon", "Red and orange cliffs, an easy walk."),
-          ("12:30", "Picnic in the vines", "Packed by the village épicerie."),
-          ("17:00", "Sénanque Abbey", "Lavender in front of the abbey, in season."),
-        ], None, "Out of lavender season? A wine tasting in Châteauneuf-du-Pape instead."),
-        ("Down to the <em>sea</em>", "Provence → Nice", [
-          ("10:00", "Drive to the coast", "Via the perched village of Saint-Paul-de-Vence."),
-          ("16:00", "Old Nice on foot", "The flower market, the old town and the seafront."),
-          ("20:00", "Dinner in the old town", "Socca and Niçoise cooking."),
-        ], "Climb Castle Hill before dinner. Best view of the bay.", None),
-        ("Villages in the <em>sky</em>", "Èze &amp; Cap Ferrat", [
-          ("09:30", "Èze village", "A medieval village above the sea, before the crowds."),
-          ("13:00", "Lunch on Cap Ferrat", "Then a walk on the coastal path."),
-          ("17:30", "Villa Ephrussi gardens", "Nine gardens overlooking both bays."),
-        ], None, "If it rains, the Fondation Maeght modern art museum."),
-      ],
-    },
-    "images": [
-      {"file": "Èze und Cap Ferrat-Grande Corniche.jpg", "alt": "The hilltop village of Èze above the sea with Cap Ferrat beyond", "caption": "Èze and Cap Ferrat, Côte d'Azur", "author": "Tobi 87", "license": "CC BY-SA 3.0"},
-      {"file": "Tour Eiffel Wikimedia Commons.jpg", "alt": "The Eiffel Tower seen from the Champ de Mars, Paris", "caption": "The Eiffel Tower, Paris", "author": "Benh Lieu Song", "license": "CC BY-SA 3.0"},
-    ],
-  },
-  {
     "slug": "turkey", "name": "Turkey", "adjective": "Turkish",
     "title": "Turkey Tailor-Made Trips: Istanbul, Cappadocia & Coast | Personally Travel",
     "description": "Private Turkey trips planned by a local expert: Istanbul, Cappadocia's balloons and the Turquoise Coast by gulet. See an example itinerary and plan yours.",

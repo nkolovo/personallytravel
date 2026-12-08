@@ -14,6 +14,7 @@ LICENSES = {
     "CC BY-SA 3.0": "https://creativecommons.org/licenses/by-sa/3.0/",
     "CC BY-SA 3.0 DE": "https://creativecommons.org/licenses/by-sa/3.0/de/deed.en",
     "CC BY-SA 4.0": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "CC BY 2.0": "https://creativecommons.org/licenses/by/2.0/",
     "CC BY 3.0": "https://creativecommons.org/licenses/by/3.0/",
     "CC BY 4.0": "https://creativecommons.org/licenses/by/4.0/",
     "Free Art License": "https://artlibre.org/licence/lal/en/",
@@ -311,60 +312,6 @@ COUNTRIES = [
     ],
   },
   {
-    "slug": "france", "name": "France", "adjective": "French",
-    "title": "France Tailor-Made Trips: Provence, Riviera & Paris | Personally Travel",
-    "description": "Bespoke France itineraries from a local planner: Paris, Provence, the Côte d'Azur and the Loire Valley. See an example trip and start planning yours.",
-    "h1": "France, <em>village by village</em>",
-    "lede": "Hilltop villages, lavender in July, markets on a Sunday morning and the Riviera at golden hour. France, planned around the good life.",
-    "intro": [
-      "France is a country of regions, each with its own food, wine and pace. Paris is the classic start, but the trips people remember are often in the countryside: Provence's markets and hill towns, the perched villages above the Riviera, the châteaux of the Loire.",
-      "We plan France around the small things that make it: the right market day in each village, a table booked at a family bistro, a driver who knows the back roads through the lavender, and Paris museums at the quiet hours.",
-      "Your planner shapes it to you, from a first trip to Paris and Provence to a slow week on the Côte d'Azur.",
-    ],
-    "glance": [
-      ("Best time to go", "May to June and September. Lavender blooms from late June to late July."),
-      ("Ideal length", "8 to 12 days for Paris plus one region."),
-      ("Getting around", "TGV trains between regions, drivers for the villages."),
-      ("Perfect for", "Food and wine lovers, couples and art lovers."),
-    ],
-    "regions": [
-      ("Paris", "Museums at the quiet hours, neighbourhood bistros and the Seine at night."),
-      ("Provence", "The Luberon's hill villages, markets and lavender fields."),
-      ("The Côte d'Azur", "Nice, Èze, Saint-Paul-de-Vence and the coast to Monaco."),
-      ("The Loire Valley", "Châteaux, vineyards and quiet cycling paths."),
-    ],
-    "experts": [],
-    "itinerary": {
-      "title": "Provence &amp; the Riviera", "meta": "Example · 8 days · Luberon, Nice, Èze",
-      "days": [
-        ("Market <em>morning</em>", "The Luberon", [
-          ("08:30", "Market day in a hill village", "Cheese, olives and lavender honey, with time for a coffee in the square."),
-          ("13:00", "Lunch under the plane trees", "A three-course menu du jour, the French way."),
-          ("18:00", "Sunset in Gordes", "The village glowing gold on its hill."),
-        ], "Each village has its own market day. We plan your week around them.", None),
-        ("Ochre &amp; <em>lavender</em>", "Roussillon &amp; Sénanque", [
-          ("09:30", "The ochre trail in Roussillon", "Red and orange cliffs, an easy walk."),
-          ("12:30", "Picnic in the vines", "Packed by the village épicerie."),
-          ("17:00", "Sénanque Abbey", "Lavender in front of the abbey, in season."),
-        ], None, "Out of lavender season? A wine tasting in Châteauneuf-du-Pape instead."),
-        ("Down to the <em>sea</em>", "Provence → Nice", [
-          ("10:00", "Drive to the coast", "Via the perched village of Saint-Paul-de-Vence."),
-          ("16:00", "Old Nice on foot", "The flower market, the old town and the seafront."),
-          ("20:00", "Dinner in the old town", "Socca and Niçoise cooking."),
-        ], "Climb Castle Hill before dinner. Best view of the bay.", None),
-        ("Villages in the <em>sky</em>", "Èze &amp; Cap Ferrat", [
-          ("09:30", "Èze village", "A medieval village above the sea, before the crowds."),
-          ("13:00", "Lunch on Cap Ferrat", "Then a walk on the coastal path."),
-          ("17:30", "Villa Ephrussi gardens", "Nine gardens overlooking both bays."),
-        ], None, "If it rains, the Fondation Maeght modern art museum."),
-      ],
-    },
-    "images": [
-      {"file": "Èze und Cap Ferrat-Grande Corniche.jpg", "alt": "The hilltop village of Èze above the sea with Cap Ferrat beyond", "caption": "Èze and Cap Ferrat, Côte d'Azur", "author": "Tobi 87", "license": "CC BY-SA 3.0"},
-      {"file": "Tour Eiffel Wikimedia Commons.jpg", "alt": "The Eiffel Tower seen from the Champ de Mars, Paris", "caption": "The Eiffel Tower, Paris", "author": "Benh Lieu Song", "license": "CC BY-SA 3.0"},
-    ],
-  },
-  {
     "slug": "turkey", "name": "Turkey", "adjective": "Turkish",
     "title": "Turkey Tailor-Made Trips: Istanbul, Cappadocia & Coast | Personally Travel",
     "description": "Private Turkey trips planned by a local expert: Istanbul, Cappadocia's balloons and the Turquoise Coast by gulet. See an example itinerary and plan yours.",
@@ -472,6 +419,116 @@ COUNTRIES = [
       {"file": "Hallstatt - Gesamtansicht.jpg", "alt": "The lakeside village of Hallstatt under steep Alpine slopes", "caption": "Hallstatt, Salzkammergut", "author": "Taxiarchos228", "license": "Free Art License"},
       {"file": "Salzburg Altstadt Panorama 20170409 02.jpg", "alt": "Panorama of Salzburg's old town and Hohensalzburg Fortress", "caption": "Salzburg's old town and fortress", "author": "Uoaei1", "license": "CC BY-SA 4.0"},
       {"file": "Schloss Schönbrunn Wien 2014 (Zuschnitt 1).jpg", "alt": "The yellow facade of Schönbrunn Palace in Vienna", "caption": "Schönbrunn Palace, Vienna", "author": "Thomas Wolf", "license": "CC BY-SA 3.0 DE"},
+    ],
+  },
+  {
+    "slug": "switzerland", "name": "Switzerland", "adjective": "Swiss",
+    "title": "Switzerland Tailor-Made Trips: Alps, Lakes & Scenic Trains | Personally Travel",
+    "description": "Bespoke Switzerland itineraries from a local planner: Zermatt and the Matterhorn, the Bernese Oberland, Lucerne and the scenic rail routes. See an example trip and plan yours.",
+    "h1": "Switzerland, <em>above the clouds</em>",
+    "lede": "Glacier trains, lakeside towns and mountain huts with a view of the Matterhorn. Switzerland, planned by someone who knows which cable car to take first.",
+    "intro": [
+      "Switzerland fits more scenery into a small country than almost anywhere in Europe: waterfalls pouring off cliffs, glacier lakes, car-free mountain villages and cities on the water.",
+      "Getting around is famously easy, but the best days still take planning. We time the high summits for clear mornings, book the panoramic trains in the right direction, and find the family-run hotels and mountain restaurants that make a trip feel personal.",
+      "Summer hiking, a winter week in the snow or a slow journey by rail from lake to lake: your planner writes it around you, with a plan B for the days the clouds come down.",
+    ],
+    "glance": [
+      ("Best time to go", "June to September for hiking and the lakes; December to March for snow and Christmas markets."),
+      ("Ideal length", "7 to 10 days for two or three bases."),
+      ("Getting around", "Trains, boats and cable cars on one pass, plus private transfers where it helps."),
+      ("Perfect for", "Hikers, families, rail lovers and winter travellers."),
+    ],
+    "regions": [
+      ("Zermatt & the Valais", "The Matterhorn, the Gornergrat railway and a car-free village."),
+      ("The Bernese Oberland", "Lauterbrunnen's waterfalls, Grindelwald and the Jungfrau."),
+      ("Lucerne & Central Switzerland", "The Chapel Bridge, lake steamers and Mount Pilatus."),
+      ("Ticino & the Engadine", "Palm-lined Italian-speaking lakes and St. Moritz's high valley."),
+    ],
+    "experts": [],
+    "itinerary": {
+      "title": "Lakes, peaks &amp; panoramic trains", "meta": "Example · 8 days · Lucerne, Lauterbrunnen, Zermatt",
+      "days": [
+        ("A city on the <em>lake</em>", "Lucerne", [
+          ("10:00", "The old town and Chapel Bridge", "Painted bridge panels and frescoed squares with a local guide."),
+          ("13:30", "Lake steamer to Vitznau", "Lunch on deck as the mountains close in."),
+          ("16:00", "Cogwheel railway up Rigi", "Back down by cable car to Weggis for the evening."),
+        ], "Sit on the right-hand side of the steamer going out. That's where the views are.", None),
+        ("Valley of <em>waterfalls</em>", "Lucerne → Lauterbrunnen", [
+          ("09:00", "Panoramic train over the Brünig Pass", "Reserved seats with big windows."),
+          ("13:00", "Lunch in Wengen", "A car-free village above the valley."),
+          ("16:00", "Trümmelbach Falls", "Glacier water thundering through the inside of the mountain."),
+        ], None, "Low cloud? We swap the high trip for Lake Brienz by boat and Iseltwald's quiet shore."),
+        ("The top of <em>Europe</em>", "Jungfraujoch", [
+          ("08:00", "Early train to the Jungfraujoch", "The first departure, before the crowds and the cloud."),
+          ("12:30", "Lunch at Kleine Scheidegg", "Under the north face of the Eiger."),
+          ("16:00", "Walk down to Wengen", "An easy downhill trail through the meadows."),
+        ], "Check the summit webcam with us the night before. We'll move the day if it's clouded in.", None),
+        ("Face to face with the <em>Matterhorn</em>", "Zermatt", [
+          ("08:30", "Gornergrat railway", "Up to 3,089 metres with the Matterhorn in front of you."),
+          ("11:00", "Walk past the Riffelsee", "The mountain reflected in the lake on a still morning."),
+          ("19:30", "Fondue in a mountain hut", "Then back down by the last train."),
+        ], None, "If the Matterhorn hides, the Glacier Paradise cable car often climbs above the cloud."),
+      ],
+    },
+    "images": [
+      {"file": "043 Lauterbrunnen Photo by Giles Laurent.jpg", "alt": "The village of Lauterbrunnen in its steep green valley, with a waterfall dropping from the cliffs", "caption": "Lauterbrunnen in spring", "author": "Giles Laurent", "license": "CC BY-SA 4.0"},
+      {"file": "Matterhorn Riffelsee 2005-06-11.jpg", "alt": "The Matterhorn reflected in the still water of the Riffelsee", "caption": "The Matterhorn from the Riffelsee, Zermatt", "author": "Dirk Beyer", "license": "CC BY-SA 3.0"},
+      {"file": "Luzern asv2022-10 Kapellbrücke img1.jpg", "alt": "Lucerne's wooden Chapel Bridge and water tower lit up at night", "caption": "The Chapel Bridge, Lucerne", "author": "A.Savin", "license": "Free Art License"},
+    ],
+  },
+  {
+    "slug": "belgium", "name": "Belgium", "adjective": "Belgian",
+    "title": "Belgium Tailor-Made Trips: Bruges, Ghent & Brussels | Personally Travel",
+    "description": "Private Belgium trips from a local planner: Brussels, Bruges, Ghent, Antwerp and the Ardennes. Chocolate, beer, art and canals. See an example itinerary and plan yours.",
+    "h1": "Belgium, <em>canal by canal</em>",
+    "lede": "Medieval squares, Flemish masters, chocolate makers and abbey beer. Belgium, planned by someone who knows where the locals eat.",
+    "intro": [
+      "Belgium is small enough to cross in a couple of hours and rich enough to fill weeks. Its cities are among the best preserved in Europe, its painters changed the history of art, and its kitchens take chocolate, beer and frites very seriously.",
+      "We plan it at an unhurried pace: Bruges early in the morning and after the day-trippers leave, Ghent by boat, Brussels' Grand-Place at night, and tables at the brasseries and estaminets that never make the lists.",
+      "Add the Ardennes for forests, castles and river valleys, or the battlefields of Flanders for a quieter, moving day. Your planner fits it all together around you.",
+    ],
+    "glance": [
+      ("Best time to go", "April to June and September; late November to December for Christmas markets."),
+      ("Ideal length", "5 to 8 days for Brussels, Bruges and Ghent; add 2 for the Ardennes."),
+      ("Getting around", "Fast, frequent trains between cities; a driver for the countryside."),
+      ("Perfect for", "Food and beer lovers, art lovers and short city breaks."),
+    ],
+    "regions": [
+      ("Brussels", "The Grand-Place, Art Nouveau houses and the Magritte Museum."),
+      ("Bruges", "Canals, almshouses and the Belfry, best before 10am."),
+      ("Ghent & Antwerp", "The Ghent Altarpiece, the Graslei and Rubens' house."),
+      ("The Ardennes", "Forests, castles and riverside towns like Dinant and Durbuy."),
+    ],
+    "experts": [],
+    "itinerary": {
+      "title": "Flanders, slowly", "meta": "Example · 6 days · Brussels, Ghent, Bruges",
+      "days": [
+        ("The most beautiful <em>square</em>", "Brussels", [
+          ("10:00", "The Grand-Place and the Galeries", "Guildhalls, the town hall and Europe's oldest shopping arcade."),
+          ("13:00", "Lunch in a classic brasserie", "Moules-frites or carbonnade, with a Belgian beer."),
+          ("15:00", "Chocolate workshop", "With a chocolatier in the Sablon, and a box to take home."),
+        ], "Come back to the Grand-Place after dark. The lights on the guildhalls are the best part.", None),
+        ("Art Nouveau &amp; <em>Magritte</em>", "Brussels", [
+          ("10:00", "Art Nouveau walk", "Horta's houses with a guide who opens a few private doors."),
+          ("14:00", "The Magritte Museum", "The largest collection of his work in the world."),
+          ("19:30", "Dinner in Sainte-Catherine", "The old fish market quarter."),
+        ], None, "Monday closures? We swap in the Musical Instruments Museum's rooftop café."),
+        ("Mystic <em>Lamb</em>", "Brussels → Ghent", [
+          ("09:30", "Train to Ghent", "Half an hour on the express."),
+          ("11:00", "The Ghent Altarpiece", "Van Eyck's masterpiece in St Bavo's Cathedral."),
+          ("16:00", "Boat on the Leie", "Past the Graslei and Korenlei guild houses."),
+        ], "Ghent is livelier and less crowded than Bruges. Many travellers like it more.", None),
+        ("Bruges <em>before the crowds</em>", "Bruges", [
+          ("08:00", "The Rozenhoedkaai at first light", "The postcard view, with nobody else in it."),
+          ("10:00", "Climb the Belfry", "366 steps to the bells and the view over the rooftops."),
+          ("15:00", "Beer tasting in a family brewery", "Brewed in the old town since the 1500s."),
+        ], None, "Rainy day? The Groeninge Museum's Flemish Primitives and a long lunch."),
+      ],
+    },
+    "images": [
+      {"file": "Belgique - Bruxelles - Grand-Place - Côté nord-est.jpg", "alt": "The ornate guildhalls of the Grand-Place in Brussels", "caption": "The Grand-Place, Brussels", "author": "EmDee", "license": "CC BY-SA 3.0"},
+      {"file": "Bruegge View from Rozenhoedkaai.jpg", "alt": "Bruges canal at the Rozenhoedkaai with the Belfry tower behind", "caption": "The Rozenhoedkaai, Bruges", "author": "Arcalino", "license": "CC BY-SA 3.0"},
+      {"file": "Gent - Graslei (48188680771).jpg", "alt": "Guild houses along the Graslei quay on the river Leie in Ghent", "caption": "The Graslei, Ghent", "author": "Fred Romero", "license": "CC BY 2.0"},
     ],
   },
 ]

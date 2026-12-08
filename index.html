@@ -299,6 +299,7 @@ textarea.input{resize:vertical;min-height:88px;margin-bottom:1.2rem}
 .field-hint{font-size:.8rem;color:var(--muted);margin:.45rem 0 1.1rem}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 .form-error{font-size:.85rem;color:var(--terracotta);margin-bottom:.9rem}
+.chips.invalid .chip,.input.invalid{border-color:var(--terracotta)}
 .form-error a{color:inherit;text-decoration:underline}
 .form-card .btn[disabled]{opacity:.7;cursor:wait}
 .form-ref{font-size:.85rem;color:var(--muted);margin-top:.6rem}
@@ -750,18 +751,20 @@ footer a:hover{color:var(--saffron)}
         <div class="row">
           <div>
             <label class="field-label" for="when">When</label>
-            <select class="input" id="when">
+            <select class="input" id="when" required>
+              <option value="" selected disabled>Choose…</option>
               <option>Spring 2027</option>
-              <option selected>Summer 2027</option>
+              <option>Summer 2027</option>
               <option>Autumn 2027</option>
               <option>Not sure yet</option>
             </select>
           </div>
           <div>
             <label class="field-label" for="who">Who's going</label>
-            <select class="input" id="who">
+            <select class="input" id="who" required>
+              <option value="" selected disabled>Choose…</option>
               <option>Just me</option>
-              <option selected>A couple</option>
+              <option>A couple</option>
               <option>Family with kids</option>
               <option>Group of friends</option>
               <option>Honeymoon</option>
@@ -779,8 +782,8 @@ footer a:hover{color:var(--saffron)}
           </div>
         </div>
         <label class="field-label" for="budget">Trip budget</label>
-        <select class="input" id="budget">
-          <option value="" selected>Choose a range</option>
+        <select class="input" id="budget" required>
+          <option value="" selected disabled>Choose a range</option>
           <option>Under $5k</option>
           <option>$5k – $10k</option>
           <option>$10k – $15k</option>
@@ -790,10 +793,11 @@ footer a:hover{color:var(--saffron)}
           <option>Not sure yet</option>
         </select>
         <p class="field-hint">We work within your budget, whatever it is.</p>
-        <label class="field-label" for="dream">The dream, in a sentence <span style="text-transform:none;letter-spacing:0;font-weight:400;color:var(--muted)">(optional)</span></label>
-        <textarea class="input" id="dream" placeholder="Slow mornings, a boat day, and one unforgettable dinner…"></textarea>
+        <label class="field-label" for="dream">The dream, in a sentence</label>
+        <textarea class="input" id="dream" required placeholder="Slow mornings, a boat day, and one unforgettable dinner…"></textarea>
 
         <div class="hp" aria-hidden="true"><label for="website">Leave this empty</label><input id="website" type="text" tabindex="-1" autocomplete="off"/></div>
+        <p class="form-error" id="formInvalid" role="alert" hidden>Please fill in every field, and pick at least one destination.</p>
         <p class="form-error" id="formError" role="alert" hidden>Sorry, that didn't send. Please try again, or email us at <a href="mailto:hello@personally.travel">hello@personally.travel</a>.</p>
         <button type="submit" class="btn">Send to a planner <span class="arrow">→</span></button>
         <p class="form-fine">We'll only use your details to plan your trip.</p>
@@ -830,7 +834,7 @@ footer a:hover{color:var(--saffron)}
         <h4>Contact</h4>
         <ul>
           <li><a href="mailto:hello@personally.travel">hello@personally.travel</a></li>
-          <li><a href="#">+30 210 000 0000</a></li>
+          <li><a href="tel:+15197889046">+1 519 788 9046</a></li>
           <li>Athens, Greece</li>
         </ul>
       </div>
@@ -911,7 +915,8 @@ tabs.forEach((t, i) => {
 
 // Trip form: destination chips (also pre-selected from destination posters)
 const chips = [...document.querySelectorAll('.chip')];
-chips.forEach(c => c.addEventListener('click', () => c.setAttribute('aria-pressed', c.getAttribute('aria-pressed') !== 'true')));
+chips.forEach(c => c.addEventListener('click', () => { c.setAttribute('aria-pressed', c.getAttribute('aria-pressed') !== 'true'); c.parentElement.classList.remove('invalid'); }));
+document.querySelectorAll('#tripForm .input').forEach(f => f.addEventListener('input', () => f.classList.remove('invalid')));
 document.querySelectorAll('.poster').forEach(p => p.addEventListener('click', () => {
   const chip = chips.find(c => c.textContent === p.dataset.dest);
   if (chip) chip.setAttribute('aria-pressed', 'true');
@@ -926,8 +931,19 @@ document.getElementById('tripForm').addEventListener('submit', async e => {
   const name = document.getElementById('name');
   const email = document.getElementById('email');
   const err = document.getElementById('formError');
-  if (!name.value.trim()) return name.focus();
-  if (!email.checkValidity() || !email.value) return email.focus();
+  const invalidMsg = document.getElementById('formInvalid');
+  const chipGroup = document.querySelector('.chips');
+  const picked = chips.some(c => c.getAttribute('aria-pressed') === 'true');
+  const fields = ['when', 'who', 'name', 'email', 'budget', 'dream'].map(id => document.getElementById(id));
+  const bad = fields.filter(f => !f.value.trim() || !f.checkValidity());
+  chipGroup.classList.toggle('invalid', !picked);
+  fields.forEach(f => f.classList.toggle('invalid', bad.includes(f)));
+  if (!picked || bad.length) {
+    invalidMsg.hidden = false;
+    (picked ? bad[0] : chips[0]).focus();
+    return;
+  }
+  invalidMsg.hidden = true;
   err.hidden = true;
 
   const data = new URLSearchParams({

@@ -1,0 +1,477 @@
+# Content for the country pages. Edit this file, then run:
+#   python3 tools/build_pages.py
+#
+# experts: list one or more planners per country. Leave the list empty to show
+#   the "planner coming soon" placeholder card. A planner can have a photo:
+#   put the file in images/planners/ and set "photo": "images/planners/chris.jpg".
+# images: the first image is the page's hero; the rest form the gallery.
+#   "file" is the exact Wikimedia Commons file name (hot-linked for now).
+#   To use your own photo instead, set "src": "images/countries/greece-1.jpg"
+#   and drop "file", "author", "license" and "license_url".
+
+LICENSES = {
+    "CC BY-SA 2.0": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "CC BY-SA 3.0": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "CC BY-SA 3.0 DE": "https://creativecommons.org/licenses/by-sa/3.0/de/deed.en",
+    "CC BY-SA 4.0": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "CC BY 3.0": "https://creativecommons.org/licenses/by/3.0/",
+    "CC BY 4.0": "https://creativecommons.org/licenses/by/4.0/",
+    "Free Art License": "https://artlibre.org/licence/lal/en/",
+    "Public domain": "",
+}
+
+# Placeholder planners from the homepage. Real planners, bios and photos to come.
+CHRIS = {"name": "Chris", "initials": "C", "color": "p1", "region": "Greek Islands & Athens",
+         "bio": "Plans every Greece trip personally, from the first call to the last ferry home.",
+         "secret": "Folegandros in late September. Warm sea, empty lanes."}
+MARCO = {"name": "Marco", "initials": "MR", "color": "p2", "region": "Amalfi Coast & Sicily",
+         "bio": "A Neapolitan who knows which lemon grove serves lunch and which boatman to call at dawn.",
+         "secret": "Skip Positano's beach — take the path to Fornillo."}
+ANA = {"name": "Ana", "initials": "AB", "color": "p3", "region": "Dalmatian Coast",
+       "bio": "Sails the coast from Split to Dubrovnik every season; friends with half the konobas on Vis.",
+       "secret": "Stiniva cove by boat, before 9am. Trust me."}
+INES = {"name": "Inês", "initials": "IS", "color": "p4", "region": "Portugal & Andalusia",
+        "bio": "Lisbon-born, Alentejo at heart — wine country, cork forests and the Atlantic wild coast.",
+        "secret": "Comporta's rice fields at golden hour, then fish on the grill."}
+
+COUNTRIES = [
+  {
+    "slug": "greece", "name": "Greece", "adjective": "Greek",
+    "title": "Greece Tailor-Made Trips & Island Itineraries | Personally Travel",
+    "description": "Private, tailor-made Greece trips planned by a local expert: Athens, the Cyclades, Crete and the Peloponnese. See an example itinerary and start planning yours.",
+    "h1": "Greece, <em>the way locals do it</em>",
+    "lede": "Island-hopping without the queues, ruins before the crowds and tavernas with no website. A Greece trip written from scratch by someone who lives it.",
+    "intro": [
+      "Greece is more than a postcard of blue domes. It is six thousand islands, two and a half thousand years of history you can walk through, and a way of eating that turns lunch into the afternoon.",
+      "The hard part is the logistics. Ferry timetables change with the season and the wind, the famous sunsets come with famous crowds, and the best tables are rarely online. That is where a local planner earns their keep: the right island for your pace, ferries that actually connect, and a plan B for the days the meltemi blows.",
+      "Whether it is your first trip to Athens and Santorini or your fifth summer in the Aegean, we write every day around you, from a private sail around Milos to a quiet morning at Delphi before the coaches arrive.",
+    ],
+    "glance": [
+      ("Best time to go", "Late May to June and September to mid-October: warm sea, fewer crowds. July and August are hot and busy."),
+      ("Ideal length", "8 to 14 days for Athens plus two or three islands."),
+      ("Getting around", "Ferries and short flights between islands, private drivers on land."),
+      ("Perfect for", "Honeymoons, families, food lovers and history buffs."),
+    ],
+    "regions": [
+      ("Athens", "The Acropolis at opening time, rooftop dinners in Plaka and day trips to Sounion."),
+      ("The Cyclades", "Milos, Folegandros, Naxos, Paros and Santorini, each with its own rhythm."),
+      ("Crete", "Gorges, Minoan palaces, Chania's old harbour and the best food in Greece."),
+      ("The Peloponnese", "Nafplio, Mycenae, Olympia and the wild Mani peninsula."),
+    ],
+    "experts": [CHRIS],
+    "itinerary": {
+      "title": "The Cyclades, slowly", "meta": "Example · 10 days · Athens, Milos, Folegandros, Santorini",
+      "days": [
+        ("Athens before the heat", "Athens", [
+          ("08:00", "The Acropolis at opening time", "Beat the tour groups and the midday sun; your guide meets you at the gate."),
+          ("13:00", "Lunch in Koukaki", "Simple, seasonal Greek cooking a few streets from the museum."),
+          ("19:30", "Sunset on a rooftop in Plaka", "The Parthenon lit up across the rooftops."),
+        ], "Book the Acropolis Museum for the afternoon: it's air-conditioned and the views back to the rock are superb.", None),
+        ("Arrive, exhale, <em>swim</em>", "Piraeus → Milos", [
+          ("07:15", "Fast ferry from Piraeus", "Seats reserved, driver waiting at Adamas port."),
+          ("13:30", "Lunch by the harbour", "Order whatever the fishing boats brought in that morning."),
+          ("19:20", "Sunset at Sarakiniko", "The moon-white rocks turn pink. Arrive early for the best ledge."),
+        ], "Bring a light layer for Sarakiniko: the rocks hold the wind after dark.", None),
+        ("Sea caves &amp; <em>salt hair</em>", "Around Milos by boat", [
+          ("09:30", "Private boat to Kleftiko", "Before the day boats arrive, so the arches are almost yours."),
+          ("12:00", "Swim stop at Gerakas", "Only reachable by sea. Snorkels on board."),
+          ("20:30", "Evening wander in Plaka", "Follow the lanes up to the castle for the lights."),
+        ], None, "If the meltemi picks up, the boat switches to the sheltered south coast."),
+        ("Santorini, <em>the quiet way</em>", "Folegandros → Santorini", [
+          ("10:00", "Ferry to Santorini, driver waiting", "Straight past the port queues to your hotel in Imerovigli."),
+          ("15:00", "Volcanic wine tasting", "A small family estate where the vines are woven into baskets against the wind."),
+          ("19:40", "Sunset dinner in Imerovigli", "The same caldera view as Oia, a fraction of the crowd."),
+        ], "Walk to Skaros Rock at dawn. You'll have it to yourselves.", "Ferry strike? A private speedboat is on standby."),
+      ],
+    },
+    "images": [
+      {"file": "Panoramic view of Oia, Santorini island (Thira), Greece.jpg", "alt": "Panoramic view of Oia's white houses on the Santorini caldera", "caption": "Oia, Santorini", "author": "Mstyslav Chernov", "license": "CC BY-SA 3.0"},
+      {"file": "Sunset of Mykonos.jpg", "alt": "Sunset over the sea and windmills of Mykonos", "caption": "Sunset on Mykonos", "author": "Roberto Faccenda", "license": "CC BY-SA 2.0"},
+      {"file": "Meteora Agios Triadas IMG 7632.jpg", "alt": "Holy Trinity Monastery perched on a rock pillar at Meteora", "caption": "Holy Trinity Monastery, Meteora", "author": "Dido3", "license": "CC BY-SA 3.0"},
+    ],
+  },
+  {
+    "slug": "italy", "name": "Italy", "adjective": "Italian",
+    "title": "Italy Tailor-Made Trips: Amalfi, Tuscany & Sicily | Personally Travel",
+    "description": "Bespoke Italy itineraries from a local planner: the Amalfi Coast, Tuscany, Sicily and the lakes. See an example trip and start planning yours.",
+    "h1": "Italy, <em>con calma</em>",
+    "lede": "Lemon groves above the sea, long lunches among the vines and the art you came for without the queue. Italy, planned by someone who knows which door to knock on.",
+    "intro": [
+      "Italy rewards the traveller who slows down. Rush from Rome to Florence to Venice and you see the queues; give each place room and you find the family trattoria, the hill town at dusk and the boat that takes you to a cove no road reaches.",
+      "Our Italy trips are built around that pace. We time the Amalfi Coast for the early boats, book the Uffizi and the Vatican at the quiet hours, and find the agriturismo in the Val d'Orcia where dinner comes from the garden.",
+      "From a first visit to a return to the Sicilian baroque, your planner writes each day for you, and stays a message away while you travel.",
+    ],
+    "glance": [
+      ("Best time to go", "April to June and September to October. August is hot and many Italians are on holiday too."),
+      ("Ideal length", "10 to 14 days for two regions without rushing."),
+      ("Getting around", "Fast trains between cities, private drivers and boats on the coast."),
+      ("Perfect for", "Food and wine lovers, art lovers and couples."),
+    ],
+    "regions": [
+      ("The Amalfi Coast", "Positano, Ravello and Amalfi, plus boat days to Capri."),
+      ("Tuscany", "Florence, Siena and the cypress-lined Val d'Orcia."),
+      ("Sicily", "Taormina, Etna's vineyards and the baroque towns of the south-east."),
+      ("The Lakes", "Como and Garda: villas, gardens and slow boat rides."),
+    ],
+    "experts": [MARCO],
+    "itinerary": {
+      "title": "Amalfi to the Val d'Orcia", "meta": "Example · 9 days · Amalfi Coast, Tuscany",
+      "days": [
+        ("Arrive on the <em>coast</em>", "Naples → Ravello", [
+          ("11:00", "Private driver from Naples", "Along the coast road with a stop for the first view of Positano."),
+          ("16:00", "Villa gardens in Ravello", "Villa Cimbrone's Terrace of Infinity, quieter in the late afternoon."),
+          ("20:00", "Dinner above the sea", "Local pasta with lemons grown on the same hillside."),
+        ], "Ravello is calmer than Positano and the views are even better. Sleep up here.", None),
+        ("A day on the <em>water</em>", "Amalfi Coast by boat", [
+          ("09:30", "Private boat from Amalfi", "Grottoes, coves and a swim stop below the cliffs."),
+          ("13:00", "Lunch at a beach club", "Reachable by boat, with your table on the water."),
+          ("18:00", "Aperitivo in Positano", "Arrive by sea and skip the traffic entirely."),
+        ], None, "If the sea is rough, we switch to the Path of the Gods walk with a guide."),
+        ("Into <em>Tuscany</em>", "Naples → Florence → Val d'Orcia", [
+          ("09:00", "Fast train to Florence", "First-class seats, driver waiting at the station."),
+          ("15:00", "Check in at an agriturismo", "A working farm among the cypress trees near Pienza."),
+          ("19:30", "Pecorino tasting at sunset", "Pienza's cheese is the town's pride. Try it aged in walnut leaves."),
+        ], "Ask for a room facing west. The light over the valley at dusk is the whole point.", None),
+        ("Wine, stone &amp; <em>slow lunches</em>", "Montalcino &amp; Montepulciano", [
+          ("10:30", "Brunello tasting in Montalcino", "A small family cellar, not a tour bus stop."),
+          ("13:30", "Long lunch in the hills", "Pici pasta and the wine you just tasted."),
+          ("17:00", "Golden hour in the Val d'Orcia", "Your driver knows the viewpoints from the postcards."),
+        ], None, "Too hot for the hills? A thermal pool afternoon in Bagno Vignoni instead."),
+      ],
+    },
+    "images": [
+      {"file": "Atrani (Costiera Amalfitana, 23-8-2011).jpg", "alt": "The village of Atrani tumbling down to the sea on the Amalfi Coast", "caption": "Atrani, Amalfi Coast", "author": "Paolo Costa Baldi", "license": "CC BY 3.0"},
+      {"file": "AmalfiCoast.jpg", "alt": "Panorama of the Amalfi Coast cliffs and towns", "caption": "The Amalfi Coast", "author": "Michael Gimelfarb", "license": "CC BY-SA 3.0"},
+      {"file": "In Val d'Orcia.jpg", "alt": "Rolling hills and a hay bale in the Val d'Orcia, Tuscany", "caption": "Val d'Orcia, Tuscany", "author": "JP Vets", "license": "CC BY-SA 4.0"},
+    ],
+  },
+  {
+    "slug": "spain", "name": "Spain", "adjective": "Spanish",
+    "title": "Spain Tailor-Made Trips: Andalusia & Beyond | Personally Travel",
+    "description": "Private Spain trips designed by a local planner: Seville, Granada, Córdoba, the Basque Country and the Balearics. See an example itinerary and plan yours.",
+    "h1": "Spain, <em>after dark</em> and before noon",
+    "lede": "Flamenco in a Seville courtyard, the Alhambra in the cool of the morning and dinner at ten. Spain, planned to its own clock.",
+    "intro": [
+      "Spain runs on its own timetable, and the best trips follow it. Mornings for the Moorish palaces before the heat, long lunches, a siesta, and then the cities come alive after dark.",
+      "We plan Andalusia around that rhythm: the Alhambra at opening time with a guide who tells its stories, the white villages by car, and tapas in Seville with someone who knows which bar does what best.",
+      "Further north, the Basque Country offers some of the best eating in Europe, and the Balearics give you calm coves and quiet villages away from the party towns. Your planner fits them together around you.",
+    ],
+    "glance": [
+      ("Best time to go", "March to May and late September to November. Andalusia is very hot in July and August."),
+      ("Ideal length", "8 to 12 days for Andalusia; add 4 days for the Basque Country."),
+      ("Getting around", "High-speed trains between cities, a car or driver for the villages."),
+      ("Perfect for", "Food lovers, culture seekers and night owls."),
+    ],
+    "regions": [
+      ("Seville", "Plaza de España, the Alcázar, tapas and flamenco."),
+      ("Granada & Córdoba", "The Alhambra, the Albaicín and the Mezquita."),
+      ("The Basque Country", "San Sebastián's pintxos bars and Bilbao's Guggenheim."),
+      ("The Balearics", "Mallorca's mountain villages and Menorca's quiet coves."),
+    ],
+    "experts": [INES],
+    "itinerary": {
+      "title": "Andalusia in spring", "meta": "Example · 8 days · Seville, Córdoba, Granada",
+      "days": [
+        ("Orange blossom &amp; <em>tiles</em>", "Seville", [
+          ("09:30", "The Real Alcázar with a guide", "Royal palaces and gardens before the day warms up."),
+          ("14:00", "Long lunch in Triana", "The ceramics quarter across the river."),
+          ("21:30", "Flamenco in a small venue", "An intimate show, not a dinner theatre."),
+        ], "Plaza de España is at its best in the late afternoon light. Go after siesta.", None),
+        ("The great <em>mosque</em>", "Seville → Córdoba", [
+          ("09:00", "Train to Córdoba", "Just 45 minutes on the high-speed line."),
+          ("10:30", "The Mezquita, guided", "A forest of striped arches with a cathedral in the middle."),
+          ("13:30", "Salmorejo in the Jewish quarter", "Córdoba's cold tomato soup, the original."),
+        ], None, "In May, swap the afternoon for the Patios Festival's flower-filled courtyards."),
+        ("Palaces of the <em>Nasrids</em>", "Granada", [
+          ("08:30", "The Alhambra at opening time", "Timed tickets for the Nasrid Palaces, booked months ahead."),
+          ("13:30", "Lunch in the Realejo quarter", "Tapas come free with every drink in Granada."),
+          ("19:30", "Sunset at Mirador de San Nicolás", "The Alhambra glowing red across the valley."),
+        ], "Alhambra tickets sell out early. We book them as soon as your dates are set.", None),
+        ("White villages &amp; <em>mountains</em>", "Las Alpujarras", [
+          ("10:00", "Drive into the Sierra Nevada", "Whitewashed villages clinging to the hillside."),
+          ("13:00", "Mountain lunch with a view", "Cured ham from the high villages, local wine."),
+          ("17:00", "Walk between villages", "An easy trail between Pampaneira and Bubión."),
+        ], None, "If the mountain roads close, a hammam afternoon back in Granada."),
+      ],
+    },
+    "images": [
+      {"file": "Plaza de España (Sevilla) - 01.jpg", "alt": "The curved, tiled Plaza de España in Seville", "caption": "Plaza de España, Seville", "author": "Carlos Delgado", "license": "CC BY-SA 4.0"},
+      {"file": "Alhambra in the evening.jpg", "alt": "The Alhambra palace at dusk seen from the Albaicín", "caption": "The Alhambra, Granada", "author": "Jebulon", "license": "Public domain"},
+      {"file": "Alhambra evening panorama Mirador San Nicolas sRGB-1.jpg", "alt": "Evening panorama of the Alhambra with the Sierra Nevada behind", "caption": "The Alhambra from Mirador de San Nicolás", "author": "Kim Hansen", "license": "CC BY-SA 3.0"},
+    ],
+  },
+  {
+    "slug": "croatia", "name": "Croatia", "adjective": "Croatian",
+    "title": "Croatia Tailor-Made Trips & Island Hopping | Personally Travel",
+    "description": "Bespoke Croatia itineraries from a local planner: Dubrovnik, Split, Hvar, Vis and Plitvice Lakes. See an example trip and start planning yours.",
+    "h1": "Croatia, <em>island by island</em>",
+    "lede": "Medieval walls, a thousand islands and coves you can only reach by boat. The Dalmatian Coast, planned by someone who sails it every season.",
+    "intro": [
+      "Croatia's coast is made for exploring by sea. More than a thousand islands sit off the Dalmatian Coast, and the best of them still have fishing villages, family wineries and coves with no road.",
+      "We plan the coast around the boats: a private skipper between Split, Hvar and Vis, Dubrovnik's walls early in the morning before the cruise ships arrive, and dinners at konobas where the menu is whatever came in that day.",
+      "Inland, the waterfalls of Plitvice and the hill towns of Istria are worth the detour. Your planner fits them in without turning the trip into a road race.",
+    ],
+    "glance": [
+      ("Best time to go", "May, June and September: warm sea, calmer towns. July and August are busy."),
+      ("Ideal length", "7 to 12 days along the coast; add 2 days for Plitvice."),
+      ("Getting around", "Catamarans and private boats on the coast, drivers inland."),
+      ("Perfect for", "Sailors, swimmers, families and wine lovers."),
+    ],
+    "regions": [
+      ("Dubrovnik", "The old town walls, Lokrum island and the Pelješac wine coast."),
+      ("Split & Hvar", "Diocletian's Palace, lavender fields and Hvar's harbour."),
+      ("Vis & the outer islands", "Quiet villages, the Blue Cave and Stiniva cove."),
+      ("Plitvice & Istria", "Waterfall lakes, truffle hills and Rovinj."),
+    ],
+    "experts": [ANA],
+    "itinerary": {
+      "title": "The Dalmatian Coast by boat", "meta": "Example · 8 days · Split, Hvar, Vis, Dubrovnik",
+      "days": [
+        ("An emperor's <em>palace</em>", "Split", [
+          ("10:00", "Diocletian's Palace with a guide", "A Roman palace that people still live in."),
+          ("13:30", "Lunch in the old town", "Black risotto and a glass of Pošip."),
+          ("19:00", "Sunset on Marjan hill", "A short walk above the city and the islands."),
+        ], "Climb the bell tower early. The steps get crowded by 11.", None),
+        ("Lavender &amp; <em>harbour lights</em>", "Split → Hvar", [
+          ("09:00", "Catamaran to Hvar", "An hour across, with your bags taken to the hotel."),
+          ("11:30", "Pakleni islands by boat", "Pine-fringed coves just off Hvar town."),
+          ("20:00", "Dinner above the harbour", "Look down on the boats coming in."),
+        ], None, "If the bora blows, we swap the boat for an inland drive through the lavender villages."),
+        ("The island <em>that time forgot</em>", "Hvar → Vis", [
+          ("09:30", "Private skipper to Vis", "Stop at the Blue Cave on Biševo on the way."),
+          ("13:00", "Swim at Stiniva", "A cove inside a ring of cliffs. Best before the day boats."),
+          ("20:00", "Konoba dinner in Komiža", "Fish baked under the peka, ordered in advance."),
+        ], "Order the peka a day ahead. It takes hours, and it's worth it.", None),
+        ("Walls of <em>Dubrovnik</em>", "Dubrovnik", [
+          ("08:00", "Walk the city walls at opening", "Two kilometres of walls before the heat and the crowds."),
+          ("12:00", "Kayak to Lokrum", "Swim off the rocks of the island across the bay."),
+          ("19:30", "Cable car at sunset", "The old town and the islands from Mount Srđ."),
+        ], None, "Cruise ships in port? Your planner checks the schedule and moves the walls to the evening."),
+      ],
+    },
+    "images": [
+      {"file": "Dubrovnik centre fortificat.JPG", "alt": "Dubrovnik's walled old town and harbour on the Adriatic", "caption": "Dubrovnik's old town", "author": "Fajardoalacant", "license": "CC BY-SA 3.0"},
+      {"file": "Water flowing through a narrow passage at Plitvice Lakes National Park in Croatia (DSC 0348).jpg", "alt": "Clear water flowing between lakes at Plitvice Lakes National Park", "caption": "Plitvice Lakes National Park", "author": "Benoit Brummer", "license": "CC BY 4.0"},
+      {"file": "Forteresse de Dubrovnik.jpg", "alt": "Dubrovnik's city walls and the Minčeta Tower", "caption": "Dubrovnik's walls and Minčeta Tower", "author": "Romanceor", "license": "CC BY-SA 3.0"},
+    ],
+  },
+  {
+    "slug": "portugal", "name": "Portugal", "adjective": "Portuguese",
+    "title": "Portugal Tailor-Made Trips: Lisbon, Douro & Algarve | Personally Travel",
+    "description": "Private Portugal trips from a local planner: Lisbon, Sintra, Porto and the Douro Valley, the Alentejo and the Algarve. See an example itinerary and plan yours.",
+    "h1": "Portugal, <em>slow and golden</em>",
+    "lede": "Tiled cities, port lodges on the Douro and the wild Atlantic coast. Portugal, planned by someone who grew up with it.",
+    "intro": [
+      "Portugal packs a lot into a small country: two of Europe's most charming cities, terraced wine valleys, cork forests and hundreds of kilometres of Atlantic coast.",
+      "We like to plan it slowly. Lisbon and Sintra by tram and on foot, the Douro Valley from a quinta among the vines, and the Alentejo's quiet villages and wild beaches instead of the busiest stretch of the Algarve.",
+      "Your planner books the tastings, the river cruise and the fish lunch on the beach, and keeps it all at a pace that leaves room for a second glass.",
+    ],
+    "glance": [
+      ("Best time to go", "April to June and September to October. The Atlantic stays cool even in summer."),
+      ("Ideal length", "9 to 14 days for Lisbon, Porto and the Douro, plus the coast."),
+      ("Getting around", "Trains between Lisbon and Porto, drivers for the valleys and the coast."),
+      ("Perfect for", "Wine lovers, families and anyone who likes to slow down."),
+    ],
+    "regions": [
+      ("Lisbon & Sintra", "Hilltop viewpoints, tiled facades and Sintra's fairy-tale palaces."),
+      ("Porto & the Douro", "Port lodges, river boats and terraced vineyards."),
+      ("The Alentejo", "Cork forests, white villages and Comporta's rice fields."),
+      ("The Algarve", "Golden cliffs, sea caves and quiet fishing towns."),
+    ],
+    "experts": [INES],
+    "itinerary": {
+      "title": "Lisbon to the Douro", "meta": "Example · 9 days · Lisbon, Sintra, Porto, Douro Valley",
+      "days": [
+        ("Seven <em>hills</em>", "Lisbon", [
+          ("09:30", "Alfama on foot", "Lanes, laundry lines and viewpoints over the river."),
+          ("13:00", "Lunch in a tasca", "Grilled sardines in season, or bacalhau."),
+          ("21:00", "Fado in a small house", "A few tables, no microphones."),
+        ], "Take tram 28 early in the morning. By 10 it's packed.", None),
+        ("Palaces in the <em>mist</em>", "Sintra &amp; Cascais", [
+          ("09:00", "Pena Palace at opening", "Your driver drops you at the top gate."),
+          ("13:00", "Lunch at Cabo da Roca", "The westernmost point of mainland Europe."),
+          ("17:00", "Sunset in Cascais", "A stroll on the seafront back towards Lisbon."),
+        ], None, "If Sintra is in fog, we start with Quinta da Regaleira's gardens and wells, which suit the mist."),
+        ("River of <em>port</em>", "Lisbon → Porto", [
+          ("09:00", "Train to Porto", "Three hours in first class."),
+          ("15:00", "Port lodge tasting in Gaia", "Old tawnies straight from the cask."),
+          ("19:30", "Dinner in Ribeira", "By the river, under the Dom Luís I bridge."),
+        ], "Walk across the top deck of the bridge at dusk. The light on Porto is magic.", None),
+        ("Terraces &amp; <em>vines</em>", "Douro Valley", [
+          ("10:00", "Drive into the valley", "Stop at the Pinhão station tiles on the way."),
+          ("12:30", "Lunch at a family quinta", "Among the vines, with their own wines."),
+          ("16:00", "Private boat on the river", "The terraces from the water at golden hour."),
+        ], None, "Harvest time in September: we can arrange to join the grape stomping."),
+      ],
+    },
+    "images": [
+      {"file": "Rabelos en el río Duero, Vila Nova de Gaia, Portugal, 2012-05-09, DD 14.JPG", "alt": "Traditional rabelo boats on the Douro River with Porto behind", "caption": "Rabelo boats on the Douro, Porto", "author": "Diego Delso", "license": "CC BY-SA 3.0"},
+      {"file": "Sintra Portugal Palácio da Pena-01.jpg", "alt": "The colourful Pena Palace on a hilltop in Sintra", "caption": "Pena Palace, Sintra", "author": "Uwe Aranas", "license": "CC BY-SA 3.0"},
+      {"file": "Cabo Espichel, Portugal, 2012-08-18, DD 08.JPG", "alt": "Sea cliffs at Cabo Espichel on Portugal's Atlantic coast", "caption": "Cabo Espichel, Atlantic coast", "author": "Diego Delso", "license": "CC BY-SA 3.0"},
+    ],
+  },
+  {
+    "slug": "france", "name": "France", "adjective": "French",
+    "title": "France Tailor-Made Trips: Provence, Riviera & Paris | Personally Travel",
+    "description": "Bespoke France itineraries from a local planner: Paris, Provence, the Côte d'Azur and the Loire Valley. See an example trip and start planning yours.",
+    "h1": "France, <em>village by village</em>",
+    "lede": "Hilltop villages, lavender in July, markets on a Sunday morning and the Riviera at golden hour. France, planned around the good life.",
+    "intro": [
+      "France is a country of regions, each with its own food, wine and pace. Paris is the classic start, but the trips people remember are often in the countryside: Provence's markets and hill towns, the perched villages above the Riviera, the châteaux of the Loire.",
+      "We plan France around the small things that make it: the right market day in each village, a table booked at a family bistro, a driver who knows the back roads through the lavender, and Paris museums at the quiet hours.",
+      "Your planner shapes it to you, from a first trip to Paris and Provence to a slow week on the Côte d'Azur.",
+    ],
+    "glance": [
+      ("Best time to go", "May to June and September. Lavender blooms from late June to late July."),
+      ("Ideal length", "8 to 12 days for Paris plus one region."),
+      ("Getting around", "TGV trains between regions, drivers for the villages."),
+      ("Perfect for", "Food and wine lovers, couples and art lovers."),
+    ],
+    "regions": [
+      ("Paris", "Museums at the quiet hours, neighbourhood bistros and the Seine at night."),
+      ("Provence", "The Luberon's hill villages, markets and lavender fields."),
+      ("The Côte d'Azur", "Nice, Èze, Saint-Paul-de-Vence and the coast to Monaco."),
+      ("The Loire Valley", "Châteaux, vineyards and quiet cycling paths."),
+    ],
+    "experts": [],
+    "itinerary": {
+      "title": "Provence &amp; the Riviera", "meta": "Example · 8 days · Luberon, Nice, Èze",
+      "days": [
+        ("Market <em>morning</em>", "The Luberon", [
+          ("08:30", "Market day in a hill village", "Cheese, olives and lavender honey, with time for a coffee in the square."),
+          ("13:00", "Lunch under the plane trees", "A three-course menu du jour, the French way."),
+          ("18:00", "Sunset in Gordes", "The village glowing gold on its hill."),
+        ], "Each village has its own market day. We plan your week around them.", None),
+        ("Ochre &amp; <em>lavender</em>", "Roussillon &amp; Sénanque", [
+          ("09:30", "The ochre trail in Roussillon", "Red and orange cliffs, an easy walk."),
+          ("12:30", "Picnic in the vines", "Packed by the village épicerie."),
+          ("17:00", "Sénanque Abbey", "Lavender in front of the abbey, in season."),
+        ], None, "Out of lavender season? A wine tasting in Châteauneuf-du-Pape instead."),
+        ("Down to the <em>sea</em>", "Provence → Nice", [
+          ("10:00", "Drive to the coast", "Via the perched village of Saint-Paul-de-Vence."),
+          ("16:00", "Old Nice on foot", "The flower market, the old town and the seafront."),
+          ("20:00", "Dinner in the old town", "Socca and Niçoise cooking."),
+        ], "Climb Castle Hill before dinner. Best view of the bay.", None),
+        ("Villages in the <em>sky</em>", "Èze &amp; Cap Ferrat", [
+          ("09:30", "Èze village", "A medieval village above the sea, before the crowds."),
+          ("13:00", "Lunch on Cap Ferrat", "Then a walk on the coastal path."),
+          ("17:30", "Villa Ephrussi gardens", "Nine gardens overlooking both bays."),
+        ], None, "If it rains, the Fondation Maeght modern art museum."),
+      ],
+    },
+    "images": [
+      {"file": "Èze und Cap Ferrat-Grande Corniche.jpg", "alt": "The hilltop village of Èze above the sea with Cap Ferrat beyond", "caption": "Èze and Cap Ferrat, Côte d'Azur", "author": "Tobi 87", "license": "CC BY-SA 3.0"},
+      {"file": "Tour Eiffel Wikimedia Commons.jpg", "alt": "The Eiffel Tower seen from the Champ de Mars, Paris", "caption": "The Eiffel Tower, Paris", "author": "Benh Lieu Song", "license": "CC BY-SA 3.0"},
+    ],
+  },
+  {
+    "slug": "turkey", "name": "Turkey", "adjective": "Turkish",
+    "title": "Turkey Tailor-Made Trips: Istanbul, Cappadocia & Coast | Personally Travel",
+    "description": "Private Turkey trips planned by a local expert: Istanbul, Cappadocia's balloons and the Turquoise Coast by gulet. See an example itinerary and plan yours.",
+    "h1": "Turkey, <em>two continents</em> in one trip",
+    "lede": "Istanbul's bazaars and the Bosphorus, balloons over Cappadocia at dawn and a wooden gulet on the Turquoise Coast.",
+    "intro": [
+      "Turkey sits where Europe meets Asia, and a good trip shows you both. Istanbul's mosques, bazaars and ferries across the Bosphorus; the fairy chimneys and cave hotels of Cappadocia; and the Turquoise Coast, where ancient ruins sit above clear bays.",
+      "The distances are big, so the planning matters. We fly you between regions, book the balloon flight for your first morning so there's a spare day if the wind is wrong, and find a gulet with the right crew for your group.",
+      "Your planner handles the timing, the guides and the tables, so you can spend your days on the good parts.",
+    ],
+    "glance": [
+      ("Best time to go", "April to June and September to October. The coast is warm into late October."),
+      ("Ideal length", "10 to 14 days for Istanbul, Cappadocia and the coast."),
+      ("Getting around", "Short domestic flights between regions, private drivers and gulets."),
+      ("Perfect for", "History lovers, foodies and adventurous couples."),
+    ],
+    "regions": [
+      ("Istanbul", "Hagia Sophia, the Grand Bazaar and evenings on the Bosphorus."),
+      ("Cappadocia", "Balloons at dawn, cave hotels and valley walks."),
+      ("The Turquoise Coast", "Gulet cruises, Kaş, Kalkan and the Lycian Way."),
+      ("Ephesus & the Aegean", "One of the best-preserved ancient cities in the world."),
+    ],
+    "experts": [],
+    "itinerary": {
+      "title": "Istanbul to Cappadocia", "meta": "Example · 10 days · Istanbul, Cappadocia, Turquoise Coast",
+      "days": [
+        ("Where two continents <em>meet</em>", "Istanbul", [
+          ("09:00", "Hagia Sophia and the Blue Mosque", "With a guide, before the tour groups."),
+          ("13:00", "Lunch near the Spice Bazaar", "Kebabs and meze in a family-run lokanta."),
+          ("18:00", "Private boat on the Bosphorus", "Palaces and wooden mansions at sunset."),
+        ], "Mosques close to visitors at prayer times. We plan your day around them.", None),
+        ("Bazaars &amp; <em>bathhouses</em>", "Istanbul", [
+          ("10:00", "The Grand Bazaar with a local", "Find the workshops behind the stalls."),
+          ("14:00", "A historic hammam", "Steam, scrub and a long rest."),
+          ("20:00", "Dinner in Karaköy", "Modern Turkish cooking across the Golden Horn."),
+        ], None, "If the bazaar is too busy, a ferry to the Asian side and Kadıköy's food market."),
+        ("Balloons at <em>dawn</em>", "Cappadocia", [
+          ("05:30", "Hot air balloon flight", "Over the fairy chimneys as the sun comes up."),
+          ("11:00", "Rose Valley walk", "Easy trails between rock-cut churches."),
+          ("19:30", "Dinner on a cave terrace", "Pottery kebab, broken open at the table."),
+        ], "We book your flight for the first morning so there's a spare day if the wind cancels it.", "Wind cancels the balloons? We rebook for the next morning."),
+        ("Turquoise <em>bays</em>", "Kaş &amp; the Lycian coast", [
+          ("10:00", "Gulet day cruise", "Swim stops in coves only reachable by sea."),
+          ("13:00", "Kekova's sunken city", "Ancient ruins under clear water."),
+          ("19:00", "Sunset in Kaş", "Dinner in the old town lanes."),
+        ], None, None),
+      ],
+    },
+    "images": [
+      {"file": "Hot air balloons over Cappadocia 1.jpg", "alt": "Hot air balloons drifting over the rock formations of Cappadocia", "caption": "Balloons over Cappadocia", "author": "Brocken Inaglory", "license": "CC BY-SA 3.0"},
+      {"file": "İstanbul 4228.jpg", "alt": "Ortaköy Mosque on the shore of the Bosphorus, Istanbul", "caption": "Ortaköy Mosque on the Bosphorus, Istanbul", "author": "Darwinek", "license": "CC BY-SA 3.0"},
+      {"file": "Cappadocia Balloon Inflating Wikimedia Commons.JPG", "alt": "A hot air balloon being inflated before a dawn flight in Cappadocia", "caption": "Getting ready for a dawn flight, Cappadocia", "author": "Benh Lieu Song", "license": "CC BY-SA 3.0"},
+    ],
+  },
+  {
+    "slug": "austria", "name": "Austria", "adjective": "Austrian",
+    "title": "Austria Tailor-Made Trips: Vienna, Salzburg & the Alps | Personally Travel",
+    "description": "Bespoke Austria itineraries from a local planner: Vienna, Salzburg, Hallstatt and the lakes and peaks of the Alps. See an example trip and plan yours.",
+    "h1": "Austria, <em>coffee house to alpine lake</em>",
+    "lede": "Imperial Vienna, Mozart's Salzburg and lakeside villages under the peaks. Austria, planned with the same care as a good Sachertorte.",
+    "intro": [
+      "Austria combines grand cities with some of the most beautiful mountain scenery in Europe, and the trains between them are a pleasure in themselves.",
+      "We plan Vienna around its coffee houses, palaces and concerts, Salzburg around its old town and music, and the Salzkammergut lakes for slow days on the water. In winter, the Christmas markets and the Alps take over.",
+      "Your planner books the concert seats, the lake boats and the mountain huts, and builds in time to simply sit with a coffee and watch the city go by.",
+    ],
+    "glance": [
+      ("Best time to go", "May to September for the lakes and mountains; late November to December for Christmas markets."),
+      ("Ideal length", "7 to 10 days for Vienna, Salzburg and the lakes."),
+      ("Getting around", "Excellent trains between cities, drivers and boats in the lake district."),
+      ("Perfect for", "Music lovers, families, hikers and winter travellers."),
+    ],
+    "regions": [
+      ("Vienna", "Schönbrunn, the Belvedere, coffee houses and the opera."),
+      ("Salzburg", "The old town, the fortress and Mozart's birthplace."),
+      ("The Salzkammergut", "Hallstatt, Wolfgangsee and lakes under the peaks."),
+      ("Tyrol", "Innsbruck, alpine huts and summer hiking or winter skiing."),
+    ],
+    "experts": [],
+    "itinerary": {
+      "title": "Vienna to the lakes", "meta": "Example · 7 days · Vienna, Salzburg, Hallstatt",
+      "days": [
+        ("Imperial <em>Vienna</em>", "Vienna", [
+          ("09:00", "Schönbrunn Palace", "The state rooms with a guide, then the gardens up to the Gloriette."),
+          ("14:00", "Coffee and cake", "A classic Viennese coffee house. Take your time."),
+          ("19:30", "An evening concert", "Seats booked for the opera or a smaller chamber concert."),
+        ], "Standing places at the opera are cheap and the view is good. Ask us.", None),
+        ("Klimt &amp; the <em>Danube</em>", "Vienna", [
+          ("10:00", "The Belvedere", "Klimt's The Kiss, before the groups."),
+          ("13:00", "Lunch at the Naschmarkt", "Vienna's food market."),
+          ("17:00", "Wine tavern in Grinzing", "New wine among the vineyards at the edge of the city."),
+        ], None, "Rainy day? The Kunsthistorisches Museum and its café under the dome."),
+        ("The sound of <em>Salzburg</em>", "Vienna → Salzburg", [
+          ("09:00", "Train to Salzburg", "Two and a half hours through the countryside."),
+          ("14:00", "The old town and fortress", "Funicular up to Hohensalzburg for the view."),
+          ("19:30", "Dinner in a historic inn", "Salzburger Nockerl for dessert."),
+        ], "Walk the Mönchsberg ridge back down. The best view of the domes.", None),
+        ("Lakes &amp; <em>peaks</em>", "Hallstatt", [
+          ("08:30", "Drive to Hallstatt", "Arrive early, before the day visitors."),
+          ("11:00", "Boat across the lake", "The classic view from the water."),
+          ("15:00", "Skywalk viewpoint", "High above the village and the lake."),
+        ], None, "Hallstatt crowded? We switch to the quieter Gosau lakes, with the Dachstein glacier as a backdrop."),
+      ],
+    },
+    "images": [
+      {"file": "Hallstatt - Gesamtansicht.jpg", "alt": "The lakeside village of Hallstatt under steep Alpine slopes", "caption": "Hallstatt, Salzkammergut", "author": "Taxiarchos228", "license": "Free Art License"},
+      {"file": "Salzburg Altstadt Panorama 20170409 02.jpg", "alt": "Panorama of Salzburg's old town and Hohensalzburg Fortress", "caption": "Salzburg's old town and fortress", "author": "Uoaei1", "license": "CC BY-SA 4.0"},
+      {"file": "Schloss Schönbrunn Wien 2014 (Zuschnitt 1).jpg", "alt": "The yellow facade of Schönbrunn Palace in Vienna", "caption": "Schönbrunn Palace, Vienna", "author": "Thomas Wolf", "license": "CC BY-SA 3.0 DE"},
+    ],
+  },
+]

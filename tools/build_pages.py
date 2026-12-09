@@ -19,8 +19,10 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from countries import COUNTRIES, LICENSES  # noqa: E402
 
+# Switch to "https://travelpersonally.com" (and update CNAME + index.html URLs)
+# once that domain's DNS points at this site.
 SITE = "https://personallygreece.travel"
-BRAND = "Personally Travel"
+BRAND = "Travel Personally"
 esc = html.escape
 
 
@@ -68,7 +70,7 @@ def from_index():
 def nav():
     return '''<nav id="nav" class="on-photo">
   <div class="nav-inner">
-    <a href="../" class="logo" aria-label="Personally Travel home">Personally <em>Travel</em></a>
+    <a href="../" class="logo" aria-label="Travel Personally home">Travel <em>Personally</em></a>
     <button class="nav-toggle" aria-label="Open menu" aria-expanded="false"><span></span></button>
     <ul class="nav-links">
       <li><a href="../#how">How it works</a></li>

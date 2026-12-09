@@ -7,4 +7,4 @@ Disallow: /animations.html
 Disallow: /destinations.html
 Disallow: /404.html
 
-Sitemap: https://personallygreece.travel/sitemap.xml
+Sitemap: https://travelpersonally.com/sitemap.xml

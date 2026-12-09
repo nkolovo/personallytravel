@@ -28,9 +28,17 @@ CHRIS = {"name": "Chris", "initials": "C", "color": "p1", "region": "Greek Islan
 MARCO = {"name": "Marco", "initials": "MR", "color": "p2", "region": "Amalfi Coast & Sicily",
          "bio": "A Neapolitan who knows which lemon grove serves lunch and which boatman to call at dawn.",
          "secret": "Skip Positano's beach — take the path to Fornillo."}
-ANA = {"name": "Ana", "initials": "AB", "color": "p3", "region": "Dalmatian Coast",
-       "bio": "Sails the coast from Split to Dubrovnik every season; friends with half the konobas on Vis.",
-       "secret": "Stiniva cove by boat, before 9am. Trust me."}
+# Real planners. "photo" lives in images/planners/. "card_bio" is the one line shown
+# when a visitor hovers the country's card on the homepage; a country card shows
+# its planner only once that planner has a photo.
+ROBI = {"name": "Robi", "initials": "R", "color": "p3", "region": "Dubrovnik & the Dalmatian Coast",
+        "photo": "images/planners/robi.jpg",
+        "card_bio": "Born in Dubrovnik, raised on Pelješac. Licensed guide, skipper and mountain rescuer.",
+        "bio": "Born in Dubrovnik and raised on Pelješac, Robi turned a childhood love of nature into a career "
+               "guiding rafting and multi-sport tours after studying law and engineering. With licenses as a tour "
+               "guide, mountain rescuer, bike guide and skipper, plus experience with companies like REI "
+               "(Top Guide 2012), he and his wife are our local travel specialists. He treats travellers as "
+               "friends, and delivers authentic, open-hearted Croatian experiences that support the local economy."}
 INES = {"name": "Inês", "initials": "IS", "color": "p4", "region": "Portugal & Andalusia",
         "bio": "Lisbon-born, Alentejo at heart — wine country, cork forests and the Atlantic wild coast.",
         "secret": "Comporta's rice fields at golden hour, then fish on the grill."}
@@ -224,7 +232,7 @@ COUNTRIES = [
       ("Vis & the outer islands", "Quiet villages, the Blue Cave and Stiniva cove."),
       ("Plitvice & Istria", "Waterfall lakes, truffle hills and Rovinj."),
     ],
-    "experts": [ANA],
+    "experts": [ROBI],
     "itinerary": {
       "title": "The Dalmatian Coast by boat", "meta": "Example · 8 days · Split, Hvar, Vis, Dubrovnik",
       "days": [

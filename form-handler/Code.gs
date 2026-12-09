@@ -9,14 +9,17 @@
  * Setup: see README.md in this folder.
  */
 
+// [email label, form key, sheet column]
 const FIELDS = [
-  ['Name', 'name'],
-  ['Email', 'email'],
-  ['Destinations', 'destinations'],
-  ['When', 'when'],
-  ["Who's going", 'who'],
-  ['Budget', 'budget'],
-  ['The dream', 'dream'],
+  ['Name', 'name', 'Name'],
+  ['Email', 'email', 'Email'],
+  ['Phone', 'phone', 'Phone'],
+  ['Destinations', 'destinations', 'Destinations'],
+  ['Arrival date', 'when', 'When'],  // e.g. "14 Jun 2027 (flexible)"
+  ['Nights', 'nights', 'Nights'],
+  ["Who's going", 'who', "Who's going"],
+  ['Budget per person (excl. flights)', 'budget', 'Budget'],
+  ['The dream', 'dream', 'The dream'],
 ];
 
 // Where the visitor came from, sent by js/site.js. "This visit" is the visit
@@ -28,9 +31,19 @@ const SOURCE_FIELDS = [
   'first_click_id', 'first_referrer', 'first_landing_page', 'first_visit',
 ];
 
-// Lead sheet columns, in order. Status and Notes are for the team to fill in.
+// Sheet columns for each source field, in SOURCE_FIELDS order.
+const SOURCE_HEADERS = [
+  'UTM source', 'UTM medium', 'UTM campaign', 'UTM term', 'UTM content', 'Ad click', 'Referrer',
+  'Landing page', 'Form page',
+  'First UTM source', 'First UTM medium', 'First UTM campaign', 'First UTM term', 'First UTM content',
+  'First ad click', 'First referrer', 'First landing page', 'First visit',
+];
+
+// Lead sheet columns for a NEW sheet. Status and Notes are for the team to fill in.
+// Rows are written by column name, so an existing sheet keeps its order and any
+// column it lacks (Phone and Nights, added Dec 2026) is added at the right-hand end.
 const SHEET_HEADERS = [
-  'Lead #', 'Received', 'Status', 'Source', 'Name', 'Email', 'Destinations', 'When',
+  'Lead #', 'Received', 'Status', 'Source', 'Name', 'Email', 'Phone', 'Destinations', 'When', 'Nights',
   "Who's going", 'Budget', 'The dream',
   'UTM source', 'UTM medium', 'UTM campaign', 'UTM term', 'UTM content', 'Ad click', 'Referrer',
   'Landing page', 'Form page',
@@ -64,12 +77,10 @@ function doPost(e) {
 
     // Log to the sheet first, so the lead is kept even if the email fails.
     try {
-      logLead_(props, [
-        lead, received, 'New', source,
-        ...FIELDS.map(([, key]) => clean_(p[key], 2000)),
-        ...SOURCE_FIELDS.map(k => src[k]),
-        '',
-      ]);
+      const record = { 'Lead #': lead, 'Received': received, 'Status': 'New', 'Source': source };
+      FIELDS.forEach(([, key, col]) => { record[col] = clean_(p[key], 2000); });
+      SOURCE_FIELDS.forEach((k, i) => { record[SOURCE_HEADERS[i]] = src[k]; });
+      logLead_(props, record);
     } catch (sheetErr) {
       console.error('Could not log lead to sheet', sheetErr);
     }
@@ -130,13 +141,24 @@ function sourceLabel_(src) {
   return 'direct';
 }
 
-/** Appends a row to the lead sheet, creating the sheet on first use. */
-function logLead_(props, row) {
+/** Appends a lead ({column name: value}) to the lead sheet, creating the sheet on first use. */
+function logLead_(props, record) {
   const sheet = leadSheet_(props);
+  const width = Math.max(sheet.getLastColumn(), 1);
+  const headers = sheet.getRange(1, 1, 1, width).getValues()[0].map(String);
+  const missing = Object.keys(record).filter(h => !headers.includes(h));
+  if (missing.length) {
+    sheet.getRange(1, headers.length + 1, 1, missing.length).setValues([missing]).setFontWeight('bold');
+    headers.push(...missing);
+  }
   // Text starting with = + - @ would run as a formula in Sheets: keep it as text.
-  sheet.appendRow(row.map(v => typeof v === 'string' && /^[=+\-@]/.test(v) ? "'" + v : v));
+  const row = headers.map(h => {
+    const v = h in record ? record[h] : '';
+    return typeof v === 'string' && /^[=+\-@]/.test(v) ? "'" + v : v;
+  });
+  sheet.appendRow(row);
   const r = sheet.getLastRow();
-  sheet.getRange(r, 2).setNumberFormat('yyyy-mm-dd hh:mm');
+  sheet.getRange(r, headers.indexOf('Received') + 1).setNumberFormat('yyyy-mm-dd hh:mm');
 }
 
 function leadSheet_(props) {
@@ -183,7 +205,8 @@ function json_(obj) {
 
 /** Run once from the editor to check that email sending works. */
 function sendTestLead() {
-  const res = doPost({ parameter: { name: 'Test', email: 'test@example.com', budget: '$5k – $10k', dream: 'Setup test',
+  const res = doPost({ parameter: { name: 'Test', email: 'test@example.com', when: '14 Jun 2027 (flexible)', nights: '10',
+    budget: '$4k – $6k', dream: 'Setup test',
     utm_source: 'test', utm_medium: 'setup', landing_page: '/greece/', form_page: '/greece/' } });
   console.log(res.getContent());
 }

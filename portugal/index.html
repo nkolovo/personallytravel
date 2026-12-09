@@ -341,30 +341,12 @@
       <span class="eyebrow">Start here</span>
       <h2 class="h2">Ready for <em>Portugal</em>?</h2>
       <p class="lede">Tell us a little about the trip you're dreaming of. A planner who knows Portugal will reply to you personally — and the adventure starts there.</p>
-      <div class="start-reassure">
-        <div class="reassure">
-          <span class="reassure-ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span>
-          <div><strong>A real conversation</strong><span>Your message goes to a person, not an inbox robot.</span></div>
-        </div>
-        <div class="reassure">
-          <span class="reassure-ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></span>
-          <div><strong>Written only for you</strong><span>No templates, no group tours — ever.</span></div>
-        </div>
-        <div class="reassure">
-          <span class="reassure-ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span>
-          <div><strong>Looked after all the way</strong><span>24/7 support while you're travelling, and no hidden fees.</span></div>
-        </div>
-        <div class="reassure">
-          <span class="reassure-ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 7V5a2 2 0 0 0-2-2H5a2 2 0 0 0 0 4h14a2 2 0 0 1 2 2v3"/><path d="M3 5v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-3"/><path d="M21 12h-4a2 2 0 0 0 0 4h4z"/></svg></span>
-          <div><strong>Built around your budget</strong><span>Tell us what you'd like to spend and we'll make it work.</span></div>
-        </div>
-      </div>
     </div>
 
     <div class="form-card reveal" id="formCard">
       <form id="tripForm" novalidate>
-        <h3>Let's start your trip</h3>
-        <p class="form-sub">Takes about a minute. No commitment.</p>
+        <h3>Share your dream with our specialist</h3>
+        <p class="form-sub">There is no commitment.</p>
 
         <span class="field-label" id="whereLbl">Where are you dreaming of?</span>
         <div class="chips" role="group" aria-labelledby="whereLbl">
@@ -382,15 +364,17 @@
 
         <div class="row">
           <div>
-            <label class="field-label" for="when">When</label>
-            <select class="input" id="when" required>
-              <option value="" selected disabled>Choose…</option>
-              <option>Spring 2027</option>
-              <option>Summer 2027</option>
-              <option>Autumn 2027</option>
-              <option>Not sure yet</option>
-            </select>
+            <label class="field-label" for="arrival">Arrival date</label>
+            <input class="input" id="arrival" type="date" required/>
+            <label class="check"><input type="checkbox" id="flexible"/> My dates are flexible</label>
           </div>
+          <div>
+            <label class="field-label" for="nights">How many nights</label>
+            <input class="input" id="nights" type="number" inputmode="numeric" min="1" max="90" step="1" placeholder="e.g. 10, or leave blank" aria-describedby="nightsHint"/>
+            <p class="field-hint tight" id="nightsHint">A rough guess is fine, we'll adjust together.</p>
+          </div>
+        </div>
+        <div class="row">
           <div>
             <label class="field-label" for="who">Who's going</label>
             <select class="input" id="who" required>
@@ -401,6 +385,10 @@
               <option>Group of friends</option>
               <option>Honeymoon</option>
             </select>
+          </div>
+          <div>
+            <label class="field-label" for="phone">Phone <span class="opt">(optional)</span></label>
+            <input class="input" id="phone" type="tel" placeholder="+1 555 123 4567" autocomplete="tel"/>
           </div>
         </div>
         <div class="row">
@@ -413,25 +401,24 @@
             <input class="input" id="email" type="email" placeholder="you@email.com" autocomplete="email" required/>
           </div>
         </div>
-        <label class="field-label" for="budget">Trip budget</label>
+        <label class="field-label" for="budget">Desired budget per person, excluding international flights</label>
         <select class="input" id="budget" required>
           <option value="" selected disabled>Choose a range</option>
-          <option>Under $5k</option>
-          <option>$5k – $10k</option>
-          <option>$10k – $15k</option>
-          <option>$15k – $20k</option>
-          <option>$20k – $30k</option>
-          <option>$30k+</option>
+          <option>$2k – $4k</option>
+          <option>$4k – $6k</option>
+          <option>$6k – $8k</option>
+          <option>$8k – $10k</option>
+          <option>$10k+</option>
           <option>Not sure yet</option>
         </select>
         <p class="field-hint">We work within your budget, whatever it is.</p>
-        <label class="field-label" for="dream">The dream, in a sentence</label>
+        <label class="field-label" for="dream">Your dream in a sentence</label>
         <textarea class="input" id="dream" required placeholder="Slow mornings, a boat day, and one unforgettable dinner…"></textarea>
 
         <div class="hp" aria-hidden="true"><label for="website">Leave this empty</label><input id="website" type="text" tabindex="-1" autocomplete="off"/></div>
-        <p class="form-error" id="formInvalid" role="alert" hidden>Please fill in every field, and pick at least one destination.</p>
+        <p class="form-error" id="formInvalid" role="alert" hidden>Please fill in the highlighted fields, and pick at least one destination.</p>
         <p class="form-error" id="formError" role="alert" hidden>Sorry, that didn't send. Please try again, or email us at <a href="mailto:hello@travelpersonally.com">hello@travelpersonally.com</a>.</p>
-        <button type="submit" class="btn">Send to a planner <span class="arrow">→</span></button>
+        <button type="submit" class="btn">Start planning my trip <span class="arrow">→</span></button>
         <p class="form-fine">We'll only use your details to plan your trip.</p>
       </form>
       <div class="form-done" role="status" aria-live="polite">

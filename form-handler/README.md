@@ -15,7 +15,7 @@ The "Let's start your trip" form on `index.html` posts to a small Google Apps Sc
 
 ## Lead sheet and source tracking
 
-Every enquiry is also logged to the **Travel Personally Leads** sheet, one row per lead, with a **Status** dropdown (New, Replied, Planning, Booked, Lost) and a **Notes** column for the team. The row is written before the email is sent, so a lead is kept even if the email fails.
+Every enquiry is also logged to the **Travel Personally Leads** sheet, one row per lead (columns are matched by their header name; a column the sheet doesn't have yet, such as **Phone** or **Nights**, is added at the right-hand end the first time it's needed), with a **Status** dropdown (New, Replied, Planning, Booked, Lost) and a **Notes** column for the team. The row is written before the email is sent, so a lead is kept even if the email fails.
 
 The site (`js/site.js`) also sends where the visitor came from, without adding anything to the visible form:
 

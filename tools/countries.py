@@ -38,7 +38,7 @@ INES = {"name": "Inês", "initials": "IS", "color": "p4", "region": "Portugal & 
 COUNTRIES = [
   {
     "slug": "greece", "name": "Greece", "adjective": "Greek",
-    "title": "Greece Tailor-Made Trips & Island Itineraries | Personally Travel",
+    "title": "Greece Tailor-Made Trips & Island Itineraries | Travel Personally",
     "description": "Private, tailor-made Greece trips planned by a local expert: Athens, the Cyclades, Crete and the Peloponnese. See an example itinerary and start planning yours.",
     "h1": "Greece, <em>the way locals do it</em>",
     "lede": "Island-hopping without the queues, ruins before the crowds and tavernas with no website. A Greece trip written from scratch by someone who lives it.",
@@ -93,7 +93,7 @@ COUNTRIES = [
   },
   {
     "slug": "italy", "name": "Italy", "adjective": "Italian",
-    "title": "Italy Tailor-Made Trips: Amalfi, Tuscany & Sicily | Personally Travel",
+    "title": "Italy Tailor-Made Trips: Amalfi, Tuscany & Sicily | Travel Personally",
     "description": "Bespoke Italy itineraries from a local planner: the Amalfi Coast, Tuscany, Sicily and the lakes. See an example trip and start planning yours.",
     "h1": "Italy, <em>con calma</em>",
     "lede": "Lemon groves above the sea, long lunches among the vines and the art you came for without the queue. Italy, planned by someone who knows which door to knock on.",
@@ -148,7 +148,7 @@ COUNTRIES = [
   },
   {
     "slug": "spain", "name": "Spain", "adjective": "Spanish",
-    "title": "Spain Tailor-Made Trips: Andalusia & Beyond | Personally Travel",
+    "title": "Spain Tailor-Made Trips: Andalusia & Beyond | Travel Personally",
     "description": "Private Spain trips designed by a local planner: Seville, Granada, Córdoba, the Basque Country and the Balearics. See an example itinerary and plan yours.",
     "h1": "Spain, <em>after dark</em> and before noon",
     "lede": "Flamenco in a Seville courtyard, the Alhambra in the cool of the morning and dinner at ten. Spain, planned to its own clock.",
@@ -203,7 +203,7 @@ COUNTRIES = [
   },
   {
     "slug": "croatia", "name": "Croatia", "adjective": "Croatian",
-    "title": "Croatia Tailor-Made Trips & Island Hopping | Personally Travel",
+    "title": "Croatia Tailor-Made Trips & Island Hopping | Travel Personally",
     "description": "Bespoke Croatia itineraries from a local planner: Dubrovnik, Split, Hvar, Vis and Plitvice Lakes. See an example trip and start planning yours.",
     "h1": "Croatia, <em>island by island</em>",
     "lede": "Medieval walls, a thousand islands and coves you can only reach by boat. The Dalmatian Coast, planned by someone who sails it every season.",
@@ -258,7 +258,7 @@ COUNTRIES = [
   },
   {
     "slug": "portugal", "name": "Portugal", "adjective": "Portuguese",
-    "title": "Portugal Tailor-Made Trips: Lisbon, Douro & Algarve | Personally Travel",
+    "title": "Portugal Tailor-Made Trips: Lisbon, Douro & Algarve | Travel Personally",
     "description": "Private Portugal trips from a local planner: Lisbon, Sintra, Porto and the Douro Valley, the Alentejo and the Algarve. See an example itinerary and plan yours.",
     "h1": "Portugal, <em>slow and golden</em>",
     "lede": "Tiled cities, port lodges on the Douro and the wild Atlantic coast. Portugal, planned by someone who grew up with it.",
@@ -313,7 +313,7 @@ COUNTRIES = [
   },
   {
     "slug": "turkey", "name": "Turkey", "adjective": "Turkish",
-    "title": "Turkey Tailor-Made Trips: Istanbul, Cappadocia & Coast | Personally Travel",
+    "title": "Turkey Tailor-Made Trips: Istanbul, Cappadocia & Coast | Travel Personally",
     "description": "Private Turkey trips planned by a local expert: Istanbul, Cappadocia's balloons and the Turquoise Coast by gulet. See an example itinerary and plan yours.",
     "h1": "Turkey, <em>two continents</em> in one trip",
     "lede": "Istanbul's bazaars and the Bosphorus, balloons over Cappadocia at dawn and a wooden gulet on the Turquoise Coast.",
@@ -368,7 +368,7 @@ COUNTRIES = [
   },
   {
     "slug": "austria", "name": "Austria", "adjective": "Austrian",
-    "title": "Austria Tailor-Made Trips: Vienna, Salzburg & the Alps | Personally Travel",
+    "title": "Austria Tailor-Made Trips: Vienna, Salzburg & the Alps | Travel Personally",
     "description": "Bespoke Austria itineraries from a local planner: Vienna, Salzburg, Hallstatt and the lakes and peaks of the Alps. See an example trip and plan yours.",
     "h1": "Austria, <em>coffee house to alpine lake</em>",
     "lede": "Imperial Vienna, Mozart's Salzburg and lakeside villages under the peaks. Austria, planned with the same care as a good Sachertorte.",
@@ -423,7 +423,7 @@ COUNTRIES = [
   },
   {
     "slug": "switzerland", "name": "Switzerland", "adjective": "Swiss",
-    "title": "Switzerland Tailor-Made Trips: Alps, Lakes & Scenic Trains | Personally Travel",
+    "title": "Switzerland Tailor-Made Trips: Alps, Lakes & Scenic Trains | Travel Personally",
     "description": "Bespoke Switzerland itineraries from a local planner: Zermatt and the Matterhorn, the Bernese Oberland, Lucerne and the scenic rail routes. See an example trip and plan yours.",
     "h1": "Switzerland, <em>above the clouds</em>",
     "lede": "Glacier trains, lakeside towns and mountain huts with a view of the Matterhorn. Switzerland, planned by someone who knows which cable car to take first.",
@@ -478,7 +478,7 @@ COUNTRIES = [
   },
   {
     "slug": "belgium", "name": "Belgium", "adjective": "Belgian",
-    "title": "Belgium Tailor-Made Trips: Bruges, Ghent & Brussels | Personally Travel",
+    "title": "Belgium Tailor-Made Trips: Bruges, Ghent & Brussels | Travel Personally",
     "description": "Private Belgium trips from a local planner: Brussels, Bruges, Ghent, Antwerp and the Ardennes. Chocolate, beer, art and canals. See an example itinerary and plan yours.",
     "h1": "Belgium, <em>canal by canal</em>",
     "lede": "Medieval squares, Flemish masters, chocolate makers and abbey beer. Belgium, planned by someone who knows where the locals eat.",

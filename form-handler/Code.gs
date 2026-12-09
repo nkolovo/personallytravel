@@ -1,9 +1,9 @@
 /**
- * Personally Travel: website trip-form handler (Google Apps Script web app).
+ * Travel Personally: website trip-form handler (Google Apps Script web app).
  *
  * Emails each enquiry to the addresses in the LEAD_RECIPIENTS script property,
- * with subject "Personally Travel Lead #PT-1001" (numbers count up from 1001),
- * and logs it as a row in the "Personally Travel Leads" Google Sheet, with
+ * with subject "Travel Personally Lead #TP-1001" (numbers count up from 1001),
+ * and logs it as a row in the "Travel Personally Leads" Google Sheet, with
  * where the visitor came from (ad tags, referring site, landing page).
  * Recipient addresses live only in Script Properties, never in the website or this repo.
  * Setup: see README.md in this folder.
@@ -85,7 +85,7 @@ function doPost(e) {
         (src.first_referrer || src.first_utm_source ? ` (from ${src.first_utm_source || src.first_referrer})` : ''),
     ].filter(Boolean);
     const body = [
-      `New enquiry from the Personally Travel website.`,
+      `New enquiry from the Travel Personally website.`,
       ``,
       `Lead number: ${lead}`,
       `Received: ${received.toString()}`,
@@ -100,9 +100,9 @@ function doPost(e) {
 
     MailApp.sendEmail({
       to: recipients,
-      subject: `Personally Travel Lead #${lead}`,
+      subject: `Travel Personally Lead #${lead}`,
       body: body,
-      name: 'Personally Travel Website',
+      name: 'Travel Personally Website',
       replyTo: email,
     });
 
@@ -142,7 +142,7 @@ function logLead_(props, row) {
 function leadSheet_(props) {
   const id = props.getProperty('LEAD_SHEET_ID');
   if (id) return SpreadsheetApp.openById(id).getSheets()[0];
-  const ss = SpreadsheetApp.create('Personally Travel Leads');
+  const ss = SpreadsheetApp.create('Travel Personally Leads');
   const sheet = ss.getSheets()[0];
   sheet.setName('Leads');
   sheet.getRange(1, 1, 1, SHEET_HEADERS.length).setValues([SHEET_HEADERS]).setFontWeight('bold');
@@ -167,7 +167,7 @@ function nextLeadNumber_(props) {
   try {
     const n = Number(props.getProperty('LEAD_COUNTER') || '1000') + 1;
     props.setProperty('LEAD_COUNTER', String(n));
-    return `PT-${n}`;
+    return `TP-${n}`;
   } finally {
     lock.releaseLock();
   }

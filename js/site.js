@@ -1,4 +1,4 @@
-// Personally Travel: shared behaviour for the homepage and the country pages.
+// Travel Personally: shared behaviour for the homepage and the country pages.
 // Nav, itinerary tabs, the trip form and scroll reveal.
 
 // Nav: scrolled state + mobile menu

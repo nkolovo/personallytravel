@@ -337,7 +337,7 @@
 
 <!-- START / CONTACT -->
 <section class="start" id="start">
-  <div class="wrap start-grid">
+  <div class="wrap start-stack">
     <div class="start-copy reveal">
       <span class="eyebrow">Start here</span>
       <h2 class="h2">Ready for <em>Belgium</em>?</h2>
@@ -363,7 +363,7 @@
           <button type="button" class="chip" aria-pressed="false">Help me choose</button>
         </div>
 
-        <div class="row">
+        <div class="row r4">
           <div>
             <label class="field-label" for="arrival">Arrival date</label>
             <input class="input" id="arrival" type="date" required/>
@@ -374,8 +374,6 @@
             <input class="input" id="nights" type="number" inputmode="numeric" min="1" max="90" step="1" placeholder="e.g. 10, or leave blank" aria-describedby="nightsHint"/>
             <p class="field-hint tight" id="nightsHint">A rough guess is fine, we'll adjust together.</p>
           </div>
-        </div>
-        <div class="row">
           <div>
             <label class="field-label" for="who">Who's going</label>
             <select class="input" id="who" required>
@@ -392,7 +390,7 @@
             <input class="input" id="phone" type="tel" placeholder="+1 555 123 4567" autocomplete="tel"/>
           </div>
         </div>
-        <div class="row">
+        <div class="row r4">
           <div>
             <label class="field-label" for="name">Your name</label>
             <input class="input" id="name" type="text" placeholder="First name" autocomplete="given-name" required/>
@@ -401,18 +399,20 @@
             <label class="field-label" for="email">Email</label>
             <input class="input" id="email" type="email" placeholder="you@email.com" autocomplete="email" required/>
           </div>
+          <div class="span2">
+          <label class="field-label" for="budget">Desired budget per person, excluding international flights</label>
+          <select class="input" id="budget" required>
+            <option value="" selected disabled>Choose a range</option>
+            <option>$2k – $4k</option>
+            <option>$4k – $6k</option>
+            <option>$6k – $8k</option>
+            <option>$8k – $10k</option>
+            <option>$10k+</option>
+            <option>Not sure yet</option>
+          </select>
+          <p class="field-hint">We work within your budget, whatever it is.</p>
+          </div>
         </div>
-        <label class="field-label" for="budget">Desired budget per person, excluding international flights</label>
-        <select class="input" id="budget" required>
-          <option value="" selected disabled>Choose a range</option>
-          <option>$2k – $4k</option>
-          <option>$4k – $6k</option>
-          <option>$6k – $8k</option>
-          <option>$8k – $10k</option>
-          <option>$10k+</option>
-          <option>Not sure yet</option>
-        </select>
-        <p class="field-hint">We work within your budget, whatever it is.</p>
         <label class="field-label" for="dream">Your dream in a sentence</label>
         <textarea class="input" id="dream" required placeholder="Slow mornings, a boat day, and one unforgettable dinner…"></textarea>
 

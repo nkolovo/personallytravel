@@ -130,7 +130,7 @@
       </h1>
       <p class="hero-sub">Our local specialists plan every day of your trip from scratch. Your desires, our expertise.</p>
       <ul class="hero-trust">
-        <li><span class="trust-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 9h8"/><path d="M8 13h5"/></svg></span>Personal communication</li>
+        <li><span class="trust-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21v-1a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v1"/></svg></span>Personal communication</li>
         <li><span class="trust-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg></span>Transparent pricing</li>
         <li><span class="trust-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>24/7 support while you travel</li>
       </ul>
@@ -270,30 +270,39 @@
       <h2 class="h2">Personally planned by locals, <em>not by algorithms</em></h2>
       <p class="lede">You’ll be matched with one planner, who lives and breathes your dream destination. They’ll lead you from first ideas, to final sunset.</p>
     </div>
-    <div class="planner-grid">
-      <article class="planner reveal">
-        <div class="portrait p1"><span class="initials">C</span></div>
-        <h3>Chris</h3>
-        <div class="planner-region">Greek Islands &amp; Athens</div>
-        <p class="planner-bio">Plans every Greece trip personally, from the first call to the last ferry home.</p>
-      </article>
-      <article class="planner reveal">
-        <div class="portrait p2"><span class="initials">MR</span></div>
-        <h3>Marco</h3>
-        <div class="planner-region">Amalfi Coast &amp; Sicily</div>
-        <p class="planner-bio">A Neapolitan who knows which lemon grove serves lunch and which boatman to call at dawn.</p>
-      </article>
-      <article class="planner reveal">
-        <div class="portrait p3"><img src="images/planners/robi.jpg" alt="Robi, Croatia specialist" loading="lazy"/></div>
+    <article class="planner-feature reveal">
+      <div class="portrait"><img src="images/planners/robi.jpg" alt="Robi, Croatia specialist" loading="lazy"/></div>
+      <div class="planner-feature-copy">
+        <div class="planner-region">Croatia · Dubrovnik &amp; the Dalmatian Coast</div>
         <h3>Robi</h3>
-        <div class="planner-region">Dubrovnik &amp; the Dalmatian Coast</div>
-        <p class="planner-bio">Born in Dubrovnik, raised on Pelješac. A licensed guide, skipper and mountain rescuer who treats travellers as friends.</p>
+        <p class="planner-bio">Born in Dubrovnik and raised on Pelješac, Robi turned a childhood love of nature into a career guiding rafting and multi-sport tours after studying law and engineering. With licenses as a tour guide, mountain rescuer, bike guide and skipper, plus experience with companies like REI (Top Guide 2012), he and his wife are our local travel specialists. He treats travellers as friends, and delivers authentic, open-hearted Croatian experiences that support the local economy.</p>
+        <a href="croatia/" class="link-arrow">Plan Croatia with Robi <span>→</span></a>
+      </div>
+    </article>
+    <div class="planner-grid minis">
+      <article class="planner mini reveal">
+        <div class="portrait p1"><span class="initials">C</span></div>
+        <div>
+          <h3>Chris</h3>
+          <div class="planner-region">Greek Islands &amp; Athens</div>
+          <p class="planner-bio">Plans every Greece trip personally, from the first call to the last ferry home.</p>
+        </div>
       </article>
-      <article class="planner reveal">
+      <article class="planner mini reveal">
+        <div class="portrait p2"><span class="initials">MR</span></div>
+        <div>
+          <h3>Marco</h3>
+          <div class="planner-region">Amalfi Coast &amp; Sicily</div>
+          <p class="planner-bio">A Neapolitan who knows which lemon grove serves lunch and which boatman to call at dawn.</p>
+        </div>
+      </article>
+      <article class="planner mini reveal">
         <div class="portrait p4"><span class="initials">IS</span></div>
-        <h3>Inês</h3>
-        <div class="planner-region">Portugal &amp; Andalusia</div>
-        <p class="planner-bio">Lisbon-born, Alentejo at heart — wine country, cork forests and the Atlantic wild coast.</p>
+        <div>
+          <h3>Inês</h3>
+          <div class="planner-region">Portugal &amp; Andalusia</div>
+          <p class="planner-bio">Lisbon-born, Alentejo at heart: wine country, cork forests and the Atlantic wild coast.</p>
+        </div>
       </article>
     </div>
   </div>
@@ -408,7 +417,7 @@
 
 <!-- START / CONTACT -->
 <section class="start" id="start">
-  <div class="wrap start-grid">
+  <div class="wrap start-stack">
     <div class="start-copy reveal">
       <span class="eyebrow">Start here</span>
       <h2 class="h2">Where's <em>your</em> Europe?</h2>
@@ -434,7 +443,7 @@
           <button type="button" class="chip" aria-pressed="false">Help me choose</button>
         </div>
 
-        <div class="row">
+        <div class="row r4">
           <div>
             <label class="field-label" for="arrival">Arrival date</label>
             <input class="input" id="arrival" type="date" required/>
@@ -445,8 +454,6 @@
             <input class="input" id="nights" type="number" inputmode="numeric" min="1" max="90" step="1" placeholder="e.g. 10, or leave blank" aria-describedby="nightsHint"/>
             <p class="field-hint tight" id="nightsHint">A rough guess is fine, we'll adjust together.</p>
           </div>
-        </div>
-        <div class="row">
           <div>
             <label class="field-label" for="who">Who's going</label>
             <select class="input" id="who" required>
@@ -463,7 +470,7 @@
             <input class="input" id="phone" type="tel" placeholder="+1 555 123 4567" autocomplete="tel"/>
           </div>
         </div>
-        <div class="row">
+        <div class="row r4">
           <div>
             <label class="field-label" for="name">Your name</label>
             <input class="input" id="name" type="text" placeholder="First name" autocomplete="given-name" required/>
@@ -472,18 +479,20 @@
             <label class="field-label" for="email">Email</label>
             <input class="input" id="email" type="email" placeholder="you@email.com" autocomplete="email" required/>
           </div>
+          <div class="span2">
+          <label class="field-label" for="budget">Desired budget per person, excluding international flights</label>
+          <select class="input" id="budget" required>
+            <option value="" selected disabled>Choose a range</option>
+            <option>$2k – $4k</option>
+            <option>$4k – $6k</option>
+            <option>$6k – $8k</option>
+            <option>$8k – $10k</option>
+            <option>$10k+</option>
+            <option>Not sure yet</option>
+          </select>
+          <p class="field-hint">We work within your budget, whatever it is.</p>
+          </div>
         </div>
-        <label class="field-label" for="budget">Desired budget per person, excluding international flights</label>
-        <select class="input" id="budget" required>
-          <option value="" selected disabled>Choose a range</option>
-          <option>$2k – $4k</option>
-          <option>$4k – $6k</option>
-          <option>$6k – $8k</option>
-          <option>$8k – $10k</option>
-          <option>$10k+</option>
-          <option>Not sure yet</option>
-        </select>
-        <p class="field-hint">We work within your budget, whatever it is.</p>
         <label class="field-label" for="dream">Your dream in a sentence</label>
         <textarea class="input" id="dream" required placeholder="Slow mornings, a boat day, and one unforgettable dinner…"></textarea>
 
@@ -570,15 +579,15 @@
 const C = 'https://commons.wikimedia.org/wiki/Special:FilePath/';
 const slides = [
   {word:'Cycladic',    place:'Oia, Santorini',          src:'images/beautiful-view-oia-santorini-lit-up-ocean-background.jpg', alt:'Whitewashed village of Oia, Santorini, glowing at dusk above the Aegean'},
-  {word:'Amalfi',      place:'The Amalfi Coast',        src:C+'AmalfiCoast.jpg?width=1000', alt:'The cliffs and towns of the Amalfi Coast'},
-  {word:'Dalmatian',   place:'Dubrovnik, Croatia',      src:C+'Dubrovnik_centre_fortificat.JPG?width=1000', alt:"Dubrovnik's walled old town and harbour on the Adriatic"},
-  {word:'Andalusian',  place:'The Alhambra, Granada',   src:C+'Alhambra_in_the_evening.jpg?width=1000', alt:'The Alhambra palace at dusk seen from the Albaicín'},
-  {word:'Tuscan',      place:"Val d'Orcia, Tuscany",    src:C+'In_Val_d%27Orcia.jpg?width=1000', alt:"Rolling hills in the Val d'Orcia, Tuscany"},
-  {word:'Cappadocian', place:'Cappadocia, Turkey',      src:C+'Hot_air_balloons_over_Cappadocia_1.jpg?width=1000', alt:'Hot air balloons drifting over the rock formations of Cappadocia'},
-  {word:'Swiss',       place:'The Matterhorn, Zermatt', src:C+'Matterhorn_Riffelsee_2005-06-11.jpg?width=1000', alt:'The Matterhorn reflected in the Riffelsee'},
-  {word:'Flemish',     place:'Bruges, Belgium',         src:C+'Bruegge_View_from_Rozenhoedkaai.jpg?width=1000', alt:'A Bruges canal with the Belfry tower behind'},
-  {word:'Alpine',      place:'Hallstatt, Austria',      src:C+'Hallstatt_-_Gesamtansicht.jpg?width=1000', alt:'The lakeside village of Hallstatt under steep Alpine slopes'},
-  {word:'Douro',       place:'The Douro, Porto',        src:C+'Rabelos_en_el_r%C3%ADo_Duero%2C_Vila_Nova_de_Gaia%2C_Portugal%2C_2012-05-09%2C_DD_14.JPG?width=1000', alt:'Traditional rabelo boats on the Douro River in Porto'},
+  {word:'Amalfi',      place:'Atrani, Amalfi Coast',    src:C+'Atrani_%28Costiera_Amalfitana%2C_23-8-2011%29.jpg?width=1920', alt:'The village of Atrani tumbling down to the sea on the Amalfi Coast'},
+  {word:'Dalmatian',   place:'Dubrovnik, Croatia',      src:C+'Dubrovnik_centre_fortificat.JPG?width=1920', alt:"Dubrovnik's walled old town and harbour on the Adriatic"},
+  {word:'Andalusian',  place:'Plaza de España, Seville', src:C+'Plaza_de_Espa%C3%B1a_%28Sevilla%29_-_01.jpg?width=1920', alt:'The curved, tiled Plaza de España in Seville'},
+  {word:'Tuscan',      place:"Val d'Orcia, Tuscany",    src:C+'In_Val_d%27Orcia.jpg?width=1920', alt:"Rolling hills in the Val d'Orcia, Tuscany"},
+  {word:'Cappadocian', place:'Cappadocia, Turkey',      src:C+'Hot_air_balloons_over_Cappadocia_1.jpg?width=1280', alt:'Hot air balloons drifting over the rock formations of Cappadocia'},
+  {word:'Swiss',       place:'The Matterhorn, Zermatt', src:C+'Matterhorn_Riffelsee_2005-06-11.jpg?width=960', alt:'The Matterhorn reflected in the Riffelsee'},
+  {word:'Flemish',     place:'Bruges, Belgium',         src:C+'Bruegge_View_from_Rozenhoedkaai.jpg?width=960', alt:'A Bruges canal with the Belfry tower behind'},
+  {word:'Alpine',      place:'Hallstatt, Austria',      src:C+'Hallstatt_-_Gesamtansicht.jpg?width=1920', alt:'The lakeside village of Hallstatt under steep Alpine slopes'},
+  {word:'Douro',       place:'The Douro, Porto',        src:C+'Rabelos_en_el_r%C3%ADo_Duero%2C_Vila_Nova_de_Gaia%2C_Portugal%2C_2012-05-09%2C_DD_14.JPG?width=1920', alt:'Traditional rabelo boats on the Douro River in Porto'},
 ];
 const rot = document.getElementById('rotWord');
 const place = document.getElementById('heroPlace');

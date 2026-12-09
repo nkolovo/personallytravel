@@ -242,8 +242,14 @@ nav.open .nav-toggle span::after{transform:translateY(-7px) rotate(-45deg)}
 .poster.has-img{color:var(--white)}
 .poster.has-img::before{background:linear-gradient(to top,rgba(20,18,25,.8) 0%,rgba(20,18,25,.15) 55%,rgba(20,18,25,0) 75%),var(--card-img) center/cover,var(--poster-fallback,#3a3a3a)}
 .poster.has-img .poster-go{background:rgba(255,255,255,.18)}
-.dest-credit{margin-top:1rem;font-size:.75rem;color:var(--muted)}
-.dest-credit a{text-decoration:underline}
+/* Photo credits page (credits/index.html) */
+.credits{padding:9rem 0 6rem}
+.credits .lede{max-width:640px;margin-bottom:2.5rem}
+.credits-country{padding:1.6rem 0;border-top:1px solid var(--line)}
+.credits-country h2{font-size:1.5rem;margin-bottom:.8rem}
+.credits-country ul{list-style:none;display:grid;gap:.5rem;font-size:.92rem;color:var(--ink-soft)}
+.credits-country a{text-decoration:underline;text-underline-offset:2px}
+.credits-country h2 a{text-decoration:none}
 
 /* ── STORIES ── */
 .stories{background:var(--ink);color:var(--limewash);padding:8rem 0;position:relative;overflow:hidden}

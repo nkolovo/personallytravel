@@ -49,6 +49,22 @@ if (pageCountry) {
 }
 document.querySelectorAll('#tripForm .input').forEach(f => f.addEventListener('input', () => f.classList.remove('invalid')));
 
+// Arrival date: no dates in the past; "My dates are flexible" makes the date optional.
+const arrival = document.getElementById('arrival');
+const flexible = document.getElementById('flexible');
+if (arrival) {
+  const d = new Date(); d.setMinutes(d.getMinutes() - d.getTimezoneOffset());
+  arrival.min = d.toISOString().slice(0, 10);
+  flexible.addEventListener('change', () => { arrival.required = !flexible.checked; arrival.classList.remove('invalid'); });
+}
+// "14 Jun 2027", "14 Jun 2027 (flexible)" or "Flexible, no dates yet"
+function arrivalText() {
+  const v = arrival.value;
+  const date = v ? new Date(v + 'T12:00:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }) : '';
+  if (!flexible.checked) return date;
+  return date ? `${date} (flexible)` : 'Flexible, no dates yet';
+}
+
 // Lead source tracking. Remembers where a visitor came from, so each enquiry
 // says which channel brought it: ad tags (utm_* parameters), ad click ids,
 // the referring site, and the first page they landed on.
@@ -108,8 +124,8 @@ if (tripForm) tripForm.addEventListener('submit', async e => {
   const invalidMsg = document.getElementById('formInvalid');
   const chipGroup = document.querySelector('.chips');
   const picked = chips.some(c => c.getAttribute('aria-pressed') === 'true');
-  const fields = ['when', 'who', 'name', 'email', 'budget', 'dream'].map(id => document.getElementById(id));
-  const bad = fields.filter(f => !f.value.trim() || !f.checkValidity());
+  const fields = ['arrival', 'nights', 'who', 'phone', 'name', 'email', 'budget', 'dream'].map(id => document.getElementById(id));
+  const bad = fields.filter(f => (f.required && !f.value.trim()) || !f.checkValidity());
   chipGroup.classList.toggle('invalid', !picked);
   fields.forEach(f => f.classList.toggle('invalid', bad.includes(f)));
   if (!picked || bad.length) {
@@ -124,8 +140,12 @@ if (tripForm) tripForm.addEventListener('submit', async e => {
     name: name.value.trim(),
     email: email.value.trim(),
     destinations: chips.filter(c => c.getAttribute('aria-pressed') === 'true').map(c => c.textContent).join(', '),
-    when: document.getElementById('when').value,
+    when: arrivalText(),
+    arrival: arrival.value,
+    flexible: flexible.checked ? 'Yes' : 'No',
+    nights: document.getElementById('nights').value.trim() || 'Not sure yet',
     who: document.getElementById('who').value,
+    phone: document.getElementById('phone').value.trim(),
     budget: document.getElementById('budget').value,
     dream: document.getElementById('dream').value.trim(),
     website: document.getElementById('website').value,

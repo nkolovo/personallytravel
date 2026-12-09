@@ -118,7 +118,7 @@
   <div class="wrap hero-grid">
     <div>
       <div class="hero-kicker">
-        <span class="faces" aria-hidden="true"><span class="face f1">C</span><span class="face f2">MR</span><span class="face f3">AB</span></span>
+        <span class="faces" aria-hidden="true"><span class="face f1">C</span><span class="face f2">MR</span><span class="face f3"><img src="images/planners/robi.jpg" alt=""/></span></span>
         Real local travel specialists · not bots
       </div>
       <h1>
@@ -129,24 +129,25 @@
         <span class="visually-hidden">Your European journey, planned by a real local travel specialist.</span>
       </h1>
       <p class="hero-sub">Our local specialists plan every day of your trip from scratch. Your desires, our expertise.</p>
+      <ul class="hero-trust">
+        <li><span class="trust-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21v-1a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v1"/></svg></span>Personal communication</li>
+        <li><span class="trust-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg></span>Transparent pricing</li>
+        <li><span class="trust-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>24/7 support while you travel</li>
+      </ul>
       <div class="hero-actions">
         <a href="#start" class="btn">Start planning my trip <span class="arrow">→</span></a>
         <a href="#sample" class="link-arrow">Peek at a real itinerary <span>↓</span></a>
-      </div>
-      <div class="hero-proof">
-        <div><div class="proof-num"><span class="star">★</span> 4.9</div><div class="proof-label">from 3,500+ reviews</div></div>
-        <div><div class="proof-num">200+</div><div class="proof-label">journeys hand-crafted</div></div>
-        <div><div class="proof-num">24/7</div><div class="proof-label">support while you travel</div></div>
       </div>
     </div>
 
     <div class="hero-visual">
       <div class="hero-sun" aria-hidden="true"></div>
       <div class="hero-arch">
-        <img src="images/beautiful-view-oia-santorini-lit-up-ocean-background.jpg"
+        <img class="hero-photo on" src="images/beautiful-view-oia-santorini-lit-up-ocean-background.jpg"
              alt="Whitewashed village of Oia, Santorini, glowing at dusk above the Aegean"/>
+        <img class="hero-photo" alt="" aria-hidden="true"/>
       </div>
-      <div class="hero-chip"><span class="dot"></span>Day 4 · Santorini</div>
+      <div class="hero-chip"><span class="dot"></span><span id="heroPlace">Oia, Santorini</span></div>
       <div class="note hero-note">
         <div class="note-head">
           <span class="face f1">C</span>
@@ -158,14 +159,6 @@
   </div>
 </header>
 
-<!-- MARQUEE -->
-<div class="marquee" aria-hidden="true">
-  <div class="marquee-track">
-    <span>Milos</span><span>Positano</span><span>Hvar</span><span>Seville</span><span>Comporta</span><span>Folegandros</span><span>Taormina</span><span>Vis</span><span>Mallorca</span><span>Nafplio</span><span>Douro Valley</span><span>Zermatt</span><span>Ravello</span><span>Bruges</span>
-    <span>Milos</span><span>Positano</span><span>Hvar</span><span>Seville</span><span>Comporta</span><span>Folegandros</span><span>Taormina</span><span>Vis</span><span>Mallorca</span><span>Nafplio</span><span>Douro Valley</span><span>Zermatt</span><span>Ravello</span><span>Bruges</span>
-  </div>
-</div>
-
 <!-- HOW IT WORKS -->
 <section class="how" id="how">
   <div class="wrap">
@@ -174,29 +167,24 @@
         <span class="eyebrow">How it works</span>
         <h2 class="h2">From daydream <em>to boarding pass</em></h2>
       </div>
-      <p class="lede">One planner, one conversation, one trip written entirely for you. No templates, no group tours, no endless tabs open at midnight.</p>
     </div>
     <div class="steps">
       <div class="step reveal">
         <div class="step-num">01</div>
         <h3>Tell us the dream</h3>
-        <p>A relaxed chat with your planner about who's coming, what you love, and how you like to travel.</p>
+        <p>A relaxed chat with your planner about where you want to go, and how you love to travel.</p>
       </div>
       <div class="step reveal">
         <div class="step-num">02</div>
         <h3>We write it from scratch</h3>
-        <p>A day-by-day plan: the stays, the ferries, the drivers, the tables — and the moments in between.</p>
+        <p>A day by day plan: the hotels, the transportation, the activities, and the moments in between.</p>
       </div>
       <div class="step reveal">
         <div class="step-num">03</div>
         <h3>Shape it together</h3>
-        <p>Swap, slow down, add a day on the boat. We refine until it feels exactly like your trip.</p>
+        <p>We’ll refine your trip until it fits your dream.</p>
       </div>
-      <div class="step reveal">
-        <div class="step-num">04</div>
-        <h3>Go. We've got you.</h3>
-        <p>Travel with a beautiful guide in your pocket and your planner just a message away, 24/7.</p>
-      </div>
+      <!-- A 4th box may return to promote small group trips, e.g. "Or, explore our exclusive small group trips". -->
     </div>
   </div>
 </section>
@@ -207,14 +195,8 @@
     <div class="sample-copy reveal">
       <span class="eyebrow">A peek inside</span>
       <h2 class="h2">This is what <em>“personally planned”</em> actually looks like</h2>
-      <p class="lede">Not a list of hotels. A living plan, annotated by the person who built it — full of the small, local decisions that turn a good trip into the one you talk about for years.</p>
-      <ul class="checks">
-        <li><span><strong>Every transfer timed</strong> — ferries, drivers and boats line up so you never wait on a dock.</span></li>
-        <li><span><strong>Tables chosen, not searched</strong> — places with no website and the best seat already requested.</span></li>
-        <li><span><strong>A Plan B for every day</strong> — wind, heat or strikes, your planner has already thought of it.</span></li>
-        <li><span><strong>Notes only a local would know</strong> — when to go, where to stand, who to ask for.</span></li>
-      </ul>
-      <a href="#start" class="btn">I want one of these <span class="arrow">→</span></a>
+      <p class="lede">Your final itinerary. A complete and detailed plan, annotated by your specialist who created it. All the information you need to make your dream trip come true.</p>
+      <a href="#start" class="btn">Start planning my trip <span class="arrow">→</span></a>
     </div>
 
     <div class="doc reveal">
@@ -285,41 +267,43 @@
   <div class="wrap">
     <div class="planners-head reveal">
       <span class="eyebrow">The people behind your trip</span>
-      <h2 class="h2">Planned by locals, <em>not by algorithms</em></h2>
-      <p class="lede">You'll be matched with one planner who knows your destination inside out — the hidden spots, the best tables, the real experience. They stay with you from first idea to final sunset.</p>
+      <h2 class="h2">Personally planned by locals, <em>not by algorithms</em></h2>
+      <p class="lede">You’ll be matched with one planner, who lives and breathes your dream destination. They’ll lead you from first ideas, to final sunset.</p>
     </div>
-    <div class="planner-grid">
-      <article class="planner reveal">
+    <article class="planner-feature reveal">
+      <div class="portrait"><img src="images/planners/robi.jpg" alt="Robi, Croatia specialist" loading="lazy"/></div>
+      <div class="planner-feature-copy">
+        <div class="planner-region">Croatia · Dubrovnik &amp; the Dalmatian Coast</div>
+        <h3>Robi</h3>
+        <p class="planner-bio">Born in Dubrovnik and raised on Pelješac, Robi turned a childhood love of nature into a career guiding rafting and multi-sport tours after studying law and engineering. With licenses as a tour guide, mountain rescuer, bike guide and skipper, plus experience with companies like REI (Top Guide 2012), he and his wife are our local travel specialists. He treats travellers as friends, and delivers authentic, open-hearted Croatian experiences that support the local economy.</p>
+        <a href="croatia/" class="link-arrow">Plan Croatia with Robi <span>→</span></a>
+      </div>
+    </article>
+    <div class="planner-grid minis">
+      <article class="planner mini reveal">
         <div class="portrait p1"><span class="initials">C</span></div>
-        <h3>Chris</h3>
-        <div class="planner-region">Greek Islands &amp; Athens</div>
-        <p class="planner-bio">Plans every Greece trip personally, from the first call to the last ferry home.</p>
-        <div class="planner-secret">"Folegandros in late September. Warm sea, empty lanes."</div>
+        <div>
+          <h3>Chris</h3>
+          <div class="planner-region">Greek Islands &amp; Athens</div>
+          <p class="planner-bio">Plans every Greece trip personally, from the first call to the last ferry home.</p>
+        </div>
       </article>
-      <article class="planner reveal">
+      <article class="planner mini reveal">
         <div class="portrait p2"><span class="initials">MR</span></div>
-        <h3>Marco</h3>
-        <div class="planner-region">Amalfi Coast &amp; Sicily</div>
-        <p class="planner-bio">A Neapolitan who knows which lemon grove serves lunch and which boatman to call at dawn.</p>
-        <div class="planner-secret">"Skip Positano's beach — take the path to Fornillo."</div>
+        <div>
+          <h3>Marco</h3>
+          <div class="planner-region">Amalfi Coast &amp; Sicily</div>
+          <p class="planner-bio">A Neapolitan who knows which lemon grove serves lunch and which boatman to call at dawn.</p>
+        </div>
       </article>
-      <article class="planner reveal">
-        <div class="portrait p3"><span class="initials">AB</span></div>
-        <h3>Ana</h3>
-        <div class="planner-region">Dalmatian Coast</div>
-        <p class="planner-bio">Sails the coast from Split to Dubrovnik every season; friends with half the konobas on Vis.</p>
-        <div class="planner-secret">"Stiniva cove by boat, before 9am. Trust me."</div>
-      </article>
-      <article class="planner reveal">
+      <article class="planner mini reveal">
         <div class="portrait p4"><span class="initials">IS</span></div>
-        <h3>Inês</h3>
-        <div class="planner-region">Portugal &amp; Andalusia</div>
-        <p class="planner-bio">Lisbon-born, Alentejo at heart — wine country, cork forests and the Atlantic wild coast.</p>
-        <div class="planner-secret">"Comporta's rice fields at golden hour, then fish on the grill."</div>
+        <div>
+          <h3>Inês</h3>
+          <div class="planner-region">Portugal &amp; Andalusia</div>
+          <p class="planner-bio">Lisbon-born, Alentejo at heart: wine country, cork forests and the Atlantic wild coast.</p>
+        </div>
       </article>
-    </div>
-    <div class="planners-foot reveal">
-      <div class="promise-pill"><span class="face f2" style="margin:0;border:none">✓</span><span><strong>One planner, start to finish.</strong> A real person replies — never a bot.</span></div>
     </div>
   </div>
 </section>
@@ -341,27 +325,32 @@
         <h3>Greece</h3>
         <p class="poster-sub">Cyclades, Crete, the Peloponnese &amp; the Ionian — islands, ruins and hidden coves.</p>
       </a>
-      <a href="italy/" class="poster pi has-img reveal" style="--card-img:url(&quot;https://commons.wikimedia.org/wiki/Special:FilePath/Atrani_%28Costiera_Amalfitana%2C_23-8-2011%29.jpg?width=900&quot;)" data-country="Italy">
+      <a href="italy/" class="poster pi wide has-img reveal" style="--card-img:url(&quot;https://commons.wikimedia.org/wiki/Special:FilePath/Atrani_%28Costiera_Amalfitana%2C_23-8-2011%29.jpg?width=900&quot;)" data-country="Italy">
         <span class="poster-go" aria-hidden="true">→</span>
         <h3>Italy</h3>
         <p class="poster-sub">Amalfi, Tuscany, Sicily — coast, culture &amp; la dolce vita.</p>
+      </a>
+      <a href="croatia/" class="poster pc wide has-planner has-img reveal" style="--card-img:url(&quot;https://commons.wikimedia.org/wiki/Special:FilePath/Dubrovnik_centre_fortificat.JPG?width=900&quot;)" data-country="Croatia">
+        <span class="poster-go" aria-hidden="true">→</span>
+        <h3>Croatia</h3>
+        <p class="poster-sub">The Dalmatian Coast, Dubrovnik &amp; island hopping by boat.</p>
+        <!--planner-->
+        <span class="poster-planner-img" aria-hidden="true"><img src="images/planners/robi.jpg" alt="" loading="lazy"/></span>
+        <span class="poster-planner"><img src="images/planners/robi.jpg" alt="" loading="lazy"/><span><b>Robi</b> · your Croatia specialist</span></span>
+        <span class="poster-planner-bio">Born in Dubrovnik, raised on Pelješac. Licensed guide, skipper and mountain rescuer.</span>
+        <!--/planner-->
       </a>
       <a href="spain/" class="poster ps has-img reveal" style="--card-img:url(&quot;https://commons.wikimedia.org/wiki/Special:FilePath/Plaza_de_Espa%C3%B1a_%28Sevilla%29_-_01.jpg?width=900&quot;)" data-country="Spain">
         <span class="poster-go" aria-hidden="true">→</span>
         <h3>Spain</h3>
         <p class="poster-sub">Andalusia, the Basque Country &amp; the Balearics.</p>
       </a>
-      <a href="croatia/" class="poster pc has-img reveal" style="--card-img:url(&quot;https://commons.wikimedia.org/wiki/Special:FilePath/Dubrovnik_centre_fortificat.JPG?width=900&quot;)" data-country="Croatia">
-        <span class="poster-go" aria-hidden="true">→</span>
-        <h3>Croatia</h3>
-        <p class="poster-sub">The Dalmatian Coast, Dubrovnik &amp; island hopping by boat.</p>
-      </a>
       <a href="portugal/" class="poster pp has-img reveal" style="--card-img:url(&quot;https://commons.wikimedia.org/wiki/Special:FilePath/Rabelos_en_el_r%C3%ADo_Duero%2C_Vila_Nova_de_Gaia%2C_Portugal%2C_2012-05-09%2C_DD_14.JPG?width=900&quot;)" data-country="Portugal">
         <span class="poster-go" aria-hidden="true">→</span>
         <h3>Portugal</h3>
         <p class="poster-sub">Lisbon, the Alentejo, the Algarve &amp; the Douro Valley.</p>
       </a>
-      <a href="turkey/" class="poster pt wide has-img reveal" style="--card-img:url(&quot;https://commons.wikimedia.org/wiki/Special:FilePath/Hot_air_balloons_over_Cappadocia_1.jpg?width=900&quot;)" data-country="Turkey">
+      <a href="turkey/" class="poster pt has-img reveal" style="--card-img:url(&quot;https://commons.wikimedia.org/wiki/Special:FilePath/Hot_air_balloons_over_Cappadocia_1.jpg?width=900&quot;)" data-country="Turkey">
         <span class="poster-go" aria-hidden="true">→</span>
         <h3>Turkey</h3>
         <p class="poster-sub">Istanbul, Cappadocia &amp; the Turquoise Coast.</p>
@@ -376,7 +365,7 @@
         <h3>Switzerland</h3>
         <p class="poster-sub">Zermatt, the Bernese Oberland, Lucerne &amp; the scenic trains.</p>
       </a>
-      <a href="belgium/" class="poster pb wide has-img reveal" style="--card-img:url(&quot;https://commons.wikimedia.org/wiki/Special:FilePath/Belgique_-_Bruxelles_-_Grand-Place_-_C%C3%B4t%C3%A9_nord-est.jpg?width=900&quot;)" data-country="Belgium">
+      <a href="belgium/" class="poster pb has-img reveal" style="--card-img:url(&quot;https://commons.wikimedia.org/wiki/Special:FilePath/Belgique_-_Bruxelles_-_Grand-Place_-_C%C3%B4t%C3%A9_nord-est.jpg?width=900&quot;)" data-country="Belgium">
         <span class="poster-go" aria-hidden="true">→</span>
         <h3>Belgium</h3>
         <p class="poster-sub">Bruges, Ghent &amp; Brussels: canals, Flemish masters, chocolate and beer.</p>
@@ -386,70 +375,59 @@
 </section>
 
 <!-- STORIES -->
+<!-- Reviews: the three below are PLACEHOLDERS (data-placeholder). Replace them with Chris's real
+     reviews: one <figure class="review"> each, any number. The carousel advances by itself. -->
 <section class="stories" id="stories">
-  <div class="wrap stories-grid">
-    <div class="reveal">
+  <div class="wrap">
+    <div class="stories-head reveal">
       <span class="eyebrow">Traveller stories</span>
-      <blockquote class="big-quote">“The restaurant in Nafplio had no online presence — just a doorway in an old stone wall and <em>the most memorable meal of our trip.</em> That's the Travel Personally difference.”</blockquote>
-      <div class="q-author">
-        <span class="face f1">HM</span>
-        <div><div class="q-name">Helen &amp; Marcus</div><div class="q-trip">Greece — Peloponnese &amp; Athens, 10 days</div></div>
-      </div>
     </div>
-    <div class="reveal">
-      <div class="rating-card">
-        <div class="rating-num">4.9</div>
-        <div class="stars" aria-label="5 stars">★★★★★</div>
-        <small>Average from 3,500+ traveller reviews</small>
+    <div class="reviews reveal" aria-roledescription="carousel" aria-label="Traveller reviews">
+      <div class="review-track" aria-live="polite">
+        <figure class="review" data-placeholder>
+          <blockquote class="big-quote">“The restaurant in Nafplio had no online presence — just a doorway in an old stone wall and <em>the most memorable meal of our trip.</em> That's the Travel Personally difference.”</blockquote>
+          <figcaption class="q-author">
+            <span class="face f1">HM</span>
+            <div><div class="q-name">Helen &amp; Marcus</div><div class="q-trip">Greece — Peloponnese &amp; Athens, 10 days</div></div>
+          </figcaption>
+        </figure>
+        <figure class="review" data-placeholder>
+          <blockquote class="big-quote">“We explored the Algarve and Alentejo with the whole family and <em>every single detail had been thought through.</em> The kids are already asking when we go back.”</blockquote>
+          <figcaption class="q-author">
+            <span class="face f2">MT</span>
+            <div><div class="q-name">Matthew &amp; Tara</div><div class="q-trip">Portugal, 12 days</div></div>
+          </figcaption>
+        </figure>
+        <figure class="review" data-placeholder>
+          <blockquote class="big-quote">“We felt <em>completely looked after</em> without ever feeling watched. Already planning the next one.”</blockquote>
+          <figcaption class="q-author">
+            <span class="face f3">RP</span>
+            <div><div class="q-name">Rachel &amp; Priya</div><div class="q-trip">Amalfi &amp; Sicily, 9 days</div></div>
+          </figcaption>
+        </figure>
       </div>
-      <div class="mini-q">“We explored the Algarve and Alentejo with the whole family and every single detail had been thought through. The kids are already asking when we go back.”<cite>Matthew &amp; Tara · Portugal, 12 days</cite></div>
-      <div class="mini-q">“We felt completely looked after without ever feeling watched. Already planning the next one.”<cite>Rachel &amp; Priya · Amalfi &amp; Sicily, 9 days</cite></div>
+      <div class="review-nav">
+        <button type="button" class="review-btn" data-dir="-1" aria-label="Previous review">←</button>
+        <div class="review-dots"></div>
+        <button type="button" class="review-btn" data-dir="1" aria-label="Next review">→</button>
+      </div>
     </div>
   </div>
 </section>
 
-<!-- PROMISE STRIP -->
-<div class="promise">
-  <ul class="wrap promise-list">
-    <li>Written from scratch, for you</li>
-    <li>Local insider access</li>
-    <li>Stress-free logistics</li>
-    <li>24/7 support on the ground</li>
-    <li>No hidden fees</li>
-  </ul>
-</div>
-
 <!-- START / CONTACT -->
 <section class="start" id="start">
-  <div class="wrap start-grid">
+  <div class="wrap start-stack">
     <div class="start-copy reveal">
       <span class="eyebrow">Start here</span>
       <h2 class="h2">Where's <em>your</em> Europe?</h2>
       <p class="lede">Tell us a little about the trip you're dreaming of. A planner who knows the region will reply to you personally — and the adventure starts there.</p>
-      <div class="start-reassure">
-        <div class="reassure">
-          <span class="reassure-ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span>
-          <div><strong>A real conversation</strong><span>Your message goes to a person, not an inbox robot.</span></div>
-        </div>
-        <div class="reassure">
-          <span class="reassure-ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></span>
-          <div><strong>Written only for you</strong><span>No templates, no group tours — ever.</span></div>
-        </div>
-        <div class="reassure">
-          <span class="reassure-ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span>
-          <div><strong>Looked after all the way</strong><span>24/7 support while you're travelling, and no hidden fees.</span></div>
-        </div>
-        <div class="reassure">
-          <span class="reassure-ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 7V5a2 2 0 0 0-2-2H5a2 2 0 0 0 0 4h14a2 2 0 0 1 2 2v3"/><path d="M3 5v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-3"/><path d="M21 12h-4a2 2 0 0 0 0 4h4z"/></svg></span>
-          <div><strong>Built around your budget</strong><span>Tell us what you'd like to spend and we'll make it work.</span></div>
-        </div>
-      </div>
     </div>
 
     <div class="form-card reveal" id="formCard">
       <form id="tripForm" novalidate>
-        <h3>Let's start your trip</h3>
-        <p class="form-sub">Takes about a minute. No commitment.</p>
+        <h3>Share your dream with our specialist</h3>
+        <p class="form-sub">There is no commitment.</p>
 
         <span class="field-label" id="whereLbl">Where are you dreaming of?</span>
         <div class="chips" role="group" aria-labelledby="whereLbl">
@@ -465,16 +443,16 @@
           <button type="button" class="chip" aria-pressed="false">Help me choose</button>
         </div>
 
-        <div class="row">
+        <div class="row r4">
           <div>
-            <label class="field-label" for="when">When</label>
-            <select class="input" id="when" required>
-              <option value="" selected disabled>Choose…</option>
-              <option>Spring 2027</option>
-              <option>Summer 2027</option>
-              <option>Autumn 2027</option>
-              <option>Not sure yet</option>
-            </select>
+            <label class="field-label" for="arrival">Arrival date</label>
+            <input class="input" id="arrival" type="date" required/>
+            <label class="check"><input type="checkbox" id="flexible"/> My dates are flexible</label>
+          </div>
+          <div>
+            <label class="field-label" for="nights">How many nights</label>
+            <input class="input" id="nights" type="number" inputmode="numeric" min="1" max="90" step="1" placeholder="e.g. 10, or leave blank" aria-describedby="nightsHint"/>
+            <p class="field-hint tight" id="nightsHint">A rough guess is fine, we'll adjust together.</p>
           </div>
           <div>
             <label class="field-label" for="who">Who's going</label>
@@ -487,8 +465,12 @@
               <option>Honeymoon</option>
             </select>
           </div>
+          <div>
+            <label class="field-label" for="phone">Phone <span class="opt">(optional)</span></label>
+            <input class="input" id="phone" type="tel" placeholder="+1 555 123 4567" autocomplete="tel"/>
+          </div>
         </div>
-        <div class="row">
+        <div class="row r4">
           <div>
             <label class="field-label" for="name">Your name</label>
             <input class="input" id="name" type="text" placeholder="First name" autocomplete="given-name" required/>
@@ -497,26 +479,27 @@
             <label class="field-label" for="email">Email</label>
             <input class="input" id="email" type="email" placeholder="you@email.com" autocomplete="email" required/>
           </div>
+          <div class="span2">
+          <label class="field-label" for="budget">Desired budget per person, excluding international flights</label>
+          <select class="input" id="budget" required>
+            <option value="" selected disabled>Choose a range</option>
+            <option>$2k – $4k</option>
+            <option>$4k – $6k</option>
+            <option>$6k – $8k</option>
+            <option>$8k – $10k</option>
+            <option>$10k+</option>
+            <option>Not sure yet</option>
+          </select>
+          <p class="field-hint">We work within your budget, whatever it is.</p>
+          </div>
         </div>
-        <label class="field-label" for="budget">Trip budget</label>
-        <select class="input" id="budget" required>
-          <option value="" selected disabled>Choose a range</option>
-          <option>Under $5k</option>
-          <option>$5k – $10k</option>
-          <option>$10k – $15k</option>
-          <option>$15k – $20k</option>
-          <option>$20k – $30k</option>
-          <option>$30k+</option>
-          <option>Not sure yet</option>
-        </select>
-        <p class="field-hint">We work within your budget, whatever it is.</p>
-        <label class="field-label" for="dream">The dream, in a sentence</label>
+        <label class="field-label" for="dream">Your dream in a sentence</label>
         <textarea class="input" id="dream" required placeholder="Slow mornings, a boat day, and one unforgettable dinner…"></textarea>
 
         <div class="hp" aria-hidden="true"><label for="website">Leave this empty</label><input id="website" type="text" tabindex="-1" autocomplete="off"/></div>
-        <p class="form-error" id="formInvalid" role="alert" hidden>Please fill in every field, and pick at least one destination.</p>
+        <p class="form-error" id="formInvalid" role="alert" hidden>Please fill in the highlighted fields, and pick at least one destination.</p>
         <p class="form-error" id="formError" role="alert" hidden>Sorry, that didn't send. Please try again, or email us at <a href="mailto:hello@travelpersonally.com">hello@travelpersonally.com</a>.</p>
-        <button type="submit" class="btn">Send to a planner <span class="arrow">→</span></button>
+        <button type="submit" class="btn">Start planning my trip <span class="arrow">→</span></button>
         <p class="form-fine">We'll only use your details to plan your trip.</p>
       </form>
       <div class="form-done" role="status" aria-live="polite">
@@ -591,25 +574,89 @@
 </footer>
 
 <script>
-// Hero: rotating destination word
-const words = ['Cycladic','Amalfi','Dalmatian','Andalusian','Lycian','Sicilian','Swiss','Flemish','Alpine','Algarve'];
+// Hero: rotating destination word, with a matching photo for each word.
+// Photos are the country pages' Wikimedia Commons images (credited on /credits/).
+const C = 'https://commons.wikimedia.org/wiki/Special:FilePath/';
+const slides = [
+  {word:'Cycladic',    place:'Oia, Santorini',          src:'images/beautiful-view-oia-santorini-lit-up-ocean-background.jpg', alt:'Whitewashed village of Oia, Santorini, glowing at dusk above the Aegean'},
+  {word:'Amalfi',      place:'Atrani, Amalfi Coast',    src:C+'Atrani_%28Costiera_Amalfitana%2C_23-8-2011%29.jpg?width=1920', alt:'The village of Atrani tumbling down to the sea on the Amalfi Coast'},
+  {word:'Dalmatian',   place:'Dubrovnik, Croatia',      src:C+'Dubrovnik_centre_fortificat.JPG?width=1920', alt:"Dubrovnik's walled old town and harbour on the Adriatic"},
+  {word:'Andalusian',  place:'Plaza de España, Seville', src:C+'Plaza_de_Espa%C3%B1a_%28Sevilla%29_-_01.jpg?width=1920', alt:'The curved, tiled Plaza de España in Seville'},
+  {word:'Tuscan',      place:"Val d'Orcia, Tuscany",    src:C+'In_Val_d%27Orcia.jpg?width=1920', alt:"Rolling hills in the Val d'Orcia, Tuscany"},
+  {word:'Cappadocian', place:'Cappadocia, Turkey',      src:C+'Hot_air_balloons_over_Cappadocia_1.jpg?width=1280', alt:'Hot air balloons drifting over the rock formations of Cappadocia'},
+  {word:'Swiss',       place:'The Matterhorn, Zermatt', src:C+'Matterhorn_Riffelsee_2005-06-11.jpg?width=960', alt:'The Matterhorn reflected in the Riffelsee'},
+  {word:'Flemish',     place:'Bruges, Belgium',         src:C+'Bruegge_View_from_Rozenhoedkaai.jpg?width=960', alt:'A Bruges canal with the Belfry tower behind'},
+  {word:'Alpine',      place:'Hallstatt, Austria',      src:C+'Hallstatt_-_Gesamtansicht.jpg?width=1920', alt:'The lakeside village of Hallstatt under steep Alpine slopes'},
+  {word:'Douro',       place:'The Douro, Porto',        src:C+'Rabelos_en_el_r%C3%ADo_Duero%2C_Vila_Nova_de_Gaia%2C_Portugal%2C_2012-05-09%2C_DD_14.JPG?width=1920', alt:'Traditional rabelo boats on the Douro River in Porto'},
+];
 const rot = document.getElementById('rotWord');
+const place = document.getElementById('heroPlace');
+const layers = [...document.querySelectorAll('.hero-photo')];
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
-let wi = 0;
-if (!reduced) setInterval(() => {
-  rot.classList.add('out');
-  setTimeout(() => {
-    wi = (wi + 1) % words.length;
-    rot.textContent = words[wi];
-    rot.classList.remove('out'); rot.classList.add('in');
-    requestAnimationFrame(() => requestAnimationFrame(() => rot.classList.remove('in')));
-  }, 600);
-}, 2600);
 
-// Greece poster uses the same photo as the hero (resolved path)
-const heroImg = document.querySelector('.hero-arch img');
-const setGreece = () => document.documentElement.style.setProperty('--greece-img', `url("${heroImg.currentSrc || heroImg.src}")`);
-heroImg.complete && heroImg.naturalWidth ? setGreece() : heroImg.addEventListener('load', setGreece);
+// Greece poster uses the same photo as the hero
+document.documentElement.style.setProperty('--greece-img', `url("${new URL(slides[0].src, location.href)}")`);
+
+if (!reduced) {
+  // Preload every photo once the page has loaded; a slide whose photo isn't ready yet is skipped.
+  const ready = slides.map((_, i) => i === 0);
+  addEventListener('load', () => slides.forEach((sl, i) => {
+    if (i === 0) return;
+    const im = new Image();
+    im.onload = () => (im.decode ? im.decode() : Promise.resolve()).catch(() => {}).then(() => { ready[i] = true; });
+    im.src = sl.src;
+  }));
+  let cur = 0, front = 0;
+  const show = i => {
+    const sl = slides[i];
+    rot.classList.add('out');
+    const back = layers[1 - front];
+    back.src = sl.src; back.alt = sl.alt; back.removeAttribute('aria-hidden');
+    setTimeout(() => {
+      rot.textContent = sl.word;
+      place.textContent = sl.place;
+      rot.classList.remove('out'); rot.classList.add('in');
+      requestAnimationFrame(() => requestAnimationFrame(() => rot.classList.remove('in')));
+      back.classList.add('on');
+      layers[front].classList.remove('on');
+      layers[front].setAttribute('aria-hidden', 'true');
+      front = 1 - front;
+    }, 600);
+  };
+  const tick = () => {
+    if (document.hidden) return;
+    let next = (cur + 1) % slides.length;
+    while (!ready[next] && next !== cur) next = (next + 1) % slides.length;
+    if (next !== cur) { cur = next; show(cur); }
+  };
+  setInterval(tick, 3600);
+}
+
+// Reviews: auto-advancing carousel (pauses on hover/focus; no auto-advance for reduced motion)
+(() => {
+  const box = document.querySelector('.reviews');
+  if (!box) return;
+  const items = [...box.querySelectorAll('.review')];
+  const dots = box.querySelector('.review-dots');
+  let i = 0, paused = false;
+  items.forEach((_, n) => {
+    const d = document.createElement('button');
+    d.type = 'button'; d.className = 'review-dot'; d.setAttribute('aria-label', `Review ${n + 1} of ${items.length}`);
+    d.addEventListener('click', () => go(n));
+    dots.appendChild(d);
+  });
+  const go = n => {
+    i = (n + items.length) % items.length;
+    items.forEach((it, k) => { it.classList.toggle('on', k === i); it.setAttribute('aria-hidden', k !== i); });
+    [...dots.children].forEach((d, k) => d.setAttribute('aria-current', k === i));
+  };
+  box.querySelectorAll('.review-btn').forEach(b => b.addEventListener('click', () => go(i + Number(b.dataset.dir))));
+  if (items.length < 2) box.querySelector('.review-nav').hidden = true;
+  go(0);
+  ['mouseenter', 'focusin'].forEach(ev => box.addEventListener(ev, () => { paused = true; }));
+  ['mouseleave', 'focusout'].forEach(ev => box.addEventListener(ev, () => { paused = false; }));
+  if (!reduced && items.length > 1) setInterval(() => { if (!paused && !document.hidden) go(i + 1); }, 7000);
+})();
 </script>
 <script src="js/site.js"></script>
 </body>

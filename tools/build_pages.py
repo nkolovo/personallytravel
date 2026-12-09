@@ -84,14 +84,14 @@ def nav():
 def planner_cards(c):
     out = []
     for p in c["experts"]:
+        secret = f'\n        <div class="planner-secret">"{esc(p["secret"])}"</div>' if p.get("secret") else ""
         portrait = (f'<img src="../{esc(p["photo"])}" alt="{esc(p["name"])}, {esc(c["name"])} planner" loading="lazy"/>'
                     if p.get("photo") else f'<span class="initials">{esc(p["initials"])}</span>')
         out.append(f'''      <article class="planner reveal">
         <div class="portrait {p["color"]}">{portrait}</div>
         <h3>{esc(p["name"])}</h3>
         <div class="planner-region">{esc(p["region"])}</div>
-        <p class="planner-bio">{esc(p["bio"])}</p>
-        <div class="planner-secret">"{esc(p["secret"])}"</div>
+        <p class="planner-bio">{esc(p["bio"])}</p>{secret}
       </article>''')
     if not out:
         out.append(f'''      <article class="planner placeholder reveal">
@@ -108,7 +108,9 @@ def itinerary(c):
     it = c["itinerary"]
     days = it["days"]
     signer = c["experts"][0]["name"] if c["experts"] else "Your planner"
-    face = c["experts"][0]["initials"] if c["experts"] else "PT"
+    first = c["experts"][0] if c["experts"] else None
+    face = (f'<img src="../{esc(first["photo"])}" alt=""/>' if first and first.get("photo")
+            else esc(first["initials"]) if first else "TP")
     tabs, panels = [], []
     for i, (title, place, stops, note, planb) in enumerate(days, 1):
         on = i == 1
@@ -144,7 +146,7 @@ def itinerary(c):
           <div class="doc-title">{it["title"]}</div>
           <div class="doc-meta">{it["meta"]}</div>
         </div>
-        <div class="doc-planner"><span class="face f1">{esc(face)}</span>Planned by {esc(signer)}</div>
+        <div class="doc-planner"><span class="face f1">{face}</span>Planned by {esc(signer)}</div>
       </div>
       <div class="tabs" role="tablist" aria-label="Itinerary days">
 {chr(10).join(tabs)}
@@ -422,8 +424,32 @@ def card_photos():
         s, n = pat.subn(lambda m: f'{m.group(1)} has-img{m.group(3)} style="--card-img:url(&quot;{src}&quot;)"', s)
         if not n:
             print("no homepage card for", c["slug"])
+    s = card_planners(s)
     open(path, "w", encoding="utf-8").write(s)
     print("updated homepage card photos")
+
+
+def card_planners(s):
+    """Show each country's planner on its homepage card: a small photo and name
+    that is always visible, and on hover the planner's photo and one-line bio.
+    Only planners with a photo are shown; the card is left plain otherwise."""
+    for c in COUNTRIES:
+        pat = re.compile(r'(<a href="' + c["slug"] + r'/" class="poster [^"]*?)( has-planner)?( (?:has-img )?reveal".*?)'
+                         r'(?:\n        <!--planner-->.*?<!--/planner-->)?(\n      </a>)', re.S)
+        p = next((e for e in c["experts"] if e.get("photo")), None)
+        block = ""
+        if p:
+            role = f'{c["name"]} specialist'
+            block = f'''
+        <!--planner-->
+        <span class="poster-planner-img" aria-hidden="true"><img src="{esc(p["photo"])}" alt="" loading="lazy"/></span>
+        <span class="poster-planner"><img src="{esc(p["photo"])}" alt="" loading="lazy"/><span><b>{esc(p["name"])}</b> · your {esc(role)}</span></span>
+        <span class="poster-planner-bio">{esc(p.get("card_bio") or p["bio"])}</span>
+        <!--/planner-->'''
+        s, n = pat.subn(lambda m: m.group(1) + (" has-planner" if p else "") + m.group(3) + block + m.group(4), s)
+        if not n:
+            print("no homepage card for", c["slug"])
+    return s
 
 
 def main():

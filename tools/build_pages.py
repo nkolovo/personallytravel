@@ -231,7 +231,7 @@ def page(c, start, footer):
     who = "planners" if multi else "planner"
 
     start_c = start.replace(
-        "<h2 class=\"h2\">Where's <em>your</em> Mediterranean?</h2>",
+        "<h2 class=\"h2\">Where's <em>your</em> Europe?</h2>",
         f"<h2 class=\"h2\">Ready for <em>{esc(c['name'])}</em>?</h2>",
     ).replace(
         "A planner who knows the region will reply to you personally",

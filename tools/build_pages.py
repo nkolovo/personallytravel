@@ -311,6 +311,15 @@ def jsonld(c, url, hero):
     return "\n".join(f'<script type="application/ld+json">\n{json.dumps(d, ensure_ascii=False, indent=1)}\n</script>' for d in data)
 
 
+def hero_title(c):
+    """Country name on its own line above the rest of the hero title."""
+    h, n = c["h1"], c["name"]
+    for sep in (", ", ": "):
+        if h.startswith(n + sep):
+            return f'<span class="c-name">{esc(n)}</span><br>{h[len(n) + len(sep):]}'
+    return h
+
+
 def page(c, start, footer):
     url = f"{SITE}/{c['slug']}/"
     hero = c["images"][0]
@@ -353,8 +362,7 @@ def page(c, start, footer):
 <header class="c-hero" id="top">
   <img class="c-hero-img" src="{img_src(hero, 2000)}" alt="{esc(hero["alt"])}" fetchpriority="high"/>
   <div class="wrap">
-    <h1{' class="long"' if c.get("h1_long") else ""}>{c["h1"]}</h1>
-    <p class="c-hero-sub">{esc(c["lede"])}</p>
+    <h1{' class="long"' if c.get("h1_long") else ""}>{hero_title(c)}</h1>
     <div class="hero-actions">
       <a href="#start" class="btn">Plan my {esc(c["name"])} trip <span class="arrow">→</span></a>
       <a href="#itinerary" class="link-arrow">See an example itinerary <span>↓</span></a>

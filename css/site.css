@@ -498,9 +498,8 @@ footer a:hover{color:var(--saffron)}
 .c-hero-img{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;color:transparent}
 .c-hero::after{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(to top,rgba(20,18,25,.82) 0%,rgba(20,18,25,.35) 45%,rgba(20,18,25,.15) 70%,rgba(20,18,25,.45) 100%)}
 .c-hero .eyebrow{color:var(--saffron)}
-.c-hero h1{font-size:clamp(2.8rem,6.6vw,5.8rem);line-height:.98;letter-spacing:-.03em;margin:.9rem 0 1.3rem;max-width:900px}
+.c-hero h1{font-size:clamp(2.8rem,6.6vw,5.8rem);line-height:.98;letter-spacing:-.03em;margin:.9rem 0 2.1rem;max-width:900px}
 .c-hero h1 em{font-style:italic;font-weight:400;color:var(--saffron-lt)}
-.c-hero-sub{font-size:1.15rem;max-width:600px;color:rgba(255,255,255,.88);margin-bottom:2.1rem}
 .c-hero .link-arrow{color:var(--white)}
 .c-hero .link-arrow:hover{color:var(--saffron)}
 .photo-credit{position:absolute;right:16px;bottom:12px;font-size:.68rem;color:rgba(255,255,255,.6);max-width:60%;text-align:right}

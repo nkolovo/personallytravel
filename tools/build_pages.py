@@ -353,11 +353,6 @@ def page(c, start, footer):
 <header class="c-hero" id="top">
   <img class="c-hero-img" src="{img_src(hero, 2000)}" alt="{esc(hero["alt"])}" fetchpriority="high"/>
   <div class="wrap">
-    <ol class="crumbs" aria-label="Breadcrumb">
-      <li><a href="../">Home</a></li>
-      <li><a href="../#destinations">Destinations</a></li>
-      <li aria-current="page">{esc(c["name"])}</li>
-    </ol>
     <h1{' class="long"' if c.get("h1_long") else ""}>{c["h1"]}</h1>
     <p class="c-hero-sub">{esc(c["lede"])}</p>
     <div class="hero-actions">

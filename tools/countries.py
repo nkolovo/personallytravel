@@ -54,7 +54,7 @@ ROBI = {"name": "Robi", "initials": "R", "color": "p3", "region": "Dubrovnik & t
                "friends, and delivers authentic, open-hearted Croatian experiences that support the local economy."}
 CLEMENS = {"name": "Clemens", "initials": "C", "color": "p3", "region": "Austria, Hungary & Slovakia · based in Vienna",
            "photo": "images/planners/clemens.jpg", "face": "images/planners/clemens-face.jpg",
-           "card_photo": "images/planners/clemens-card.jpg",  # portrait crop for the narrow homepage card hover
+           "card_photo": "images/planners/clemens-card.jpg",  # square crop framed like Robi's for the homepage card hover
            "card_bio": "Lives and breathes Vienna. Over 12 years planning tailor-made trips in Austria, Hungary and Slovakia.",
            # Clemens's bio as sent by Nik. Blank lines split paragraphs.
            "bio": "Clemens lives and breathes the city of Vienna!\n\n"

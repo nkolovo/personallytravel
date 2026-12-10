@@ -91,6 +91,7 @@ nav.open .nav-toggle span::after{transform:translateY(-7px) rotate(-45deg)}
 .hero-tagline.h2{font-size:clamp(1.8rem,3.3vw,2.8rem);margin:0 0 1.4rem;max-width:560px}
 .hero-lede{margin-bottom:2.3rem}
 .hero-lede p+p{margin-top:.35rem}
+.hero-lede p,.step p,.sample-copy .lede{text-wrap:pretty}
 .hero-actions{display:flex;align-items:center;gap:1.8rem;flex-wrap:wrap}
 
 /* Photo frame: a print, slightly tilted; the planner's bio tag sits on its edge */
@@ -430,6 +431,10 @@ footer a:hover{color:var(--saffron)}
   .trust-row{grid-template-columns:1fr;justify-content:start}
   .trust-ic{flex-basis:40px;height:40px}
   .how{padding:2.5rem 0 5rem}
+  /* Chris's line breaks are for wide screens; on phones the text just flows */
+  .step p br,.sample-copy .lede br{display:none}
+  .hero-lede p+p{margin-top:.2rem}
+  .hero-lede,.sample-copy .lede{line-height:1.55}
   .planners{padding:6rem 0 5rem}
   .planners.slim{padding:0 0 4.5rem}
   .sample,.stories,.start{padding:6rem 0}

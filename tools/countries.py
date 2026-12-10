@@ -20,6 +20,7 @@ LICENSES = {
     "CC BY 3.0": "https://creativecommons.org/licenses/by/3.0/",
     "CC BY 4.0": "https://creativecommons.org/licenses/by/4.0/",
     "Free Art License": "https://artlibre.org/licence/lal/en/",
+    "CC0": "https://creativecommons.org/publicdomain/zero/1.0/",
     "Public domain": "",
 }
 
@@ -53,6 +54,20 @@ ROBI = {"name": "Robi", "initials": "R", "color": "p3", "region": "Dubrovnik & t
 INES = {"name": "Inês", "initials": "IS", "color": "p4", "region": "Portugal & Andalusia",
         "bio": "Lisbon-born, Alentejo at heart — wine country, cork forests and the Atlantic wild coast.",
         "secret": "Comporta's rice fields at golden hour, then fish on the grill."}
+
+def _p(file, alt, caption, author=None, license=None):
+    d = {"file": file, "alt": alt, "caption": caption}
+    if author:
+        d["author"], d["license"] = author, license
+    return d
+
+# Hungary photos, checked on Commons (subject, photographer, licence) on 2026-12-10.
+HU_PARLIAMENT = _p("Parliament Building, Budapest, outside.jpg", "The Hungarian Parliament lit up at dusk on the bank of the Danube",
+                   "The Parliament on the Danube, Budapest", "Epistola8", "CC BY-SA 4.0")
+HU_BATHS = _p("Széchenyi Thermal Bath.jpg", "Bathers in the steaming outdoor pool of the Széchenyi Baths at night",
+              "The Széchenyi Baths, Budapest", "miketnorton", "CC BY 2.0")
+HU_DANUBE_BEND = _p("Views from Visegrád Castle, 2006 (01).jpg", "The Danube curving between wooded hills, seen from Visegrád Castle",
+                    "The Danube Bend from Visegrád", "Bahnfrend", "CC BY-SA 4.0")
 
 COUNTRIES = [
   {
@@ -331,6 +346,59 @@ COUNTRIES = [
     ],
   },
   {
+    "slug": "france", "name": "France", "adjective": "French",
+    "title": "France Tailor-Made Trips: Provence, Riviera & Paris | Travel Personally",
+    "description": "Bespoke France itineraries from a local planner: Paris, Provence, the Côte d'Azur and the Loire Valley. See an example trip and start planning yours.",
+    "h1": "France, <em>village by village</em>",
+    "lede": "Hilltop villages, lavender in July, markets on a Sunday morning and the Riviera at golden hour. France, planned around the good life.",
+    "intro": [
+      "France is a country of regions, each with its own food, wine and pace. Paris is the classic start, but the trips people remember are often in the countryside: Provence's markets and hill towns, the perched villages above the Riviera, the châteaux of the Loire.",
+      "We plan France around the small things that make it: the right market day in each village, a table booked at a family bistro, a driver who knows the back roads through the lavender, and Paris museums at the quiet hours.",
+      "Your planner shapes it to you, from a first trip to Paris and Provence to a slow week on the Côte d'Azur.",
+    ],
+    "glance": [
+      ("Best time to go", "May to June and September. Lavender blooms from late June to late July."),
+      ("Ideal length", "8 to 12 days for Paris plus one region."),
+      ("Getting around", "TGV trains between regions, drivers for the villages."),
+      ("Perfect for", "Food and wine lovers, couples and art lovers."),
+    ],
+    "regions": [
+      ("Paris", "Museums at the quiet hours, neighbourhood bistros and the Seine at night."),
+      ("Provence", "The Luberon's hill villages, markets and lavender fields."),
+      ("The Côte d'Azur", "Nice, Èze, Saint-Paul-de-Vence and the coast to Monaco."),
+      ("The Loire Valley", "Châteaux, vineyards and quiet cycling paths."),
+    ],
+    "experts": [],
+    "itinerary": {
+      "title": "Provence &amp; the Riviera", "meta": "Example · 8 days · Luberon, Nice, Èze",
+      "days": [
+        ("Market <em>morning</em>", "The Luberon", [
+          ("08:30", "Market day in a hill village", "Cheese, olives and lavender honey, with time for a coffee in the square."),
+          ("13:00", "Lunch under the plane trees", "A three-course menu du jour, the French way."),
+          ("18:00", "Sunset in Gordes", "The village glowing gold on its hill."),
+        ], "Each village has its own market day. We plan your week around them.", None),
+        ("Ochre &amp; <em>lavender</em>", "Roussillon &amp; Sénanque", [
+          ("09:30", "The ochre trail in Roussillon", "Red and orange cliffs, an easy walk."),
+          ("12:30", "Picnic in the vines", "Packed by the village épicerie."),
+          ("17:00", "Sénanque Abbey", "Lavender in front of the abbey, in season."),
+        ], None, "Out of lavender season? A wine tasting in Châteauneuf-du-Pape instead."),
+        ("Down to the <em>sea</em>", "Provence → Nice", [
+          ("10:00", "Drive to the coast", "Via the perched village of Saint-Paul-de-Vence."),
+          ("16:00", "Old Nice on foot", "The flower market, the old town and the seafront."),
+          ("20:00", "Dinner in the old town", "Socca and Niçoise cooking."),
+        ], "Climb Castle Hill before dinner. Best view of the bay.", None),
+        ("Villages in the <em>sky</em>", "Èze &amp; Cap Ferrat", [
+          ("09:30", "Èze village", "A medieval village above the sea, before the crowds."),
+          ("13:00", "Lunch on Cap Ferrat", "Then a walk on the coastal path."),
+          ("17:30", "Villa Ephrussi gardens", "Nine gardens overlooking both bays."),
+        ], None, "If it rains, the Fondation Maeght modern art museum."),
+      ],
+    },
+    "images": [
+      {"file": "Èze und Cap Ferrat-Grande Corniche.jpg", "alt": "The hilltop village of Èze above the sea with Cap Ferrat beyond", "caption": "Èze and Cap Ferrat, Côte d'Azur", "author": "Tobi 87", "license": "CC BY-SA 3.0"},
+      {"file": "Tour Eiffel Wikimedia Commons.jpg", "alt": "The Eiffel Tower seen from the Champ de Mars, Paris", "caption": "The Eiffel Tower, Paris", "author": "Benh Lieu Song", "license": "CC BY-SA 3.0"},
+    ],
+  },  {
     "slug": "turkey", "name": "Turkey", "adjective": "Turkish",
     "title": "Turkey Tailor-Made Trips: Istanbul, Cappadocia & Coast | Travel Personally",
     "description": "Private Turkey trips planned by a local expert: Istanbul, Cappadocia's balloons and the Turquoise Coast by gulet. See an example itinerary and plan yours.",
@@ -550,6 +618,57 @@ COUNTRIES = [
       {"file": "Gent - Graslei (48188680771).jpg", "alt": "Guild houses along the Graslei quay on the river Leie in Ghent", "caption": "The Graslei, Ghent", "author": "Fred Romero", "license": "CC BY 2.0"},
     ],
   },
+  {
+    "slug": "hungary", "name": "Hungary", "adjective": "Hungarian",
+    "title": "Hungary Tailor-Made Trips: Budapest, the Danube & Tokaj | Travel Personally",
+    "description": "Private, tailor-made Hungary trips from a local planner: Budapest's thermal baths, the Danube Bend, Lake Balaton and the Tokaj wine region. See an example itinerary and start planning yours.",
+    "h1": "Hungary, <em>where the Danube slows down</em>",
+    "lede": "Thermal baths under painted domes, coffee houses built like palaces and wine cellars cut into volcanic hills. Hungary, planned by someone who knows its rhythm.",
+    "intro": [
+      "Hungary is easy to love and surprisingly easy to underestimate. Budapest gets the headlines, with its Parliament on the river, its castle on the hill and its thermal baths, but the country around it is full of quieter pleasures: painted river towns, a lake the size of a small sea, and wine regions that were famous centuries before anyone had heard of Napa.",
+      "We plan Hungary around its rhythms: the baths in the early morning when the steam is still rising, coffee and cake in a grand café in the afternoon, a boat up the Danube Bend, and a cellar in Tokaj where the winemaker pours the sweet Aszú himself.",
+      "Whether it is a long weekend in Budapest or a week that takes in the river, the lake and the vineyards, your planner writes each day around you.",
+    ],
+    "glance": [
+      ("Best time to go", "April to June and September to October. Summer is hot and lively; December brings the Christmas markets."),
+      ("Ideal length", "5 to 9 days for Budapest plus the Danube Bend, Lake Balaton or Tokaj."),
+      ("Getting around", "Trains and private drivers between regions; Budapest is best on foot and by tram."),
+      ("Perfect for", "Couples, food and wine lovers, spa lovers and city-break travellers."),
+    ],
+    "regions": [
+      ("Budapest", "Castle Hill, the Parliament, the thermal baths and the grand coffee houses."),
+      ("The Danube Bend", "Szentendre's painted lanes, Visegrád's citadel and Esztergom's basilica."),
+      ("Lake Balaton", "The Tihany peninsula, lakeside villages and the vineyards of the north shore."),
+      ("Tokaj", "Volcanic hills, old cellars and the golden Aszú wines."),
+    ],
+    "experts": [],
+    "itinerary": {
+      "title": "Budapest &amp; the Danube Bend", "meta": "Example · 7 days · Budapest, Szentendre, Visegrád, Tokaj",
+      "days": [
+        ("Two cities, <em>one river</em>", "Budapest", [
+          ("09:30", "Castle Hill with a local guide", "The Fishermen's Bastion and Matthias Church before the tour groups."),
+          ("13:00", "Lunch in the Castle District", "Goulash the way a Hungarian grandmother makes it."),
+          ("19:30", "Danube cruise at dusk", "The Parliament and the bridges lighting up as you pass."),
+        ], "Walk back across the Chain Bridge after the cruise. The view of the castle is the best in the city.", None),
+        ("Baths &amp; <em>coffee houses</em>", "Budapest", [
+          ("08:00", "The Széchenyi Baths", "Steaming outdoor pools in a yellow palace, before the crowds."),
+          ("12:30", "The Central Market Hall", "Paprika, salami and lángos at the upstairs counters."),
+          ("16:00", "Coffee and cake in a grand café", "Gilded ceilings and a slice of Dobos torte."),
+        ], "Go to the baths early on a weekday: the pools are steaming and almost empty.", None),
+        ("Up the <em>Danube Bend</em>", "Budapest → Szentendre → Visegrád", [
+          ("09:30", "Szentendre's painted lanes", "An artists' town of churches, galleries and cobbled streets."),
+          ("13:00", "Lunch by the river", "Fish soup and a glass of local white."),
+          ("15:30", "The citadel at Visegrád", "The best view of the river's great bend."),
+        ], None, "Too windy for the boat back? Your driver takes you home along the river road."),
+        ("Golden wine, <em>cool cellars</em>", "Tokaj", [
+          ("10:30", "A family cellar in Tokaj", "Tunnels lined with black mould that the winemakers swear by."),
+          ("13:00", "Lunch at the winery", "Paired with dry Furmint and the sweet Aszú."),
+          ("17:00", "An evening walk in Tokaj town", "Where the Bodrog meets the Tisza."),
+        ], "Ask for a taste of the Eszencia. It is rare, and worth it.", None),
+      ],
+    },
+    "images": [HU_PARLIAMENT, HU_BATHS, HU_DANUBE_BEND],
+  },
 ]
 
 # Itinerary day photos: the photo at the top of each sample trip swaps to match the
@@ -557,12 +676,6 @@ COUNTRIES = [
 # picks one of that country's "images" (0 = hero), a dict is a photo of its own.
 # Every photo below was checked on Commons (subject, photographer, licence) on 2026-12-10.
 # A photo without "author" is credited as "Wikimedia Commons" with a link to its file page.
-def _p(file, alt, caption, author=None, license=None):
-    d = {"file": file, "alt": alt, "caption": caption}
-    if author:
-        d["author"], d["license"] = author, license
-    return d
-
 ATHENS = _p("1029 Acropolis of Athens in Greece at night Photo by Giles Laurent.jpg",
             "The Acropolis of Athens lit up at night", "The Acropolis, Athens", "Giles Laurent", "CC BY-SA 4.0")
 SARAKINIKO = _p("Sarakiniko Beach on the island of Milos, Greece.jpg",
@@ -595,6 +708,9 @@ DAY_PHOTOS = {
              0, _p("Sunken City Ruins in Kekova.jpg", "Ancient ruins at the water's edge in Simena, Kekova", "Simena, Kekova", "JamesDavidShoots", "CC BY-SA 4.0")],
   "austria": [2, _p("Oberes Belvedere Wien.jpg", "The Upper Belvedere palace in Vienna", "The Upper Belvedere, Vienna", "Belvedere, Wien", "CC BY-SA 3.0 AT"), 1, 0],
   "switzerland": [2, 0, _p("Aletsch Glacier from Jungfraujoch (2).jpg", "The Aletsch Glacier seen from the Jungfraujoch", "The Aletsch Glacier from the Jungfraujoch", "Gzzz", "CC BY-SA 4.0"), 1],
+  "hungary": [_p("Fisherman's Bastion, Budapest, Hungary.jpg", "The white turrets and stairways of the Fisherman's Bastion on Castle Hill",
+                 "The Fisherman's Bastion, Budapest", "Veronika.szappanos", "CC BY-SA 4.0"), 1, 2,
+              _p("Tokaj.jpg", "The town of Tokaj on the river below its vineyard hills", "Tokaj", "Gorcsev1313", "CC0")],
   "belgium": [0, _p("Tassel House stairway.JPG", "Victor Horta's Art Nouveau stairway in the Hôtel Tassel, Brussels", "Hôtel Tassel, Brussels", "Henry Townsend", "Public domain"), 2, 1],
 }
 for _c in COUNTRIES:
@@ -655,10 +771,74 @@ STORIES = {
     "closing": "But somewhere along the way, Greece will have given you something rather more valuable: the memory of a place where life, for a little while, seemed to be lived at precisely the right pace.",
   },
 }
+# Story photos for the other countries, checked on Commons (subject, photographer,
+# licence) on 2026-12-10. One per chapter: a dict is a photo of its own, a number
+# picks one of the country's "images", "d<n>" reuses the sample trip's day-n photo.
+STORY_PHOTOS = {
+  "italy": [_p("Colosseum in Rome, Italy - April 2007.jpg", "The Colosseum in Rome under a blue sky", "The Colosseum, Rome", "Diliff", "CC BY-SA 2.5"),
+            _p("Tagliatelle al ragù.jpg", "A plate of tagliatelle with a rich meat ragù", "Tagliatelle al ragù", "Catia Giaccherini", "CC BY-SA 3.0"),
+            "d4", 2, "d2", 1],
+  "france": [1,
+             _p("Mont-Saint-Michel vu du ciel.jpg", "Mont-Saint-Michel rising from the tidal flats, seen from the air", "Mont-Saint-Michel, Normandy", "Amaustan", "CC BY-SA 4.0"),
+             _p("Burgundy vineyards.jpg", "Rows of vines in a Burgundy vineyard", "Vineyards in Burgundy", "Philip Larson", "CC BY-SA 2.0"),
+             _p("Calanque de Sormiou.jpg", "The turquoise inlet of the Calanque de Sormiou near Marseille", "Calanque de Sormiou, Provence", "Pumbaa80", "CC BY-SA 2.5"),
+             _p("Chambord Castle Northwest facade.jpg", "The Château de Chambord reflected in its moat", "Château de Chambord, Loire Valley", "Benh Lieu Song", "CC BY-SA 3.0"),
+             _p("Abbaye de Sénanque.jpg", "Lavender in bloom in front of Sénanque Abbey in Provence", "Sénanque Abbey, Provence", "Guillaume 1995", "Public domain")],
+  "croatia": ["d1", 1, "d2",
+              _p("Skampi Na Zaru - Konoba Ivan (14929244641).jpg", "Grilled Adriatic scampi served in a Croatian konoba", "Grilled scampi in a konoba", "Haydn Blackey", "CC BY-SA 2.0"),
+              "d3",
+              _p("Rovinj.jpg", "The red rooftops and harbour of Rovinj in Istria", "Rovinj, Istria")],
+  "turkey": ["d1",
+             _p("Ephesus Celsus Library Façade.jpg", "The marble façade of the Library of Celsus at Ephesus", "The Library of Celsus, Ephesus", "Benh Lieu Song", "CC BY-SA 3.0"),
+             "d4",
+             _p("Turkish breakfast.jpg", "A table laid with a Turkish breakfast of breads, cheeses, eggs and spreads", "A Turkish breakfast", "Wimmiden", "CC BY-SA 4.0"),
+             2,
+             _p("Turkish tea.jpg", "A tulip glass of Turkish tea on a tiled table", "Turkish tea", "Bertilvidet", "CC BY 2.5")],
+  "austria": [2,
+              _p("Café Central Interior1.jpg", "The vaulted, pillared interior of Café Central in Vienna", "Café Central, Vienna", "rboed", "CC BY 2.0"),
+              1,
+              _p("Großglockner.jpg", "Alpine peaks rising above the clouds in the Hohe Tauern", "Peaks around the Großglockner", "Anikinearthwalker", "CC0"),
+              _p("Sachertorte DSC03027.JPG", "A slice of Sachertorte with whipped cream at the Hotel Sacher", "Sachertorte at the Hotel Sacher, Vienna", "David Monniaux", "CC BY-SA 3.0"),
+              _p("Dürnstein.jpg", "Dürnstein and its ruined castle above the Danube in the Wachau", "Dürnstein, the Wachau", "Footyfanatic3000", "CC BY-SA 3.0"),
+              "d2"],
+  "spain": [1,
+            _p("Sagrada Familia 01.jpg", "The spires of the Sagrada Família rising over Barcelona", "The Sagrada Família, Barcelona", "Bernard Gagnon", "CC BY-SA 3.0"),
+            _p("Cala Mesquida beach in Mallorca, Spain (47988460597).jpg", "The wide sandy bay and turquoise water of Cala Mesquida, Mallorca", "Cala Mesquida, Mallorca", "dronepicr", "CC BY 2.0"),
+            _p("Paella de marisco 01.jpg", "A seafood paella with prawns, mussels and lemon", "Seafood paella", "Manuel M. Vicente", "CC BY 2.0"),
+            _p("Flamenco dancer.jpg", "A flamenco dancer in a white dress lit on a dark stage", "Flamenco", "Karnivoros", "CC BY 4.0"),
+            "d4", "d1"],
+  "portugal": [_p("Mosteiro dos Jeronimos - Cloister - Arcades.jpg", "The carved stone arcades of the Jerónimos Monastery cloister", "Jerónimos Monastery, Lisbon", "Ingo Mehling", "CC BY-SA 4.0"),
+               1,
+               _p("Praia da Marinha.jpg", "Golden cliffs and sea stacks above Praia da Marinha in the Algarve", "Praia da Marinha, the Algarve", "Had01", "Public domain"),
+               _p("Pastel de nata.jpg", "A pastel de nata held up on a Lisbon street", "Pastel de nata, Lisbon", "Fitri Penyalai", "CC BY-SA 4.0"),
+               "d4", 2, "d1"],
+}
+
+# The other countries' stories: text in tools/stories.py, one photo per chapter here
+# (a number picks one of the country's "images" or "day_photos" via "d<n>").
+from stories import TEXT as _TEXT  # noqa: E402
+for _slug, _t in _TEXT.items():
+    STORIES[_slug] = {"open": 2, "chapters": [{"title": h, "paras": ps, "photo": None} for h, ps in _t["chapters"]],
+                      "closing": _t["closing"]}
+
 for _c in COUNTRIES:
+    _t = _TEXT.get(_c["slug"])
+    if _t:
+        _c["h1"] = f'{_c["name"]}, <em>{_t["title"]}</em>'
+        _c["h1_long"] = len(_t["title"]) > 30
+        _c["intro"] = _t["intro"]
     _st = STORIES.get(_c["slug"])
     if _st:
-        for _ch in _st["chapters"]:
+        _ph = STORY_PHOTOS.get(_c["slug"])
+        for _i, _ch in enumerate(_st["chapters"]):
+            if _ph:
+                _ch["photo"] = _ph[_i]
             if isinstance(_ch["photo"], int):
                 _ch["photo"] = _c["images"][_ch["photo"]]
+            elif isinstance(_ch["photo"], str):  # "d2" = the sample trip's day 2 photo
+                _ch["photo"] = _c["itinerary"]["day_photos"][int(_ch["photo"][1:]) - 1]
+                if isinstance(_ch["photo"], int):
+                    _ch["photo"] = _c["images"][_ch["photo"]]
+        if isinstance(_st["closing"], str):
+            _st["closing"] = [_st["closing"]]
     _c["story"] = _st

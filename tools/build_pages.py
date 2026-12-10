@@ -163,17 +163,18 @@ def story(c):
         <figure class="chapter-photo"><img src="{esc(photo_src(im, "../", 1000))}" alt="{esc(im["alt"])}" loading="lazy"/><figcaption>{esc(im["caption"])}</figcaption></figure>
       </article>''')
     n = st.get("open", len(chs))
+    closing_html = "".join(f"<p>{esc(t)}</p>" for t in st["closing"])
     more = ""
     if n < len(chs):
         more = f'''
     <div class="story-more" id="storyMore">
 {chr(10).join(chs[n:])}
-      <blockquote class="story-close reveal"><p>{esc(st["closing"])}</p></blockquote>
+      <blockquote class="story-close reveal">{closing_html}</blockquote>
     </div>
     <div class="story-toggle"><button type="button" aria-expanded="true" aria-controls="storyMore">Keep reading <span aria-hidden="true">↓</span></button></div>'''
         closing = ""
     else:
-        closing = f'\n      <blockquote class="story-close reveal"><p>{esc(st["closing"])}</p></blockquote>'
+        closing = f'\n      <blockquote class="story-close reveal">{closing_html}</blockquote>'
     return f'''<section class="c-story" id="story">
   <div class="wrap">
 {chr(10).join(chs[:n])}{closing}{more}

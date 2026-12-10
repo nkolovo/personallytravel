@@ -93,7 +93,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&family=DM+Sans:opsz,wght@9..40,300..700&family=Caveat:wght@500;600&display=swap" rel="stylesheet"/>
-<link rel="stylesheet" href="css/site.css?v=a8d322d6"/>
+<link rel="stylesheet" href="css/site.css?v=a1ff2216"/>
 </head>
 <body>
 
@@ -197,11 +197,16 @@
       <a href="#start" class="link-arrow">Not sure where yet? Ask a planner <span>→</span></a>
     </div>
     <div class="dest-grid">
-      <a href="greece/" class="poster pg reveal" data-country="Greece">
+      <a href="greece/" class="poster pg has-planner reveal" data-country="Greece">
         <span class="poster-tag">Most requested</span>
         <span class="poster-go" aria-hidden="true">→</span>
         <h3>Greece</h3>
         <p class="poster-sub">Cyclades, Crete, the Peloponnese &amp; the Ionian — islands, ruins and hidden coves.</p>
+        <!--planner-->
+        <span class="poster-planner-img" aria-hidden="true"><img src="images/planners/chris.jpg" alt="" loading="lazy"/></span>
+        <span class="poster-planner"><img src="images/planners/chris-face.jpg" alt="" loading="lazy"/><span><b>Christos</b> · your Greece specialist</span></span>
+        <span class="poster-planner-bio">Family roots below Mount Olympus and near Delphi. Planning tailor-made Greece trips for over 15 years.</span>
+        <!--/planner-->
       </a>
       <a href="italy/" class="poster pi wide has-img reveal" style="--card-img:url(&quot;https://commons.wikimedia.org/wiki/Special:FilePath/Atrani_%28Costiera_Amalfitana%2C_23-8-2011%29.jpg?width=900&quot;)" data-country="Italy">
         <span class="poster-go" aria-hidden="true">→</span>
@@ -270,12 +275,14 @@
         </div>
       </a>
       <a href="greece/" class="planner big reveal">
-        <div class="portrait p1"><span class="initials">C</span></div>
+        <div class="portrait"><img src="images/planners/chris.jpg" alt="Christos, Greece specialist" loading="lazy"/></div>
         <div>
-          <h3>Chris</h3>
-          <div class="planner-region">Greek Islands &amp; Athens</div>
-          <p class="planner-bio">Plans every Greece trip personally, from the first call to the last ferry home.</p>
-          <span class="link-arrow">Plan with Chris <span>→</span></span>
+          <h3>Christos</h3>
+          <div class="planner-region">Greece · the mainland &amp; the islands</div>
+          <p class="planner-bio">My family’s roots can be traced centuries back to two beautiful mountain villages in Greece. One side from a village in the shadow of Mount Olympus, and one very near Ancient Delphi on Mount Parnassos.</p>
+          <p class="planner-bio">I’ve been employed in various aspects of the travel and hospitality industry since I was a teen, and I’ve been planning tailor-made trips for over 15 years.</p>
+          <p class="planner-bio">I specialize in all things Greek! Whether it is for a romantic honeymoon, culinary delights, outdoor adventure, some lazy fun in the sun, and especially for those who want to dig beneath the surface, and uncover the many layers of this timeless and beautiful country, I will be delighted to show you Greece!</p>
+          <span class="link-arrow">Plan with Christos <span>→</span></span>
         </div>
       </a>
       <a href="italy/" class="planner big reveal">
@@ -317,7 +324,7 @@
           <div class="doc-title">The Cyclades, slowly</div>
           <div class="doc-meta">10 days · Milos, Folegandros, Santorini · for Helen &amp; Marcus</div>
         </div>
-        <div class="doc-planner"><span class="face f1">C</span>Planned by Chris</div>
+        <div class="doc-planner"><span class="face f1"><img src="images/planners/chris-face.jpg" alt=""/></span>Planned by Chris</div>
       </div>
       <div class="tabs" role="tablist" aria-label="Itinerary days">
         <button class="tab" role="tab" aria-selected="true" aria-controls="d1" id="t1">Day 1</button>
@@ -582,8 +589,9 @@
 const C = 'https://commons.wikimedia.org/wiki/Special:FilePath/';
 const ROBI = {name:'Robi', role:'your Croatia specialist', photo:'images/planners/robi.jpg', link:'croatia/',
   bio:'Born in Dubrovnik, raised on Pelješac. Licensed guide, skipper and mountain rescuer.'};
+const CHRIS = {name:'Christos', role:'your Greece specialist', photo:'images/planners/chris-face.jpg', link:'greece/'};
 const slides = [
-  {word:'Cycladic',    place:'Oia, Santorini',          src:'images/beautiful-view-oia-santorini-lit-up-ocean-background.jpg', alt:'Whitewashed village of Oia, Santorini, glowing at dusk above the Aegean'},
+  {word:'Cycladic',    place:'Oia, Santorini',          src:'images/beautiful-view-oia-santorini-lit-up-ocean-background.jpg', alt:'Whitewashed village of Oia, Santorini, glowing at dusk above the Aegean', planner:CHRIS},
   {word:'Amalfi',      place:'Atrani, Amalfi Coast',    src:C+'Atrani_%28Costiera_Amalfitana%2C_23-8-2011%29.jpg?width=1920', alt:'The village of Atrani tumbling down to the sea on the Amalfi Coast'},
   {word:'Dalmatian',   place:'Dubrovnik, Croatia',      src:C+'Dubrovnik_centre_fortificat.JPG?width=1920', alt:"Dubrovnik's walled old town and harbour on the Adriatic", planner:ROBI},
   {word:'Andalusian',  place:'Plaza de España, Seville', src:C+'Plaza_de_Espa%C3%B1a_%28Sevilla%29_-_01.jpg?width=1920', alt:'The curved, tiled Plaza de España in Seville'},
@@ -614,6 +622,7 @@ const setBio = p => {
   bio.querySelector('b').textContent = p.name;
   bio.querySelector('b + span').textContent = p.role;
 };
+setBio(slides[0].planner);
 
 if (!reduced) {
   // Preload every photo once the page has loaded; a slide whose photo isn't ready yet is skipped.
@@ -685,6 +694,6 @@ if (!reduced) {
   if (!reduced && items.length > 1) setInterval(() => { if (!paused && !document.hidden) go(i + 1); }, 7000);
 })();
 </script>
-<script src="js/site.js?v=a8d322d6"></script>
+<script src="js/site.js?v=a1ff2216"></script>
 </body>
 </html>

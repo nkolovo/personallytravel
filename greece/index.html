@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&family=DM+Sans:opsz,wght@9..40,300..700&family=Caveat:wght@500;600&display=swap" rel="stylesheet"/>
-<link rel="stylesheet" href="../css/site.css?v=63cc953b"/>
+<link rel="stylesheet" href="../css/site.css?v=5fb0c98e"/>
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -137,7 +137,23 @@
       <li><a href="../#how">How it works</a></li>
       <li><a href="#itinerary">Example trip</a></li>
       <li><a href="#planners">Your planner</a></li>
-      <li><a href="../#destinations">Destinations</a></li>
+      <li class="nav-dd"><!--dest-menu-->
+        <button type="button" class="nav-dd-btn" aria-expanded="false" aria-controls="destMenu">Destinations <span class="caret" aria-hidden="true">▾</span></button>
+        <ul class="nav-dd-menu" id="destMenu">
+          <li><a href="../austria/">Austria</a></li>
+          <li><a href="../belgium/">Belgium</a></li>
+          <li><a href="../croatia/">Croatia</a></li>
+          <li><a href="../france/">France</a></li>
+          <li><a href="../greece/" aria-current="page">Greece</a></li>
+          <li><a href="../hungary/">Hungary</a></li>
+          <li><a href="../italy/">Italy</a></li>
+          <li><a href="../portugal/">Portugal</a></li>
+          <li><a href="../spain/">Spain</a></li>
+          <li><a href="../switzerland/">Switzerland</a></li>
+          <li><a href="../turkey/">Turkey</a></li>
+          <li class="nav-dd-all"><a href="../#destinations">See all destinations →</a></li>
+        </ul>
+      <!--/dest-menu--></li>
       <li><a href="#start" class="btn">Start my trip <span class="arrow">→</span></a></li>
     </ul>
   </div>
@@ -516,6 +532,6 @@
   </div>
 </footer>
 
-<script src="../js/site.js?v=63cc953b"></script>
+<script src="../js/site.js?v=5fb0c98e"></script>
 </body>
 </html>

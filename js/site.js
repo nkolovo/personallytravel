@@ -12,6 +12,15 @@ if (nav) {
     const open = nav.classList.toggle('open');
     toggle.setAttribute('aria-expanded', open);
   });
+  // Destinations dropdown: click/tap toggles it (hover also opens it on desktop)
+  const dd = nav.querySelector('.nav-dd');
+  if (dd) {
+    const btn = dd.querySelector('.nav-dd-btn');
+    const setDd = open => { dd.classList.toggle('open', open); btn.setAttribute('aria-expanded', open); };
+    btn.addEventListener('click', e => { e.stopPropagation(); setDd(!dd.classList.contains('open')); });
+    document.addEventListener('click', e => { if (!dd.contains(e.target)) setDd(false); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape' && dd.classList.contains('open')) { setDd(false); btn.focus(); } });
+  }
   nav.querySelectorAll('.nav-links a').forEach(a => a.addEventListener('click', () => {
     nav.classList.remove('open'); toggle.setAttribute('aria-expanded', false);
   }));

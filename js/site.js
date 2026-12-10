@@ -208,6 +208,21 @@ if (tripForm) tripForm.addEventListener('submit', async e => {
   document.getElementById('formCard').classList.add('sent');
 });
 
+// Country story: show the first chapters, the rest behind "Keep reading".
+// Without JS the whole story shows.
+const storyBtn = document.querySelector('.story-toggle button');
+if (storyBtn) {
+  const story = storyBtn.closest('.c-story');
+  story.classList.add('collapsed');
+  storyBtn.setAttribute('aria-expanded', 'false');
+  storyBtn.addEventListener('click', () => {
+    story.classList.remove('collapsed');
+    storyBtn.setAttribute('aria-expanded', 'true');
+    const first = story.querySelector('.story-more .chapter h2');
+    if (first) { first.setAttribute('tabindex', '-1'); first.focus({preventScroll: true}); }
+  });
+}
+
 // Scroll reveal
 const io = new IntersectionObserver(entries => entries.forEach(en => {
   if (en.isIntersecting){ en.target.classList.add('shown'); io.unobserve(en.target); }

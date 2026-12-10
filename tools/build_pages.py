@@ -98,35 +98,97 @@ def nav():
 </nav>'''
 
 
+def face_of(p):
+    """Square close-up for small round badges; falls back to the main photo."""
+    return p.get("face") or p.get("photo")
+
+
+def bio_html(bio, indent="          "):
+    return "\n".join(f'{indent}<p class="planner-bio">{esc(t.strip())}</p>' for t in bio.split("\n\n"))
+
+
 def planner_cards(c):
+    """One big card per planner: photo, full bio and a "Plan with <name>" button."""
     out = []
     for p in c["experts"]:
-        secret = f'\n        <div class="planner-secret">"{esc(p["secret"])}"</div>' if p.get("secret") else ""
-        portrait = (f'<img src="../{esc(p["photo"])}" alt="{esc(p["name"])}, {esc(c["name"])} planner" loading="lazy"/>'
+        portrait = (f'<img src="../{esc(p["photo"])}" alt="{esc(p["name"])}, {esc(c["name"])} specialist" loading="lazy"/>'
                     if p.get("photo") else f'<span class="initials">{esc(p["initials"])}</span>')
-        out.append(f'''      <article class="planner reveal">
+        out.append(f'''      <article class="planner big solo reveal">
         <div class="portrait {p["color"]}">{portrait}</div>
-        <h3>{esc(p["name"])}</h3>
-        <div class="planner-region">{esc(p["region"])}</div>
-        <p class="planner-bio">{esc(p["bio"])}</p>{secret}
+        <div>
+          <h3>{esc(p["name"])}</h3>
+          <div class="planner-region">{esc(p["region"])}</div>
+{bio_html(p["bio"])}
+          <a href="#start" class="btn">Plan with {esc(p["name"])} <span class="arrow">→</span></a>
+        </div>
       </article>''')
     if not out:
-        out.append(f'''      <article class="planner placeholder reveal">
+        out.append(f'''      <article class="planner big solo placeholder reveal">
         <div class="portrait"><span class="initials">?</span></div>
-        <h3>Your {esc(c["name"])} planner</h3>
-        <div class="planner-region">Introduced personally</div>
-        <p class="planner-bio">Tell us about your trip and a planner who knows {esc(c["name"])} inside out will reply to you personally.</p>
-        <div class="planner-secret">"Ask me where the locals eat."</div>
+        <div>
+          <h3>Your {esc(c["name"])} planner</h3>
+          <div class="planner-region">Introduced personally</div>
+          <p class="planner-bio">Tell us about your trip and a planner who knows {esc(c["name"])} inside out will reply to you personally.</p>
+          <a href="#start" class="btn">Plan my {esc(c["name"])} trip <span class="arrow">→</span></a>
+        </div>
       </article>''')
     return "\n".join(out)
+
+
+def hero_planner(c):
+    """Small planner badge in the corner of the hero photo (links to the planner card).
+    Only for a planner with a photo. Frosted with a shadow so it reads on a video too."""
+    p = next((e for e in c["experts"] if e.get("photo")), None)
+    if not p:
+        return ""
+    return (f'\n    <a class="c-hero-planner" href="#planners"><img src="../{esc(face_of(p))}" alt=""/>'
+            f'<span><small>Your {esc(c["name"])} specialist</small><b>{esc(p["name"])}</b></span></a>')
+
+
+def story(c):
+    """Long-form chapters (tools/countries.py STORIES): text and photo, alternating sides."""
+    st = c.get("story")
+    if not st:
+        return ""
+    chs = []
+    for i, ch in enumerate(st["chapters"]):
+        im = ch["photo"]
+        paras = "\n".join(f"          <p>{esc(t)}</p>" for t in ch["paras"])
+        chs.append(f'''      <article class="chapter{" flip" if i % 2 else ""} reveal">
+        <div class="chapter-text">
+          <span class="chapter-num">{i + 1:02d}</span>
+          <h2>{esc(ch["title"])}</h2>
+{paras}
+        </div>
+        <figure class="chapter-photo"><img src="{esc(photo_src(im, "../", 1000))}" alt="{esc(im["alt"])}" loading="lazy"/><figcaption>{esc(im["caption"])}</figcaption></figure>
+      </article>''')
+    n = st.get("open", len(chs))
+    more = ""
+    if n < len(chs):
+        more = f'''
+    <div class="story-more" id="storyMore">
+{chr(10).join(chs[n:])}
+      <blockquote class="story-close reveal"><p>{esc(st["closing"])}</p></blockquote>
+    </div>
+    <div class="story-toggle"><button type="button" aria-expanded="true" aria-controls="storyMore">Keep reading <span aria-hidden="true">↓</span></button></div>'''
+        closing = ""
+    else:
+        closing = f'\n      <blockquote class="story-close reveal"><p>{esc(st["closing"])}</p></blockquote>'
+    return f'''<section class="c-story" id="story">
+  <div class="wrap">
+{chr(10).join(chs[:n])}{closing}{more}
+  </div>
+</section>
+
+'''
 
 
 def itinerary(c):
     it = c["itinerary"]
     days = it["days"]
-    signer = c["experts"][0]["name"] if c["experts"] else "Your planner"
     first = c["experts"][0] if c["experts"] else None
-    face = (f'<img src="../{esc(first["photo"])}" alt=""/>' if first and first.get("photo")
+    signer = (first.get("short") or first["name"]) if first else "Your planner"
+    face = (f'<img src="../{esc(face_of(first))}" alt=""/>' if first and first.get("photo")
             else esc(first["initials"]) if first else "TP")
     photos = day_photos(c)
     tabs, panels = [], []
@@ -148,15 +210,10 @@ def itinerary(c):
     return f'''<section class="sample" id="itinerary">
   <div class="wrap sample-grid">
     <div class="sample-copy reveal">
-      <span class="eyebrow">Example itinerary</span>
-      <h2 class="h2">A taste of <em>{esc(c["name"])}</em>, day by day</h2>
-      <p class="lede">This is one example of how we might plan {esc(c["name"])}. Yours will be written from scratch around who's travelling, when, and what you love.</p>
-      <ul class="checks">
-        <li><span><strong>Every transfer timed</strong> — trains, boats and drivers line up so you never wait.</span></li>
-        <li><span><strong>Tables chosen, not searched</strong> — the places locals go, booked ahead.</span></li>
-        <li><span><strong>A Plan B for every day</strong> — weather, strikes or crowds, already thought through.</span></li>
-      </ul>
-      <a href="#start" class="btn">Plan my {esc(c["name"])} trip <span class="arrow">→</span></a>
+      <span class="eyebrow">A peek inside</span>
+      <h2 class="h2">This is what <br/><em>“personally planned”</em> <br/>actually looks like</h2>
+      <p class="lede">This is your final itinerary. <br/>A complete and detailed plan, <br/>annotated by your travel specialist who created it <br/><strong>for you.</strong> <br/>Everything you need to make <br/>your dream trip come true.</p>
+      <a href="#start" class="btn sample-cta-wide">Plan my {esc(c["name"])} trip <span class="arrow">→</span></a>
     </div>
     <div class="doc reveal">
 {doc_cover(photos[0], "../")}
@@ -172,6 +229,7 @@ def itinerary(c):
       </div>
 {chr(10).join(panels)}
     </div>
+    <a href="#start" class="btn sample-cta-narrow">Plan my {esc(c["name"])} trip <span class="arrow">→</span></a>
   </div>
 </section>'''
 
@@ -196,25 +254,6 @@ def photo_attrs(im, prefix):
 def doc_cover(im, prefix):
     # Credits for these photos are on the credits page (credits_page), not on the photo.
     return f'      <div class="doc-cover"><img src="{esc(photo_src(im, prefix))}" alt="{esc(im["alt"])}" loading="lazy"/></div>'
-
-
-def gallery(c):
-    ims = c["images"][1:]
-    if not ims:
-        return ""
-    figs = "\n".join(f'''      <figure class="reveal">
-        <img src="{img_src(im, 1200)}" alt="{esc(im["alt"])}" loading="lazy"/>
-        <figcaption>{esc(im["caption"])}<small>{credit(im)}</small></figcaption>
-      </figure>''' for im in ims)
-    return f'''<section class="c-gallery" id="photos">
-  <div class="wrap">
-    <span class="eyebrow">Postcards from {esc(c["name"])}</span>
-    <h2 class="h2">A few places <em>we'll take you</em></h2>
-    <div class="gallery n{len(ims)}">
-{figs}
-    </div>
-  </div>
-</section>'''
 
 
 def jsonld(c, url, hero):
@@ -264,14 +303,8 @@ def page(c, start, footer):
     others = [o for o in COUNTRIES if o["slug"] != c["slug"]]
     more = "\n".join(f'      <a href="../{o["slug"]}/">{esc(o["name"])}<span>Explore →</span></a>' for o in others)
     glance = "\n".join(f"        <div><dt>{esc(k)}</dt><dd>{esc(v)}</dd></div>" for k, v in c["glance"])
-    regions = "\n".join(f'''      <div class="region reveal">
-        <div class="region-num">0{i}</div>
-        <h3>{esc(n)}</h3>
-        <p>{esc(d)}</p>
-      </div>''' for i, (n, d) in enumerate(c["regions"], 1))
     intro = "\n".join(f"        <p>{esc(p)}</p>" for p in c["intro"])
     multi = len(c["experts"]) > 1
-    who = "planners" if multi else "planner"
 
     start_c = start.replace(
         "<h2 class=\"h2\">Where's <em>your</em> Europe?</h2>",
@@ -317,12 +350,12 @@ def page(c, start, footer):
       <li aria-current="page">{esc(c["name"])}</li>
     </ol>
     <span class="eyebrow">Tailor-made {esc(c["name"])} trips</span>
-    <h1>{c["h1"]}</h1>
+    <h1{' class="long"' if c.get("h1_long") else ""}>{c["h1"]}</h1>
     <p class="c-hero-sub">{esc(c["lede"])}</p>
     <div class="hero-actions">
       <a href="#start" class="btn">Plan my {esc(c["name"])} trip <span class="arrow">→</span></a>
       <a href="#itinerary" class="link-arrow">See an example itinerary <span>↓</span></a>
-    </div>
+    </div>{hero_planner(c)}
   </div>
   <p class="photo-credit">{esc(hero["caption"])}. {credit(hero)}</p>
 </header>
@@ -330,7 +363,6 @@ def page(c, start, footer):
 <section class="c-intro">
   <div class="wrap c-intro-grid">
     <div class="reveal">
-      <span class="eyebrow">Why {esc(c["name"])}</span>
       <h2 class="h2">{esc(c["name"])}, <em>personally planned</em></h2>
       <div class="c-prose">
 {intro}
@@ -346,32 +378,18 @@ def page(c, start, footer):
   </div>
 </section>
 
-<section class="c-regions">
-  <div class="wrap">
-    <span class="eyebrow">Where to go</span>
-    <h2 class="h2">The {esc(c["adjective"])} places <em>we know best</em></h2>
-    <div class="region-grid">
-{regions}
-    </div>
-  </div>
-</section>
-
-<section class="planners c-planners" id="planners">
+{story(c)}<section class="planners c-planners" id="planners">
   <div class="wrap">
     <div class="planners-head reveal">
-      <span class="eyebrow">Your {esc(c["name"])} {who}</span>
-      <h2 class="h2">Meet <em>your</em> {esc(c["name"])} specialist{"s" if len(c["experts"]) > 1 else ""}</h2>
-      <p class="lede">Your trip is written by a planner who knows {esc(c["name"])} inside out, and who stays with you from first idea to final sunset.</p>
+      <h2 class="h2">Meet <em>your</em> {esc(c["name"])} specialist{"s" if multi else ""}</h2>
     </div>
-    <div class="planner-grid">
+    <div class="planner-grid{" bigs" if multi else ""}">
 {planner_cards(c)}
     </div>
   </div>
 </section>
 
 {itinerary(c)}
-
-{gallery(c)}
 
 <section class="c-more">
   <div class="wrap">
@@ -401,11 +419,17 @@ def credits_page(footer):
             f'        <li><strong>{esc(im["caption"])}</strong>'
             f'{" (on the homepage card)" if i == 0 and c["slug"] != "greece" else ""}. {credit(im)}</li>'
             for i, im in enumerate(c["images"]) if "file" in im)
-        extra = [im for im in day_photos(c) if "file" in im and im not in c["images"]]
-        extra = [im for n, im in enumerate(extra) if im not in extra[:n]]
-        if extra:
-            rows += "\n" + "\n".join(
-                f'        <li><strong>{esc(im["caption"])}</strong> (example itinerary). {credit(im)}</li>' for im in extra)
+        seen = list(c["images"])
+        for where, ims in (("example itinerary", day_photos(c)),
+                           ("story", [ch["photo"] for ch in (c.get("story") or {}).get("chapters", [])])):
+            extra = []
+            for im in ims:
+                if "file" in im and im not in seen:
+                    seen.append(im)
+                    extra.append(im)
+            if extra:
+                rows += "\n" + "\n".join(
+                    f'        <li><strong>{esc(im["caption"])}</strong> ({where}). {credit(im)}</li>' for im in extra)
         if rows:
             sections.append(f'''    <section class="credits-country">
       <h2><a href="../{c["slug"]}/">{esc(c["name"])}</a></h2>
@@ -514,7 +538,7 @@ def card_planners(s):
             block = f'''
         <!--planner-->
         <span class="poster-planner-img" aria-hidden="true"><img src="{esc(p["photo"])}" alt="" loading="lazy"/></span>
-        <span class="poster-planner"><img src="{esc(p["photo"])}" alt="" loading="lazy"/><span><b>{esc(p["name"])}</b> · your {esc(role)}</span></span>
+        <span class="poster-planner"><img src="{esc(face_of(p))}" alt="" loading="lazy"/><span><b>{esc(p["name"])}</b> · your {esc(role)}</span></span>
         <span class="poster-planner-bio">{esc(p.get("card_bio") or p["bio"])}</span>
         <!--/planner-->'''
         s, n = pat.subn(lambda m: m.group(1) + (" has-planner" if p else "") + m.group(3) + block + m.group(4), s)

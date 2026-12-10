@@ -23,10 +23,19 @@ LICENSES = {
     "Public domain": "",
 }
 
-# Placeholder planners from the homepage. Real planners, bios and photos to come.
-CHRIS = {"name": "Chris", "initials": "C", "color": "p1", "region": "Greek Islands & Athens",
-         "bio": "Plans every Greece trip personally, from the first call to the last ferry home.",
-         "secret": "Folegandros in late September. Warm sea, empty lanes."}
+# Planners. "short" is the name used to sign itinerary notes; "face" is a square
+# close-up for the small round badges (falls back to "photo").
+CHRIS = {"name": "Christos", "short": "Chris", "initials": "C", "color": "p1", "region": "Greece · the mainland & the islands",
+         "photo": "images/planners/chris.jpg", "face": "images/planners/chris-face.jpg",
+         "card_bio": "Family roots below Mount Olympus and near Delphi. Planning tailor-made Greece trips for over 15 years.",
+         # Christos's own words (light punctuation fixes only). Blank lines split paragraphs.
+         "bio": "My family’s roots can be traced centuries back to two beautiful mountain villages in Greece. "
+                "One side from a village in the shadow of Mount Olympus, and one very near Ancient Delphi on Mount Parnassos.\n\n"
+                "I’ve been employed in various aspects of the travel and hospitality industry since I was a teen, "
+                "and I’ve been planning tailor-made trips for over 15 years.\n\n"
+                "I specialize in all things Greek! Whether it is for a romantic honeymoon, culinary delights, outdoor adventure, "
+                "some lazy fun in the sun, and especially for those who want to dig beneath the surface, and uncover the many "
+                "layers of this timeless and beautiful country, I will be delighted to show you Greece!"}
 MARCO = {"name": "Marco", "initials": "MR", "color": "p2", "region": "Amalfi Coast & Sicily",
          "bio": "A Neapolitan who knows which lemon grove serves lunch and which boatman to call at dawn.",
          "secret": "Skip Positano's beach — take the path to Fornillo."}
@@ -50,12 +59,12 @@ COUNTRIES = [
     "slug": "greece", "name": "Greece", "adjective": "Greek",
     "title": "Greece Tailor-Made Trips & Island Itineraries | Travel Personally",
     "description": "Private, tailor-made Greece trips planned by a local expert: Athens, the Cyclades, Crete and the Peloponnese. See an example itinerary and start planning yours.",
-    "h1": "Greece, <em>the way locals do it</em>",
+    "h1": "Greece, <em>A Country That Has Never Quite Learned to Be Ordinary</em>", "h1_long": True,
     "lede": "Island-hopping without the queues, ruins before the crowds and tavernas with no website. A Greece trip written from scratch by someone who lives it.",
+    # Greece's intro and "story" are Christos's own text, word for word (see STORIES below).
     "intro": [
-      "Greece is more than a postcard of blue domes. It is six thousand islands, two and a half thousand years of history you can walk through, and a way of eating that turns lunch into the afternoon.",
-      "The hard part is the logistics. Ferry timetables change with the season and the wind, the famous sunsets come with famous crowds, and the best tables are rarely online. That is where a local planner earns their keep: the right island for your pace, ferries that actually connect, and a plan B for the days the meltemi blows.",
-      "Whether it is your first trip to Athens and Santorini or your fifth summer in the Aegean, we write every day around you, from a private sail around Milos to a quiet morning at Delphi before the coaches arrive.",
+      "There are countries that you visit, countries that you admire, and countries that somehow contrive to get under your skin. Greece belongs firmly in the third category. It is a place where history is not confined to museums, where mythology occasionally seems more plausible than the evening news, and where a meal can become an event of such proportions that one begins to wonder whether the original purpose of eating was ever simply to satisfy hunger.",
+      "Greece is, after all, an extraordinary country. It has given the world democracy, philosophy, theatre, mathematics, the Olympic Games and, perhaps more importantly, the idea that a perfectly respectable afternoon can be spent discussing absolutely nothing over a glass of wine. Its contribution to civilization has been considerable, although the Greeks themselves might argue that the invention of the leisurely lunch was an achievement of equal importance.",
     ],
     "glance": [
       ("Best time to go", "Late May to June and September to mid-October: warm sea, fewer crowds. July and August are hot and busy."),
@@ -590,3 +599,66 @@ DAY_PHOTOS = {
 }
 for _c in COUNTRIES:
     _c["itinerary"]["day_photos"] = DAY_PHOTOS.get(_c["slug"], [])
+
+# Greece story photos, checked on Commons (subject, photographer, licence) on 2026-12-10.
+GR_ATHENS = _p("Attica 06-13 Athens 50 View from Philopappos - Acropolis Hill.jpg",
+               "The Acropolis and the Parthenon seen from Philopappos Hill", "The Acropolis from Philopappos Hill, Athens", "A.Savin", "CC BY-SA 3.0")
+GR_TABLE = _p("Greek salad and Tzatziki.jpg", "A Greek salad with feta, tzatziki and bread on a wooden taverna table",
+              "Greek salad, tzatziki and bread", "Paasikivi", "CC BY-SA 4.0")
+GR_WINE = _p("Old vines at Domaine Sigalas in Santorini, Greece.jpg", "Old basket-trained vines growing low in a Santorini vineyard",
+             "Old vines at Domaine Sigalas, Santorini", "Treephoto", "CC BY-SA 4.0")
+GR_WHO = _p("Balos Lagoon seen from Gramvousa.jpg", "The turquoise water of Balos Lagoon in Crete, seen from Gramvousa",
+            "Balos Lagoon, Crete", "Przemek Pietrak", "CC BY-SA 3.0")
+GR_MERAKI = _p("Moni Naxos Greece 2018080818570N06177.jpg", "Wooden chairs and stone tables of a village taverna in Moni, Naxos",
+               "A village taverna in Moni, Naxos", "Stepanps", "CC BY-SA 4.0")
+
+# Long-form country stories, shown between the intro and the planner card, in
+# chapters with a photo each (sides alternate). The first "open" chapters show in
+# full; the rest sit behind "Keep reading". "closing" is set in large type at the end.
+# Countries without a story just show their short intro.
+# (The old "Postcards" gallery under the sample trip was removed in Dec 2026; that
+# slot may later hold small-group trips or a row of extra sample trips to browse.)
+STORIES = {
+  "greece": {
+    "open": 2,
+    "chapters": [
+      {"title": "Athens", "photo": GR_ATHENS, "paras": [
+        "To wander through Athens is to walk through the accumulated dreams of Western civilization. The Acropolis presides over the city with the serene authority of an elderly professor who has seen every argument before and remains unconvinced by most of them. Beneath it, the streets of Plaka and Monastiraki offer a delightful mixture of ancient stones, Byzantine churches, neoclassical buildings, lively cafés and shops selling everything from handmade sandals to objects whose original purpose is best left to the imagination.",
+      ]},
+      {"title": "Beyond Athens", "photo": 2, "paras": [
+        "Yet Greece is much more than Athens. Across the mainland, ancient theaters, temples, monasteries and archaeological sites reveal the extraordinary breadth of its past. Delphi, once considered the centre of the known world, still possesses an atmosphere of almost theatrical mysticism. Olympia recalls the origins of the Olympic Games, while Mycenae transports visitors to the heroic age of Agamemnon. At Meteora, monasteries cling to towering rock formations in a landscape that seems to have been designed by an artist with an unusually generous imagination. And in the Peloponnese, medieval castles, ancient cities and picturesque villages provide an endless invitation to explore.",
+      ]},
+      {"title": "At the table", "photo": GR_TABLE, "paras": [
+        "But Greece has never been a country content to live exclusively in its past. Its culture is very much alive, and nowhere is this more evident than around the dinner table.",
+        "Greek cuisine is a celebration of simplicity, freshness and ingredients that have not been subjected to unnecessary interference. The olive oil, often referred to as liquid gold, is the foundation of countless dishes. Greek olives, particularly those from Kalamata, are renowned throughout the world. Feta cheese, mountain herbs, wild oregano, thyme honey, capers, sun-dried tomatoes and freshly caught seafood are among the treasures that make their way from local producers to village tavernas.",
+        "There is the familiar Greek salad, with its generous slab of feta, ripe tomatoes, cucumber, olives and olive oil; grilled octopus, tender and delicately smoky; freshly baked bread accompanied by tzatziki; slow-cooked lamb, moussaka and delicate little pastries filled with cheese or honey. On Crete, visitors discover a remarkable culinary tradition built around local cheeses, mountain greens, exceptional olive oil and the celebrated Cretan diet. In the Cyclades, seafood takes centre stage, while the Ionian Islands offer their own distinctive influences, reflecting centuries of Venetian and Mediterranean connections.",
+      ]},
+      {"title": "The wine", "photo": GR_WINE, "paras": [
+        "And then there is the wine. Greece has been producing wine for thousands of years, although modern Greek vineyards have only recently begun receiving the international recognition they deserve. Assyrtiko from Santorini, robust reds from the Peloponnese and indigenous varieties from northern Greece offer a fascinating introduction to a wine culture that is both ancient and increasingly sophisticated.",
+      ]},
+      {"title": "The islands", "photo": 1, "paras": [
+        "Of course, no account of Greece would be complete without its islands. They are scattered across the Aegean and Ionian seas like an extravagant collection of jewels, each with its own personality, landscape and particular understanding of the art of doing very little.",
+        "Santorini, with its whitewashed villages, blue-domed churches and spectacular sunsets, has become almost synonymous with romance. It is a favourite destination for honeymooners, who arrive in search of breathtaking views, intimate boutique hotels and dinners overlooking the caldera. Mykonos offers a rather different interpretation of paradise, combining beautiful beaches, stylish restaurants, sophisticated nightlife and a cosmopolitan atmosphere.",
+        "Crete, the largest Greek island, is practically a country in its own right, with magnificent beaches, ancient Minoan palaces, dramatic gorges, mountain villages and a culinary heritage that deserves serious attention. Corfu charms visitors with its Venetian architecture and lush countryside, while Rhodes combines medieval grandeur with long sandy beaches. Kefalonia, Zakynthos, Paros, Naxos and countless smaller islands offer their own variations on the Greek summer: turquoise waters, hidden coves, fishing harbours and villages where time appears to have misplaced its wristwatch.",
+      ]},
+      {"title": "Who it's for", "photo": GR_WHO, "paras": [
+        "For families, Greece is an especially rewarding destination. Warm hospitality, relatively short distances between many attractions, beautiful beaches and an abundance of outdoor activities make it ideal for holidays shared by several generations. Children can explore ancient ruins, swim in remarkably clear waters, enjoy boat excursions and discover the simple pleasure of eating ice cream in a village square long after sunset. Parents, meanwhile, may discover that a holiday in which nobody is required to hurry is an unexpectedly effective form of therapy.",
+        "For couples, the possibilities are equally appealing. A honeymoon might involve a private villa overlooking the Aegean, a sailing excursion to secluded beaches, a candlelit dinner in a traditional taverna or several days spent wandering through picturesque villages. Those with a passion for history and culture can embark on journeys through classical Greece, Byzantine monasteries, archaeological treasures and the remarkable traditions that have shaped the country over thousands of years.",
+        "And perhaps this is Greece's greatest attraction: it refuses to be just one thing. It can be a romantic escape, a family adventure, a cultural pilgrimage, a gastronomic journey or simply an opportunity to sit beside the sea and contemplate the extraordinary good fortune of being exactly where you are.",
+      ]},
+      {"title": "Meraki", "photo": GR_MERAKI, "paras": [
+        "The Greeks have a word, meraki, which describes doing something with soul, creativity and love. It is an idea that seems to permeate the country, from the preparation of a traditional meal to the restoration of an old village house, from the warmth of a family-run hotel to the generosity of a stranger who insists that you try just one more local delicacy.",
+        "Greece does not particularly concern itself with impressing you. It has been here for a very long time and is perfectly confident that you will eventually understand its charms. It offers its history without solemnity, its beauty without pretension, and its hospitality without keeping count.",
+        "You may arrive for the beaches, the sunshine or the ancient monuments. You may leave with photographs, souvenirs and a suitcase containing considerably more olive oil than you had originally intended to purchase.",
+      ]},
+    ],
+    "closing": "But somewhere along the way, Greece will have given you something rather more valuable: the memory of a place where life, for a little while, seemed to be lived at precisely the right pace.",
+  },
+}
+for _c in COUNTRIES:
+    _st = STORIES.get(_c["slug"])
+    if _st:
+        for _ch in _st["chapters"]:
+            if isinstance(_ch["photo"], int):
+                _ch["photo"] = _c["images"][_ch["photo"]]
+    _c["story"] = _st

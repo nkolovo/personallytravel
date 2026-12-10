@@ -330,7 +330,12 @@ def page(c, start, footer):
     intro = "\n".join(f"        <p>{esc(p)}</p>" for p in c["intro"])
     multi = len(c["experts"]) > 1
 
-    start_c = start
+    start_c = start.replace(
+        '<div class="wrap start-stack">',
+        '<div class="wrap start-stack">\n    <div class="start-copy reveal">\n'
+        f'      <h2 class="h2">Ready for <em>{esc(c["name"])}</em>?</h2>\n    </div>\n',
+        1,
+    )
 
     return f'''<!DOCTYPE html>
 <html lang="en">

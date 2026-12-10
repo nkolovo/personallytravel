@@ -12,9 +12,11 @@
 LICENSES = {
     "CC BY-SA 2.0": "https://creativecommons.org/licenses/by-sa/2.0/",
     "CC BY-SA 3.0": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "CC BY-SA 3.0 AT": "https://creativecommons.org/licenses/by-sa/3.0/at/deed.en",
     "CC BY-SA 3.0 DE": "https://creativecommons.org/licenses/by-sa/3.0/de/deed.en",
     "CC BY-SA 4.0": "https://creativecommons.org/licenses/by-sa/4.0/",
     "CC BY 2.0": "https://creativecommons.org/licenses/by/2.0/",
+    "CC BY 2.5": "https://creativecommons.org/licenses/by/2.5/",
     "CC BY 3.0": "https://creativecommons.org/licenses/by/3.0/",
     "CC BY 4.0": "https://creativecommons.org/licenses/by/4.0/",
     "Free Art License": "https://artlibre.org/licence/lal/en/",
@@ -150,7 +152,7 @@ COUNTRIES = [
     },
     "images": [
       {"file": "Atrani (Costiera Amalfitana, 23-8-2011).jpg", "alt": "The village of Atrani tumbling down to the sea on the Amalfi Coast", "caption": "Atrani, Amalfi Coast", "author": "Paolo Costa Baldi", "license": "CC BY 3.0"},
-      {"file": "AmalfiCoast.jpg", "alt": "Panorama of the Amalfi Coast cliffs and towns", "caption": "The Amalfi Coast", "author": "Michael Gimelfarb", "license": "CC BY-SA 3.0"},
+      {"file": "AmalfiCoast.jpg", "alt": "Panorama of the Amalfi Coast cliffs and towns", "caption": "The Amalfi Coast", "author": "Michael Gimelfarb", "license": "CC BY-SA 4.0"},
       {"file": "In Val d'Orcia.jpg", "alt": "Rolling hills and a hay bale in the Val d'Orcia, Tuscany", "caption": "Val d'Orcia, Tuscany", "author": "JP Vets", "license": "CC BY-SA 4.0"},
     ],
   },
@@ -544,8 +546,8 @@ COUNTRIES = [
 # Itinerary day photos: the photo at the top of each sample trip swaps to match the
 # selected day. "day_photos" in a country's itinerary lists one entry per day: a number
 # picks one of that country's "images" (0 = hero), a dict is a photo of its own.
-# A photo without "author" is credited as "Wikimedia Commons" with a link to its file
-# page; fill in "author" and "license" once checked there.
+# Every photo below was checked on Commons (subject, photographer, licence) on 2026-12-10.
+# A photo without "author" is credited as "Wikimedia Commons" with a link to its file page.
 def _p(file, alt, caption, author=None, license=None):
     d = {"file": file, "alt": alt, "caption": caption}
     if author:
@@ -555,7 +557,7 @@ def _p(file, alt, caption, author=None, license=None):
 ATHENS = _p("1029 Acropolis of Athens in Greece at night Photo by Giles Laurent.jpg",
             "The Acropolis of Athens lit up at night", "The Acropolis, Athens", "Giles Laurent", "CC BY-SA 4.0")
 SARAKINIKO = _p("Sarakiniko Beach on the island of Milos, Greece.jpg",
-                "The white volcanic rocks of Sarakiniko beach on Milos", "Sarakiniko, Milos")
+                "The white volcanic rocks of Sarakiniko beach on Milos", "Sarakiniko, Milos", "dronepicr", "CC BY 2.0")
 KLEFTIKO = _p("Kleftiko, Milos, 152805.jpg", "Sea arches and caves at Kleftiko on Milos",
               "Kleftiko, Milos", "Zde", "CC BY-SA 4.0")
 FOLEGANDROS = _p("Panagia of Folegandros, the view from road to Ano Meria, 076085.jpg",
@@ -569,21 +571,22 @@ HOMEPAGE_DAY_PHOTOS = [SARAKINIKO, KLEFTIKO, FOLEGANDROS,
 
 DAY_PHOTOS = {
   "greece": [ATHENS, SARAKINIKO, KLEFTIKO, 0],
-  "italy": [0, 1, 2, _p("Fortezza-Montalcino-SI-IT.jpg", "The medieval fortress of Montalcino", "The fortress, Montalcino")],
-  "spain": [0, _p("Interior de la Mezquita de Córdoba.jpg", "Red and white striped arches inside the Mezquita of Córdoba", "The Mezquita, Córdoba"),
-            2, _p("Pampaneira general view.jpg", "The white village of Pampaneira on a slope of the Sierra Nevada", "Pampaneira, Las Alpujarras")],
-  "croatia": [_p("Peristyle of Diocletian's Palace - Split - 51387487617.jpg", "The columned Peristyle of Diocletian's Palace in Split", "Diocletian's Palace, Split"),
-              _p("Hvar grad.JPG", "Hvar town and its harbour", "Hvar town"),
-              _p("Stiniva beach, island of Vis, Croatia (2).jpg", "The narrow rock gateway into Stiniva cove on Vis", "Stiniva, Vis"),
+  "italy": [0, _p("Positano Sea.JPG", "Positano's houses stacked up the cliffs, seen from the sea", "Positano from the sea", "JeCCo", "CC BY 4.0"), 2, _p("Fortezza-Montalcino-SI-IT.jpg", "The medieval fortress of Montalcino", "The fortress, Montalcino", "Type17", "CC BY 2.5")],
+  "spain": [_p("Reales Alcázares de Sevilla - Patio de las Doncellas.jpg", "The Patio de las Doncellas, with its long pool, in the Real Alcázar of Seville", "Patio de las Doncellas, Real Alcázar, Seville", "Kiko León", "CC BY-SA 4.0"),
+            _p("Interior de la Mezquita de Córdoba.jpg", "Red and white striped arches inside the Mezquita of Córdoba", "The Mezquita, Córdoba", "Antonio Palacios", "CC BY 2.0"),
+            1, _p("Pampaneira general view.jpg", "The white village of Pampaneira on a slope of the Sierra Nevada", "Pampaneira, Las Alpujarras", "Sebb", "CC BY-SA 3.0")],
+  "croatia": [_p("Peristyle of Diocletian's Palace - Split - 51387487617.jpg", "The columned Peristyle of Diocletian's Palace in Split", "Diocletian's Palace, Split", "TimeTravelRome", "CC BY 2.0"),
+              _p("Hvar grad.JPG", "Hvar town and its harbour, with the Pakleni islands offshore", "Hvar town and the Pakleni islands", "Andres rus", "CC BY-SA 3.0"),
+              _p("Stiniva beach, island of Vis, Croatia (2).jpg", "The narrow rock gateway into Stiniva cove on Vis", "Stiniva, Vis", "Ante Perkovic", "CC BY-SA 3.0"),
               2],
-  "portugal": [_p("Lisbon Alfama Wikivoyage Banner.jpg", "Rooftops of the Alfama quarter running down to the Tagus", "Alfama, Lisbon"),
-               1, 0, _p("Terraced vineyards of the Douro.jpg", "Terraced vineyards along the Douro river", "The Douro Valley")],
+  "portugal": [_p("Alfama lisboa.jpg", "Rooftops of the Alfama quarter running down to the Tagus", "Alfama, Lisbon", "Morgan Sand", "CC BY-SA 3.0"),
+               1, 0, _p("Terraced vineyards of the Douro.jpg", "Terraced vineyards along the Douro river", "The Douro Valley", "Rosino", "CC BY-SA 2.0")],
   "turkey": [_p("Hagia Sophia Mars 2013.jpg", "Hagia Sophia and its minarets in Istanbul", "Hagia Sophia, Istanbul", "Arild Vågen", "CC BY-SA 3.0"),
-             _p("Istanbul.GrandBazaar003.jpg", "Lamps and painted arches in the Grand Bazaar, Istanbul", "The Grand Bazaar, Istanbul"),
-             0, _p("Sunken City Ruins in Kekova.jpg", "Ruins of the sunken city at Kekova along the Lycian coast", "Kekova, Lycian coast")],
-  "austria": [2, _p("Oberes Belvedere Wien.jpg", "The Upper Belvedere palace in Vienna", "The Upper Belvedere, Vienna"), 1, 0],
-  "switzerland": [2, 0, _p("Aletsch Glacier from Jungfraujoch (2).jpg", "The Aletsch Glacier seen from the Jungfraujoch", "The Aletsch Glacier from the Jungfraujoch"), 1],
-  "belgium": [0, _p("Tassel House stairway.JPG", "Victor Horta's Art Nouveau stairway in the Hôtel Tassel, Brussels", "Hôtel Tassel, Brussels"), 2, 1],
+             _p("Istanbul.GrandBazaar003.jpg", "Lamps and painted arches in the Grand Bazaar, Istanbul", "The Grand Bazaar, Istanbul", "JoJan", "CC BY 3.0"),
+             0, _p("Sunken City Ruins in Kekova.jpg", "Ancient ruins at the water's edge in Simena, Kekova", "Simena, Kekova", "JamesDavidShoots", "CC BY-SA 4.0")],
+  "austria": [2, _p("Oberes Belvedere Wien.jpg", "The Upper Belvedere palace in Vienna", "The Upper Belvedere, Vienna", "Belvedere, Wien", "CC BY-SA 3.0 AT"), 1, 0],
+  "switzerland": [2, 0, _p("Aletsch Glacier from Jungfraujoch (2).jpg", "The Aletsch Glacier seen from the Jungfraujoch", "The Aletsch Glacier from the Jungfraujoch", "Gzzz", "CC BY-SA 4.0"), 1],
+  "belgium": [0, _p("Tassel House stairway.JPG", "Victor Horta's Art Nouveau stairway in the Hôtel Tassel, Brussels", "Hôtel Tassel, Brussels", "Henry Townsend", "Public domain"), 2, 1],
 }
 for _c in COUNTRIES:
     _c["itinerary"]["day_photos"] = DAY_PHOTOS.get(_c["slug"], [])

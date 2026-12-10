@@ -366,7 +366,7 @@ def page(c, start, footer):
   <div class="wrap">
     <div class="planners-head reveal">
       <span class="eyebrow">Your {esc(c["name"])} {who}</span>
-      <h2 class="h2">Planned by someone <em>who's been</em></h2>
+      <h2 class="h2">Meet <em>your</em> {esc(c["name"])} specialist{"s" if len(c["experts"]) > 1 else ""}</h2>
       <p class="lede">Your trip is written by a planner who knows {esc(c["name"])} inside out, and who stays with you from first idea to final sunset.</p>
     </div>
     <div class="planner-grid">

@@ -93,7 +93,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&family=DM+Sans:opsz,wght@9..40,300..700&family=Caveat:wght@500;600&display=swap" rel="stylesheet"/>
-<link rel="stylesheet" href="css/site.css?v=7353e2f2"/>
+<link rel="stylesheet" href="css/site.css?v=724dd414"/>
 </head>
 <body>
 
@@ -104,9 +104,9 @@
     <button class="nav-toggle" aria-label="Open menu" aria-expanded="false"><span></span></button>
     <ul class="nav-links">
       <li><a href="#how">How it works</a></li>
-      <li><a href="#sample">Sample trip</a></li>
-      <li><a href="#planners">Our planners</a></li>
       <li><a href="#destinations">Destinations</a></li>
+      <li><a href="#planners">Our planners</a></li>
+      <li><a href="#sample">Sample trip</a></li>
       <li><a href="#stories">Stories</a></li>
       <li><a href="#start" class="btn">Start my trip <span class="arrow">→</span></a></li>
     </ul>
@@ -116,68 +116,69 @@
 <!-- HERO -->
 <header class="hero" id="top">
   <div class="wrap hero-grid">
-    <div>
-      <div class="hero-kicker">
-        <span class="faces" aria-hidden="true"><span class="face f1">C</span><span class="face f2">MR</span><span class="face f3"><img src="images/planners/robi.jpg" alt=""/></span></span>
-        Real local travel specialists · not bots
-      </div>
+    <div class="hero-copy">
       <h1>
-        Your
+        <span aria-hidden="true">Your</span>
         <span class="rot-line" aria-hidden="true"><span class="rot-word" id="rotWord">Cycladic</span></span>
-        journey,
-        <span class="quiet">planned by a real local travel specialist.</span>
-        <span class="visually-hidden">Your European journey, planned by a real local travel specialist.</span>
+        <span aria-hidden="true">Journey</span>
+        <span class="visually-hidden">Your European journey, personally planned by locals, not by algorithms.</span>
       </h1>
-      <p class="hero-sub">Our local specialists plan every day of your trip from scratch. Your desires, our expertise.</p>
-      <ul class="hero-trust">
-        <li><span class="trust-ic" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21v-1a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v1"/></svg></span>Personal communication</li>
-        <li><span class="trust-ic" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg></span>Transparent pricing</li>
-        <li><span class="trust-ic" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>24/7 support while you travel</li>
-      </ul>
+      <p class="hero-tagline h2" aria-hidden="true">Personally planned by locals, <em>not by algorithms.</em></p>
+      <div class="hero-lede lede">
+        <p>You’ll be matched with one specialist who lives and breathes your dream destination.</p>
+        <p class="hero-motto">Your desires, our expertise.</p>
+        <p>We’ll lead you from first ideas to final sunset.</p>
+      </div>
       <div class="hero-actions">
         <a href="#start" class="btn">Start planning my trip <span class="arrow">→</span></a>
         <a href="#sample" class="link-arrow">Peek at a real itinerary <span>↓</span></a>
       </div>
     </div>
 
-    <div class="hero-visual">
+    <!-- Photo frame: shows the planner for the rotating place when we have one, else the place.
+         Slides (and planners) live in the inline script at the end of this page. -->
+    <div class="hero-visual" id="heroVisual">
       <div class="hero-sun" aria-hidden="true"></div>
-      <div class="hero-arch">
+      <div class="hero-frame">
         <img class="hero-photo on" src="images/beautiful-view-oia-santorini-lit-up-ocean-background.jpg"
              alt="Whitewashed village of Oia, Santorini, glowing at dusk above the Aegean"/>
         <img class="hero-photo" alt="" aria-hidden="true"/>
       </div>
       <div class="hero-chip"><span class="dot"></span><span id="heroPlace">Oia, Santorini</span></div>
-      <div class="note hero-note">
-        <div class="note-head">
-          <span class="face f1">C</span>
-          <div><div class="note-name">Chris</div><div class="note-role">Your Cyclades planner</div></div>
-        </div>
-        <p>Skip Oia at sunset — I've booked you <u>a table in Imerovigli</u>. Same view, none of the crowds.</p>
+      <div class="hero-bio" id="heroBio" hidden>
+        <div class="hero-bio-name"><b id="heroBioName"></b><span id="heroBioRole"></span></div>
+        <p id="heroBioText"></p>
+        <a id="heroBioLink" class="hero-bio-link" href="#">Plan with <span></span> →</a>
       </div>
     </div>
   </div>
 </header>
 
+<!-- TRUST ROW -->
+<section class="trust" aria-label="Why travel with us">
+  <ul class="wrap trust-row">
+    <li><span class="trust-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21v-1a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v1"/></svg></span>Personal communication</li>
+    <li><span class="trust-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg></span>Transparent pricing</li>
+    <li><span class="trust-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>24/7 support while you travel</li>
+  </ul>
+</section>
+
 <!-- HOW IT WORKS -->
 <section class="how" id="how">
   <div class="wrap">
     <div class="how-head reveal">
-      <div>
-        <span class="eyebrow">How it works</span>
-        <h2 class="h2">From daydream <em>to boarding pass</em></h2>
-      </div>
+      <h2 class="h2">From daydream <em>to boarding pass</em></h2>
     </div>
     <div class="steps">
       <div class="step reveal">
         <div class="step-num">01</div>
-        <h3>Tell us the dream</h3>
-        <p>A relaxed chat with your planner about where you want to go, and how you love to travel.</p>
+        <h3>Tell us your dream</h3>
+        <p>A relaxed chat with your planner. <br/>Where do you want to go? <br/>How do you love to travel?</p>
       </div>
       <div class="step reveal">
         <div class="step-num">02</div>
         <h3>We write it from scratch</h3>
-        <p>A day by day plan: the hotels, the transportation, the activities, and the moments in between.</p>
+        <p>A day by day plan. <br/>The hotels, the transportation, the activities, <br/>and the moments in between.</p>
       </div>
       <div class="step reveal">
         <div class="step-num">03</div>
@@ -185,125 +186,6 @@
         <p>We’ll refine your trip until it fits your dream.</p>
       </div>
       <!-- A 4th box may return to promote small group trips, e.g. "Or, explore our exclusive small group trips". -->
-    </div>
-  </div>
-</section>
-
-<!-- SAMPLE ITINERARY -->
-<section class="sample" id="sample">
-  <div class="wrap sample-grid">
-    <div class="sample-copy reveal">
-      <span class="eyebrow">A peek inside</span>
-      <h2 class="h2">This is what <em>“personally planned”</em> actually looks like</h2>
-      <p class="lede">Your final itinerary. A complete and detailed plan, annotated by your specialist who created it. All the information you need to make your dream trip come true.</p>
-      <a href="#start" class="btn">Start planning my trip <span class="arrow">→</span></a>
-    </div>
-
-    <div class="doc reveal">
-      <div class="doc-top">
-        <div>
-          <div class="doc-title">The Cyclades, slowly</div>
-          <div class="doc-meta">10 days · Milos, Folegandros, Santorini · for Helen &amp; Marcus</div>
-        </div>
-        <div class="doc-planner"><span class="face f1">C</span>Planned by Chris</div>
-      </div>
-      <div class="tabs" role="tablist" aria-label="Itinerary days">
-        <button class="tab" role="tab" aria-selected="true" aria-controls="d1" id="t1">Day 1</button>
-        <button class="tab" role="tab" aria-selected="false" aria-controls="d2" id="t2" tabindex="-1">Day 2</button>
-        <button class="tab" role="tab" aria-selected="false" aria-controls="d3" id="t3" tabindex="-1">Day 3</button>
-        <button class="tab" role="tab" aria-selected="false" aria-controls="d4" id="t4" tabindex="-1">Day 4</button>
-      </div>
-
-      <div class="day active" role="tabpanel" id="d1" aria-labelledby="t1">
-        <div class="day-head"><h3>Arrive, exhale, <em>swim</em></h3><span class="day-place">Athens → Milos</span></div>
-        <ol class="timeline">
-          <li><span class="t-time">07:15</span><div><div class="t-what">Fast ferry from Piraeus</div><div class="t-why">Seats reserved on the upper deck, port side — for the first glimpse of the islands.</div></div></li>
-          <li><span class="t-time">10:40</span><div><div class="t-what">Nikos meets you at Adamas port</div><div class="t-why">Bags to your suite in Pollonia; you go straight to the water.</div></div></li>
-          <li><span class="t-time">13:30</span><div><div class="t-what">Lunch at a family taverna by the harbour</div><div class="t-why">Order whatever the fishermen brought in that morning.</div></div></li>
-          <li><span class="t-time">19:20</span><div><div class="t-what">Sunset at Sarakiniko</div><div class="t-why">The moon-white rocks turn pink. Arrive 40 minutes early for the best ledge.</div></div></li>
-        </ol>
-        <div class="margin-note"><p>Bring a light layer for Sarakiniko — the rocks hold the wind after dark.</p><span>— Chris</span></div>
-      </div>
-
-      <div class="day" role="tabpanel" id="d2" aria-labelledby="t2" hidden>
-        <div class="day-head"><h3>Sea caves &amp; <em>salt hair</em></h3><span class="day-place">Around Milos by boat</span></div>
-        <ol class="timeline">
-          <li><span class="t-time">09:30</span><div><div class="t-what">Private caïque to Kleftiko</div><div class="t-why">Before the day boats arrive — you'll have the arches almost to yourselves.</div></div></li>
-          <li><span class="t-time">12:00</span><div><div class="t-what">Swim stop at Gerakas</div><div class="t-why">Reachable only by sea. Snorkels on board.</div></div></li>
-          <li><span class="t-time">13:30</span><div><div class="t-what">Lunch on deck</div><div class="t-why">Grilled octopus and island wine, cooked by Captain Stavros.</div></div></li>
-          <li><span class="t-time">20:30</span><div><div class="t-what">Evening wander in Plaka</div><div class="t-why">No plans. Follow the lanes up to the castle for the lights.</div></div></li>
-        </ol>
-        <div class="planb"><b>Plan B</b><span>If the meltemi picks up, the boat switches to the sheltered south coast — already arranged with the captain.</span></div>
-        <div class="margin-note"><p>Ask Stavros about the pirates of Kleftiko. He tells it better than any guidebook.</p><span>— Chris</span></div>
-      </div>
-
-      <div class="day" role="tabpanel" id="d3" aria-labelledby="t3" hidden>
-        <div class="day-head"><h3>The island <em>time forgot</em></h3><span class="day-place">Milos → Folegandros</span></div>
-        <ol class="timeline">
-          <li><span class="t-time">11:10</span><div><div class="t-what">Short hop to Folegandros</div><div class="t-why">Fewer than 800 people live here year-round. You'll see why they stay.</div></div></li>
-          <li><span class="t-time">13:00</span><div><div class="t-what">Check in above the cliffs</div><div class="t-why">A cave-style suite with its own terrace over the Aegean.</div></div></li>
-          <li><span class="t-time">18:45</span><div><div class="t-what">Walk up to Panagia church</div><div class="t-why">A zig-zag path, 20 minutes, the whole island glowing below you.</div></div></li>
-          <li><span class="t-time">20:30</span><div><div class="t-what">Dinner in Chora's squares</div><div class="t-why">Try matsata — the island's hand-rolled pasta.</div></div></li>
-        </ol>
-        <div class="margin-note"><p>The table by the stone wall is the one. I've asked for it.</p><span>— Chris</span></div>
-      </div>
-
-      <div class="day" role="tabpanel" id="d4" aria-labelledby="t4" hidden>
-        <div class="day-head"><h3>Santorini, <em>the quiet way</em></h3><span class="day-place">Folegandros → Santorini</span></div>
-        <ol class="timeline">
-          <li><span class="t-time">10:00</span><div><div class="t-what">Ferry to Santorini, driver waiting</div><div class="t-why">Straight past the port queues to your hotel in Imerovigli.</div></div></li>
-          <li><span class="t-time">15:00</span><div><div class="t-what">Volcanic wine tasting</div><div class="t-why">A small family estate — vines woven into baskets against the wind.</div></div></li>
-          <li><span class="t-time">19:40</span><div><div class="t-what">Sunset dinner, Imerovigli</div><div class="t-why">Same caldera view as Oia, a fraction of the crowd.</div></div></li>
-        </ol>
-        <div class="planb"><b>Plan B</b><span>Ferry strike? A private speedboat is on standby — you won't lose the evening.</span></div>
-        <div class="margin-note"><p>Walk to Skaros Rock at dawn tomorrow. You'll thank me.</p><span>— Chris</span></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- PLANNERS -->
-<section class="planners" id="planners">
-  <div class="wrap">
-    <div class="planners-head reveal">
-      <span class="eyebrow">The people behind your trip</span>
-      <h2 class="h2">Personally planned by locals, <em>not by algorithms</em></h2>
-      <p class="lede">You’ll be matched with one planner, who lives and breathes your dream destination. They’ll lead you from first ideas, to final sunset.</p>
-    </div>
-    <article class="planner-feature reveal">
-      <div class="portrait"><img src="images/planners/robi.jpg" alt="Robi, Croatia specialist" loading="lazy"/></div>
-      <div class="planner-feature-copy">
-        <div class="planner-region">Croatia · Dubrovnik &amp; the Dalmatian Coast</div>
-        <h3>Robi</h3>
-        <p class="planner-bio">Born in Dubrovnik and raised on Pelješac, Robi turned a childhood love of nature into a career guiding rafting and multi-sport tours after studying law and engineering. With licenses as a tour guide, mountain rescuer, bike guide and skipper, plus experience with companies like REI (Top Guide 2012), he and his wife are our local travel specialists. He treats travellers as friends, and delivers authentic, open-hearted Croatian experiences that support the local economy.</p>
-        <a href="croatia/" class="link-arrow">Plan Croatia with Robi <span>→</span></a>
-      </div>
-    </article>
-    <div class="planner-grid minis">
-      <article class="planner mini reveal">
-        <div class="portrait p1"><span class="initials">C</span></div>
-        <div>
-          <h3>Chris</h3>
-          <div class="planner-region">Greek Islands &amp; Athens</div>
-          <p class="planner-bio">Plans every Greece trip personally, from the first call to the last ferry home.</p>
-        </div>
-      </article>
-      <article class="planner mini reveal">
-        <div class="portrait p2"><span class="initials">MR</span></div>
-        <div>
-          <h3>Marco</h3>
-          <div class="planner-region">Amalfi Coast &amp; Sicily</div>
-          <p class="planner-bio">A Neapolitan who knows which lemon grove serves lunch and which boatman to call at dawn.</p>
-        </div>
-      </article>
-      <article class="planner mini reveal">
-        <div class="portrait p4"><span class="initials">IS</span></div>
-        <div>
-          <h3>Inês</h3>
-          <div class="planner-region">Portugal &amp; Andalusia</div>
-          <p class="planner-bio">Lisbon-born, Alentejo at heart: wine country, cork forests and the Atlantic wild coast.</p>
-        </div>
-      </article>
     </div>
   </div>
 </section>
@@ -371,6 +253,125 @@
         <p class="poster-sub">Bruges, Ghent &amp; Brussels: canals, Flemish masters, chocolate and beer.</p>
       </a>
     </div>
+  </div>
+</section>
+
+<!-- PLANNERS (compact: the hero introduces them one by one) -->
+<section class="planners slim" id="planners">
+  <div class="wrap">
+    <div class="planners-head reveal">
+      <span class="eyebrow">The people behind your trip</span>
+      <h2 class="h2">Meet <em>your</em> local specialists</h2>
+    </div>
+    <div class="planner-grid minis">
+      <a href="croatia/" class="planner mini reveal">
+        <div class="portrait"><img src="images/planners/robi.jpg" alt="Robi, Croatia specialist" loading="lazy"/></div>
+        <div>
+          <h3>Robi</h3>
+          <div class="planner-region">Croatia · Dubrovnik &amp; the Dalmatian Coast</div>
+          <p class="planner-bio">Born in Dubrovnik, raised on Pelješac. Licensed guide, skipper and mountain rescuer.</p>
+        </div>
+      </a>
+      <a href="greece/" class="planner mini reveal">
+        <div class="portrait p1"><span class="initials">C</span></div>
+        <div>
+          <h3>Chris</h3>
+          <div class="planner-region">Greek Islands &amp; Athens</div>
+          <p class="planner-bio">Plans every Greece trip personally, from the first call to the last ferry home.</p>
+        </div>
+      </a>
+      <a href="italy/" class="planner mini reveal">
+        <div class="portrait p2"><span class="initials">MR</span></div>
+        <div>
+          <h3>Marco</h3>
+          <div class="planner-region">Amalfi Coast &amp; Sicily</div>
+          <p class="planner-bio">A Neapolitan who knows which lemon grove serves lunch and which boatman to call at dawn.</p>
+        </div>
+      </a>
+      <a href="portugal/" class="planner mini reveal">
+        <div class="portrait p4"><span class="initials">IS</span></div>
+        <div>
+          <h3>Inês</h3>
+          <div class="planner-region">Portugal &amp; Andalusia</div>
+          <p class="planner-bio">Lisbon-born, Alentejo at heart: wine country, cork forests and the Atlantic wild coast.</p>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- SAMPLE ITINERARY -->
+<section class="sample" id="sample">
+  <div class="wrap sample-grid">
+    <div class="sample-copy reveal">
+      <span class="eyebrow">A peek inside</span>
+      <h2 class="h2">This is what <br/><em>“personally planned”</em> <br/>actually looks like</h2>
+      <p class="lede">This is your final itinerary. <br/>A complete and detailed plan, <br/>annotated by your travel specialist who created it <br/><strong>for you.</strong> <br/>Everything you need to make <br/>your dream trip come true.</p>
+      <a href="#start" class="btn sample-cta-wide">Start planning my trip <span class="arrow">→</span></a>
+    </div>
+
+    <div class="doc reveal">
+      <div class="doc-cover"><img src="images/beautiful-view-oia-santorini-lit-up-ocean-background.jpg" alt="" loading="lazy"/></div>
+      <div class="doc-top">
+        <div>
+          <div class="doc-title">The Cyclades, slowly</div>
+          <div class="doc-meta">10 days · Milos, Folegandros, Santorini · for Helen &amp; Marcus</div>
+        </div>
+        <div class="doc-planner"><span class="face f1">C</span>Planned by Chris</div>
+      </div>
+      <div class="tabs" role="tablist" aria-label="Itinerary days">
+        <button class="tab" role="tab" aria-selected="true" aria-controls="d1" id="t1">Day 1</button>
+        <button class="tab" role="tab" aria-selected="false" aria-controls="d2" id="t2" tabindex="-1">Day 2</button>
+        <button class="tab" role="tab" aria-selected="false" aria-controls="d3" id="t3" tabindex="-1">Day 3</button>
+        <button class="tab" role="tab" aria-selected="false" aria-controls="d4" id="t4" tabindex="-1">Day 4</button>
+      </div>
+
+      <div class="day active" role="tabpanel" id="d1" aria-labelledby="t1">
+        <div class="day-head"><h3>Arrive, exhale, <em>swim</em></h3><span class="day-place">Athens → Milos</span></div>
+        <ol class="timeline">
+          <li><span class="t-time">07:15</span><div><div class="t-what">Fast ferry from Piraeus</div><div class="t-why">Seats reserved on the upper deck, port side — for the first glimpse of the islands.</div></div></li>
+          <li><span class="t-time">10:40</span><div><div class="t-what">Nikos meets you at Adamas port</div><div class="t-why">Bags to your suite in Pollonia; you go straight to the water.</div></div></li>
+          <li><span class="t-time">13:30</span><div><div class="t-what">Lunch at a family taverna by the harbour</div><div class="t-why">Order whatever the fishermen brought in that morning.</div></div></li>
+          <li><span class="t-time">19:20</span><div><div class="t-what">Sunset at Sarakiniko</div><div class="t-why">The moon-white rocks turn pink. Arrive 40 minutes early for the best ledge.</div></div></li>
+        </ol>
+        <div class="margin-note"><p>Bring a light layer for Sarakiniko — the rocks hold the wind after dark.</p><span>— Chris</span></div>
+      </div>
+
+      <div class="day" role="tabpanel" id="d2" aria-labelledby="t2" hidden>
+        <div class="day-head"><h3>Sea caves &amp; <em>salt hair</em></h3><span class="day-place">Around Milos by boat</span></div>
+        <ol class="timeline">
+          <li><span class="t-time">09:30</span><div><div class="t-what">Private caïque to Kleftiko</div><div class="t-why">Before the day boats arrive — you'll have the arches almost to yourselves.</div></div></li>
+          <li><span class="t-time">12:00</span><div><div class="t-what">Swim stop at Gerakas</div><div class="t-why">Reachable only by sea. Snorkels on board.</div></div></li>
+          <li><span class="t-time">13:30</span><div><div class="t-what">Lunch on deck</div><div class="t-why">Grilled octopus and island wine, cooked by Captain Stavros.</div></div></li>
+          <li><span class="t-time">20:30</span><div><div class="t-what">Evening wander in Plaka</div><div class="t-why">No plans. Follow the lanes up to the castle for the lights.</div></div></li>
+        </ol>
+        <div class="planb"><b>Plan B</b><span>If the meltemi picks up, the boat switches to the sheltered south coast — already arranged with the captain.</span></div>
+        <div class="margin-note"><p>Ask Stavros about the pirates of Kleftiko. He tells it better than any guidebook.</p><span>— Chris</span></div>
+      </div>
+
+      <div class="day" role="tabpanel" id="d3" aria-labelledby="t3" hidden>
+        <div class="day-head"><h3>The island <em>time forgot</em></h3><span class="day-place">Milos → Folegandros</span></div>
+        <ol class="timeline">
+          <li><span class="t-time">11:10</span><div><div class="t-what">Short hop to Folegandros</div><div class="t-why">Fewer than 800 people live here year-round. You'll see why they stay.</div></div></li>
+          <li><span class="t-time">13:00</span><div><div class="t-what">Check in above the cliffs</div><div class="t-why">A cave-style suite with its own terrace over the Aegean.</div></div></li>
+          <li><span class="t-time">18:45</span><div><div class="t-what">Walk up to Panagia church</div><div class="t-why">A zig-zag path, 20 minutes, the whole island glowing below you.</div></div></li>
+          <li><span class="t-time">20:30</span><div><div class="t-what">Dinner in Chora's squares</div><div class="t-why">Try matsata — the island's hand-rolled pasta.</div></div></li>
+        </ol>
+        <div class="margin-note"><p>The table by the stone wall is the one. I've asked for it.</p><span>— Chris</span></div>
+      </div>
+
+      <div class="day" role="tabpanel" id="d4" aria-labelledby="t4" hidden>
+        <div class="day-head"><h3>Santorini, <em>the quiet way</em></h3><span class="day-place">Folegandros → Santorini</span></div>
+        <ol class="timeline">
+          <li><span class="t-time">10:00</span><div><div class="t-what">Ferry to Santorini, driver waiting</div><div class="t-why">Straight past the port queues to your hotel in Imerovigli.</div></div></li>
+          <li><span class="t-time">15:00</span><div><div class="t-what">Volcanic wine tasting</div><div class="t-why">A small family estate — vines woven into baskets against the wind.</div></div></li>
+          <li><span class="t-time">19:40</span><div><div class="t-what">Sunset dinner, Imerovigli</div><div class="t-why">Same caldera view as Oia, a fraction of the crowd.</div><img class="t-img" src="https://commons.wikimedia.org/wiki/Special:FilePath/Panoramic_view_of_Oia%2C_Santorini_island_%28Thira%29%2C_Greece.jpg?width=900" alt="The white houses of Oia along the Santorini caldera" loading="lazy"/></div></li>
+        </ol>
+        <div class="planb"><b>Plan B</b><span>Ferry strike? A private speedboat is on standby — you won't lose the evening.</span></div>
+        <div class="margin-note"><p>Walk to Skaros Rock at dawn tomorrow. You'll thank me.</p><span>— Chris</span></div>
+      </div>
+    </div>
+    <a href="#start" class="btn sample-cta-narrow">Start planning my trip <span class="arrow">→</span></a>
   </div>
 </section>
 
@@ -576,11 +577,15 @@
 <script>
 // Hero: rotating destination word, with a matching photo for each word.
 // Photos are the country pages' Wikimedia Commons images (credited on /credits/).
+// A slide with a `planner` shows that planner's photo and bio instead of the place photo.
+// To add a planner: put their photo in images/planners/ and add a planner:{...} to their slide.
 const C = 'https://commons.wikimedia.org/wiki/Special:FilePath/';
+const ROBI = {name:'Robi', role:'your Croatia specialist', photo:'images/planners/robi.jpg', link:'croatia/',
+  bio:'Born in Dubrovnik, raised on Pelješac. Licensed guide, skipper and mountain rescuer.'};
 const slides = [
   {word:'Cycladic',    place:'Oia, Santorini',          src:'images/beautiful-view-oia-santorini-lit-up-ocean-background.jpg', alt:'Whitewashed village of Oia, Santorini, glowing at dusk above the Aegean'},
   {word:'Amalfi',      place:'Atrani, Amalfi Coast',    src:C+'Atrani_%28Costiera_Amalfitana%2C_23-8-2011%29.jpg?width=1920', alt:'The village of Atrani tumbling down to the sea on the Amalfi Coast'},
-  {word:'Dalmatian',   place:'Dubrovnik, Croatia',      src:C+'Dubrovnik_centre_fortificat.JPG?width=1920', alt:"Dubrovnik's walled old town and harbour on the Adriatic"},
+  {word:'Dalmatian',   place:'Dubrovnik, Croatia',      src:C+'Dubrovnik_centre_fortificat.JPG?width=1920', alt:"Dubrovnik's walled old town and harbour on the Adriatic", planner:ROBI},
   {word:'Andalusian',  place:'Plaza de España, Seville', src:C+'Plaza_de_Espa%C3%B1a_%28Sevilla%29_-_01.jpg?width=1920', alt:'The curved, tiled Plaza de España in Seville'},
   {word:'Tuscan',      place:"Val d'Orcia, Tuscany",    src:C+'In_Val_d%27Orcia.jpg?width=1920', alt:"Rolling hills in the Val d'Orcia, Tuscany"},
   {word:'Cappadocian', place:'Cappadocia, Turkey',      src:C+'Hot_air_balloons_over_Cappadocia_1.jpg?width=1280', alt:'Hot air balloons drifting over the rock formations of Cappadocia'},
@@ -589,13 +594,27 @@ const slides = [
   {word:'Alpine',      place:'Hallstatt, Austria',      src:C+'Hallstatt_-_Gesamtansicht.jpg?width=1920', alt:'The lakeside village of Hallstatt under steep Alpine slopes'},
   {word:'Douro',       place:'The Douro, Porto',        src:C+'Rabelos_en_el_r%C3%ADo_Duero%2C_Vila_Nova_de_Gaia%2C_Portugal%2C_2012-05-09%2C_DD_14.JPG?width=1920', alt:'Traditional rabelo boats on the Douro River in Porto'},
 ];
+const photoOf = sl => sl.planner ? sl.planner.photo : sl.src;
+const altOf = sl => sl.planner ? `${sl.planner.name}, ${sl.planner.role}` : sl.alt;
 const rot = document.getElementById('rotWord');
 const place = document.getElementById('heroPlace');
+const visual = document.getElementById('heroVisual');
+const bio = document.getElementById('heroBio');
 const layers = [...document.querySelectorAll('.hero-photo')];
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 // Greece poster uses the same photo as the hero
 document.documentElement.style.setProperty('--greece-img', `url("${new URL(slides[0].src, location.href)}")`);
+
+const setBio = p => {
+  bio.hidden = !p;
+  if (!p) return;
+  document.getElementById('heroBioName').textContent = p.name;
+  document.getElementById('heroBioRole').textContent = p.role;
+  document.getElementById('heroBioText').textContent = p.bio;
+  const a = document.getElementById('heroBioLink');
+  a.href = p.link; a.querySelector('span').textContent = p.name;
+};
 
 if (!reduced) {
   // Preload every photo once the page has loaded; a slide whose photo isn't ready yet is skipped.
@@ -604,17 +623,24 @@ if (!reduced) {
     if (i === 0) return;
     const im = new Image();
     im.onload = () => (im.decode ? im.decode() : Promise.resolve()).catch(() => {}).then(() => { ready[i] = true; });
-    im.src = sl.src;
+    im.src = photoOf(sl);
   }));
-  let cur = 0, front = 0;
+  let cur = 0, front = 0, paused = false;
+  // Hovering (or focusing) the photo stops the rotation so the bio can be read.
+  ['mouseenter', 'focusin'].forEach(ev => visual.addEventListener(ev, () => { paused = true; }));
+  ['mouseleave', 'focusout'].forEach(ev => visual.addEventListener(ev, () => { paused = false; }));
   const show = i => {
     const sl = slides[i];
     rot.classList.add('out');
+    bio.classList.add('out');
     const back = layers[1 - front];
-    back.src = sl.src; back.alt = sl.alt; back.removeAttribute('aria-hidden');
+    back.src = photoOf(sl); back.alt = altOf(sl); back.removeAttribute('aria-hidden');
+    back.classList.toggle('person', !!sl.planner);
     setTimeout(() => {
       rot.textContent = sl.word;
       place.textContent = sl.place;
+      setBio(sl.planner);
+      bio.classList.remove('out');
       rot.classList.remove('out'); rot.classList.add('in');
       requestAnimationFrame(() => requestAnimationFrame(() => rot.classList.remove('in')));
       back.classList.add('on');
@@ -623,13 +649,16 @@ if (!reduced) {
       front = 1 - front;
     }, 600);
   };
+  // Places stay up for 4 seconds; a planner stays up for 7, long enough to read the bio.
   const tick = () => {
-    if (document.hidden) return;
-    let next = (cur + 1) % slides.length;
-    while (!ready[next] && next !== cur) next = (next + 1) % slides.length;
-    if (next !== cur) { cur = next; show(cur); }
+    if (!document.hidden && !paused) {
+      let next = (cur + 1) % slides.length;
+      while (!ready[next] && next !== cur) next = (next + 1) % slides.length;
+      if (next !== cur) { cur = next; show(cur); }
+    }
+    setTimeout(tick, slides[cur].planner ? 7000 : 4000);
   };
-  setInterval(tick, 3600);
+  setTimeout(tick, 4000);
 }
 
 // Reviews: auto-advancing carousel (pauses on hover/focus; no auto-advance for reduced motion)
@@ -658,6 +687,6 @@ if (!reduced) {
   if (!reduced && items.length > 1) setInterval(() => { if (!paused && !document.hidden) go(i + 1); }, 7000);
 })();
 </script>
-<script src="js/site.js?v=7353e2f2"></script>
+<script src="js/site.js?v=724dd414"></script>
 </body>
 </html>

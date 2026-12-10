@@ -538,8 +538,8 @@ def card_planners(s):
             role = f'{c["name"]} specialist'
             block = f'''
         <!--planner-->
-        <span class="poster-planner-img" aria-hidden="true"><img src="{esc(p["photo"])}" alt="" loading="lazy"/></span>
-        <span class="poster-planner"><img src="{esc(face_of(p))}" alt="" loading="lazy"/><span><b>{esc(p["name"])}</b> · your {esc(role)}</span></span>
+        <span class="poster-planner-img" aria-hidden="true"><img src="{esc(p.get("card_photo") or p["photo"])}" alt="" loading="lazy"/></span>
+        <span class="poster-planner"><img src="{esc(face_of(p))}" alt="" loading="lazy"/><span><b>{esc(p["name"])}</b><span class="pp-role"> · your {esc(role)}</span></span></span>
         <span class="poster-planner-bio">{esc(p.get("card_bio") or p["bio"])}</span>
         <!--/planner-->'''
         s, n = pat.subn(lambda m: m.group(1) + (" has-planner" if p else "") + m.group(3) + block + m.group(4), s)

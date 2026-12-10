@@ -41,7 +41,8 @@ MARCO = {"name": "Marco", "initials": "MR", "color": "p2", "region": "Amalfi Coa
          "bio": "A Neapolitan who knows which lemon grove serves lunch and which boatman to call at dawn.",
          "secret": "Skip Positano's beach — take the path to Fornillo."}
 # Real planners. "photo" lives in images/planners/. "card_bio" is the one line shown
-# when a visitor hovers the country's card on the homepage; a country card shows
+# when a visitor hovers the country's card on the homepage ("card_photo" optionally
+# replaces "photo" there); a country card shows
 # its planner only once that planner has a photo.
 ROBI = {"name": "Robi", "initials": "R", "color": "p3", "region": "Dubrovnik & the Dalmatian Coast",
         "photo": "images/planners/robi.jpg",
@@ -51,6 +52,16 @@ ROBI = {"name": "Robi", "initials": "R", "color": "p3", "region": "Dubrovnik & t
                "guide, mountain rescuer, bike guide and skipper, plus experience with companies like REI "
                "(Top Guide 2012), he and his wife are our local travel specialists. He treats travellers as "
                "friends, and delivers authentic, open-hearted Croatian experiences that support the local economy."}
+CLEMENS = {"name": "Clemens", "initials": "C", "color": "p3", "region": "Austria, Hungary & Slovakia · based in Vienna",
+           "photo": "images/planners/clemens.jpg", "face": "images/planners/clemens-face.jpg",
+           "card_photo": "images/planners/clemens-card.jpg",  # square crop framed like Robi's for the homepage card hover
+           "card_bio": "Lives and breathes Vienna. Over 12 years planning tailor-made trips in Austria, Hungary and Slovakia.",
+           # Clemens's bio as sent by Nik. Blank lines split paragraphs.
+           "bio": "Clemens lives and breathes the city of Vienna!\n\n"
+                  "With over 12 years of experience in the travel industry, he tailors every trip to each traveler's unique "
+                  "interests and style. He specializes in Austria, Hungary, and Slovakia.\n\n"
+                  "Everything from multi-destination trips and cultural tours to culinary journeys, winter magic and luxury "
+                  "travel with private drivers and insider access."}
 INES = {"name": "Inês", "initials": "IS", "color": "p4", "region": "Portugal & Andalusia",
         "bio": "Lisbon-born, Alentejo at heart — wine country, cork forests and the Atlantic wild coast.",
         "secret": "Comporta's rice fields at golden hour, then fish on the grill."}
@@ -476,7 +487,7 @@ COUNTRIES = [
       ("The Salzkammergut", "Hallstatt, Wolfgangsee and lakes under the peaks."),
       ("Tyrol", "Innsbruck, alpine huts and summer hiking or winter skiing."),
     ],
-    "experts": [],
+    "experts": [CLEMENS],
     "itinerary": {
       "title": "Vienna to the lakes", "meta": "Example · 7 days · Vienna, Salzburg, Hallstatt",
       "days": [
@@ -641,7 +652,7 @@ COUNTRIES = [
       ("Lake Balaton", "The Tihany peninsula, lakeside villages and the vineyards of the north shore."),
       ("Tokaj", "Volcanic hills, old cellars and the golden Aszú wines."),
     ],
-    "experts": [],
+    "experts": [CLEMENS],
     "itinerary": {
       "title": "Budapest &amp; the Danube Bend", "meta": "Example · 7 days · Budapest, Szentendre, Visegrád, Tokaj",
       "days": [

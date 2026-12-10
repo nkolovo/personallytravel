@@ -211,7 +211,6 @@ def itinerary(c):
     return f'''<section class="sample" id="itinerary">
   <div class="wrap sample-grid">
     <div class="sample-copy reveal">
-      <span class="eyebrow">A peek inside</span>
       <h2 class="h2">This is what <br/><em>“personally planned”</em> <br/>actually looks like</h2>
       <p class="lede">This is your final itinerary. <br/>A complete and detailed plan, <br/>annotated by your travel specialist who created it <br/><strong>for you.</strong> <br/>Everything you need to make <br/>your dream trip come true.</p>
       <a href="#start" class="btn sample-cta-wide">Plan my {esc(c["name"])} trip <span class="arrow">→</span></a>
@@ -307,13 +306,7 @@ def page(c, start, footer):
     intro = "\n".join(f"        <p>{esc(p)}</p>" for p in c["intro"])
     multi = len(c["experts"]) > 1
 
-    start_c = start.replace(
-        "<h2 class=\"h2\">Where's <em>your</em> Europe?</h2>",
-        f"<h2 class=\"h2\">Ready for <em>{esc(c['name'])}</em>?</h2>",
-    ).replace(
-        "A planner who knows the region will reply to you personally",
-        f"A planner who knows {esc(c['name'])} will reply to you personally",
-    )
+    start_c = start
 
     return f'''<!DOCTYPE html>
 <html lang="en">
@@ -350,7 +343,6 @@ def page(c, start, footer):
       <li><a href="../#destinations">Destinations</a></li>
       <li aria-current="page">{esc(c["name"])}</li>
     </ol>
-    <span class="eyebrow">Tailor-made {esc(c["name"])} trips</span>
     <h1{' class="long"' if c.get("h1_long") else ""}>{c["h1"]}</h1>
     <p class="c-hero-sub">{esc(c["lede"])}</p>
     <div class="hero-actions">
@@ -394,7 +386,6 @@ def page(c, start, footer):
 
 <section class="c-more">
   <div class="wrap">
-    <span class="eyebrow">More destinations</span>
     <h2 class="h2">Or combine {esc(c["name"])} <em>with…</em></h2>
     <div class="more-grid">
 {more}
@@ -474,7 +465,6 @@ def credits_page(footer):
 
 <main class="credits">
   <div class="wrap">
-    <span class="eyebrow">Photo credits</span>
     <h1 class="h2">The photographers <em>behind the photos</em></h1>
     <p class="lede">Many of the photos on this site come from Wikimedia Commons, shared under the licences below. Thank you to every photographer.</p>
 {body}
@@ -526,23 +516,12 @@ def homepage_day_photos(s):
 
 
 def card_planners(s):
-    """Show each country's planner on its homepage card: a small photo and name
-    that is always visible, and on hover the planner's photo and one-line bio.
-    Only planners with a photo are shown; the card is left plain otherwise."""
+    """Strip the old planner pill/hover from the homepage country cards (removed Dec 2026,
+    Nik: planners already show on the hero photos, country pages and Our planners)."""
     for c in COUNTRIES:
         pat = re.compile(r'(<a href="' + c["slug"] + r'/" class="poster [^"]*?)( has-planner)?( (?:has-img )?reveal".*?)'
                          r'(?:\n        <!--planner-->.*?<!--/planner-->)?(\n      </a>)', re.S)
-        p = next((e for e in c["experts"] if e.get("photo")), None)
-        block = ""
-        if p:
-            role = f'{c["name"]} specialist'
-            block = f'''
-        <!--planner-->
-        <span class="poster-planner-img" aria-hidden="true"><img src="{esc(p.get("card_photo") or p["photo"])}" alt="" loading="lazy"/></span>
-        <span class="poster-planner"><img src="{esc(face_of(p))}" alt="" loading="lazy"/><span><b>{esc(p["name"])}</b><span class="pp-role"> · your {esc(role)}</span></span></span>
-        <span class="poster-planner-bio">{esc(p.get("card_bio") or p["bio"])}</span>
-        <!--/planner-->'''
-        s, n = pat.subn(lambda m: m.group(1) + (" has-planner" if p else "") + m.group(3) + block + m.group(4), s)
+        s, n = pat.subn(lambda m: m.group(1) + m.group(3) + m.group(4), s)
         if not n:
             print("no homepage card for", c["slug"])
     return s

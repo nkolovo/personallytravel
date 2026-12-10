@@ -190,18 +190,12 @@ def photo_attrs(im, prefix):
     """data-photo on a day panel: site.js swaps the cover photo to it when the day is picked."""
     if not im:
         return ""
-    return (f' data-photo="{esc(photo_src(im, prefix))}" data-alt="{esc(im["alt"])}"'
-            f' data-credit="{esc(photo_credit(im))}"')
-
-
-def photo_credit(im):
-    c = credit(im, short=True)
-    return im["caption"] + (". " + c if c else "")
+    return f' data-photo="{esc(photo_src(im, prefix))}" data-alt="{esc(im["alt"])}"'
 
 
 def doc_cover(im, prefix):
-    return (f'      <div class="doc-cover"><img src="{esc(photo_src(im, prefix))}" alt="{esc(im["alt"])}" loading="lazy"/>'
-            f'<small class="doc-credit">{photo_credit(im)}</small></div>')
+    # Credits for these photos are on the credits page (credits_page), not on the photo.
+    return f'      <div class="doc-cover"><img src="{esc(photo_src(im, prefix))}" alt="{esc(im["alt"])}" loading="lazy"/></div>'
 
 
 def gallery(c):
@@ -499,7 +493,7 @@ def homepage_day_photos(s):
         print("no homepage sample cover")
     for i, im in enumerate(HOMEPAGE_DAY_PHOTOS, 1):
         pat = re.compile(r'(<div class="day[^"]*" role="tabpanel" id="d' + str(i) + r'" aria-labelledby="t' + str(i) + r'")'
-                         r'(?: data-photo="[^"]*" data-alt="[^"]*" data-credit="[^"]*")?')
+                         r'(?: data-photo="[^"]*" data-alt="[^"]*"(?: data-credit="[^"]*")?)?')
         s, n = pat.subn(lambda m: m.group(1) + photo_attrs(im, ""), s)
         if not n:
             print("no homepage sample day", i)

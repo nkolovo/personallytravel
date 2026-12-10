@@ -23,7 +23,6 @@ if (nav) {
 const tabs = [...document.querySelectorAll('.tab')];
 const cover = document.querySelector('.doc-cover');
 const coverImg = cover && cover.querySelector('img');
-const coverCredit = cover && cover.querySelector('.doc-credit');
 let coverToken = 0;
 function showDayPhoto(panel){
   if (!coverImg || !panel.dataset.photo) return;
@@ -37,7 +36,6 @@ function showDayPhoto(panel){
     setTimeout(() => {
       if (token !== coverToken) return;
       coverImg.src = src; coverImg.alt = panel.dataset.alt || '';
-      if (coverCredit) coverCredit.innerHTML = panel.dataset.credit || '';
       cover.classList.remove('swapping');
     }, 220);
   };

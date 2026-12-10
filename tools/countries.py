@@ -93,7 +93,7 @@ COUNTRIES = [
       "Greece is, after all, an extraordinary country. It has given the world democracy, philosophy, theatre, mathematics, the Olympic Games and, perhaps more importantly, the idea that a perfectly respectable afternoon can be spent discussing absolutely nothing over a glass of wine. Its contribution to civilization has been considerable, although the Greeks themselves might argue that the invention of the leisurely lunch was an achievement of equal importance.",
     ],
     "glance": [
-      ("Best time to go", "Late May to June and September to mid-October: warm sea, fewer crowds. July and August are hot and busy."),
+      ("Best time to go", "Greece is amazing all year round for cultural and historical exploration. But for sea and sun fun, mid May to late September are best.\nSeptember and October are great for more laid back and serene getaways."),
       ("Ideal length", "8 to 14 days for Athens plus two or three islands."),
       ("Getting around", "Ferries and short flights between islands, private drivers on land."),
       ("Perfect for", "Honeymoons, families, food lovers and history buffs."),

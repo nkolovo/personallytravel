@@ -326,7 +326,7 @@ def page(c, start, footer):
     hero_abs = img_src(hero, 2000) if "file" in hero else f"{SITE}/{hero['src']}"
     others = [o for o in COUNTRIES if o["slug"] != c["slug"]]
     more = "\n".join(f'      <a href="../{o["slug"]}/">{esc(o["name"])}<span>Explore →</span></a>' for o in others)
-    glance = "\n".join(f"        <div><dt>{esc(k)}</dt><dd>{esc(v)}</dd></div>" for k, v in c["glance"])
+    glance = "\n".join(f"        <div><dt>{esc(k)}</dt><dd>{esc(v).replace(chr(10), "<br>")}</dd></div>" for k, v in c["glance"])
     intro = "\n".join(f"        <p>{esc(p)}</p>" for p in c["intro"])
     multi = len(c["experts"]) > 1
 

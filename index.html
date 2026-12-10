@@ -93,7 +93,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&family=DM+Sans:opsz,wght@9..40,300..700&family=Caveat:wght@500;600&display=swap" rel="stylesheet"/>
-<link rel="stylesheet" href="css/site.css?v=ff779079"/>
+<link rel="stylesheet" href="css/site.css?v=a8d322d6"/>
 </head>
 <body>
 
@@ -145,11 +145,7 @@
         <img class="hero-photo" alt="" aria-hidden="true"/>
       </div>
       <div class="hero-chip"><span class="dot"></span><span id="heroPlace">Oia, Santorini</span></div>
-      <div class="hero-bio" id="heroBio" hidden>
-        <div class="hero-bio-name"><b id="heroBioName"></b><span id="heroBioRole"></span></div>
-        <p id="heroBioText"></p>
-        <a id="heroBioLink" class="hero-bio-link" href="#">Plan with <span></span> →</a>
-      </div>
+      <a class="hero-planner" id="heroPlanner" href="#" hidden><img alt="" src="data:," /><span><b></b> · <span></span></span></a>
     </div>
   </div>
 </header>
@@ -256,44 +252,48 @@
   </div>
 </section>
 
-<!-- PLANNERS (compact: the hero introduces them one by one) -->
+<!-- PLANNERS: one card per planner, full bio. If the list gets long, go back to smaller cards. -->
 <section class="planners slim" id="planners">
   <div class="wrap">
     <div class="planners-head reveal">
       <span class="eyebrow">The people behind your trip</span>
       <h2 class="h2">Meet <em>your</em> local specialists</h2>
     </div>
-    <div class="planner-grid minis">
-      <a href="croatia/" class="planner mini reveal">
+    <div class="planner-grid bigs">
+      <a href="croatia/" class="planner big reveal">
         <div class="portrait"><img src="images/planners/robi.jpg" alt="Robi, Croatia specialist" loading="lazy"/></div>
         <div>
           <h3>Robi</h3>
           <div class="planner-region">Croatia · Dubrovnik &amp; the Dalmatian Coast</div>
-          <p class="planner-bio">Born in Dubrovnik, raised on Pelješac. Licensed guide, skipper and mountain rescuer.</p>
+          <p class="planner-bio">Born in Dubrovnik and raised on Pelješac, Robi turned a childhood love of nature into a career guiding rafting and multi-sport tours after studying law and engineering. With licenses as a tour guide, mountain rescuer, bike guide and skipper, plus experience with companies like REI (Top Guide 2012), he and his wife are our local travel specialists. He treats travellers as friends, and delivers authentic, open-hearted Croatian experiences that support the local economy.</p>
+          <span class="link-arrow">Plan with Robi <span>→</span></span>
         </div>
       </a>
-      <a href="greece/" class="planner mini reveal">
+      <a href="greece/" class="planner big reveal">
         <div class="portrait p1"><span class="initials">C</span></div>
         <div>
           <h3>Chris</h3>
           <div class="planner-region">Greek Islands &amp; Athens</div>
           <p class="planner-bio">Plans every Greece trip personally, from the first call to the last ferry home.</p>
+          <span class="link-arrow">Plan with Chris <span>→</span></span>
         </div>
       </a>
-      <a href="italy/" class="planner mini reveal">
+      <a href="italy/" class="planner big reveal">
         <div class="portrait p2"><span class="initials">MR</span></div>
         <div>
           <h3>Marco</h3>
           <div class="planner-region">Amalfi Coast &amp; Sicily</div>
           <p class="planner-bio">A Neapolitan who knows which lemon grove serves lunch and which boatman to call at dawn.</p>
+          <span class="link-arrow">Plan with Marco <span>→</span></span>
         </div>
       </a>
-      <a href="portugal/" class="planner mini reveal">
+      <a href="portugal/" class="planner big reveal">
         <div class="portrait p4"><span class="initials">IS</span></div>
         <div>
           <h3>Inês</h3>
           <div class="planner-region">Portugal &amp; Andalusia</div>
           <p class="planner-bio">Lisbon-born, Alentejo at heart: wine country, cork forests and the Atlantic wild coast.</p>
+          <span class="link-arrow">Plan with Inês <span>→</span></span>
         </div>
       </a>
     </div>
@@ -577,7 +577,7 @@
 <script>
 // Hero: rotating destination word, with a matching photo for each word.
 // Photos are the country pages' Wikimedia Commons images (credited on /credits/).
-// A slide with a `planner` shows that planner's photo and bio instead of the place photo.
+// A slide with a `planner` also shows that planner's bubble (photo + name) on the photo.
 // To add a planner: put their photo in images/planners/ and add a planner:{...} to their slide.
 const C = 'https://commons.wikimedia.org/wiki/Special:FilePath/';
 const ROBI = {name:'Robi', role:'your Croatia specialist', photo:'images/planners/robi.jpg', link:'croatia/',
@@ -594,12 +594,12 @@ const slides = [
   {word:'Alpine',      place:'Hallstatt, Austria',      src:C+'Hallstatt_-_Gesamtansicht.jpg?width=1920', alt:'The lakeside village of Hallstatt under steep Alpine slopes'},
   {word:'Douro',       place:'The Douro, Porto',        src:C+'Rabelos_en_el_r%C3%ADo_Duero%2C_Vila_Nova_de_Gaia%2C_Portugal%2C_2012-05-09%2C_DD_14.JPG?width=1920', alt:'Traditional rabelo boats on the Douro River in Porto'},
 ];
-const photoOf = sl => sl.planner ? sl.planner.photo : sl.src;
-const altOf = sl => sl.planner ? `${sl.planner.name}, ${sl.planner.role}` : sl.alt;
+const photoOf = sl => sl.src;
+const altOf = sl => sl.alt;
 const rot = document.getElementById('rotWord');
 const place = document.getElementById('heroPlace');
 const visual = document.getElementById('heroVisual');
-const bio = document.getElementById('heroBio');
+const bio = document.getElementById('heroPlanner');
 const layers = [...document.querySelectorAll('.hero-photo')];
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -609,11 +609,10 @@ document.documentElement.style.setProperty('--greece-img', `url("${new URL(slide
 const setBio = p => {
   bio.hidden = !p;
   if (!p) return;
-  document.getElementById('heroBioName').textContent = p.name;
-  document.getElementById('heroBioRole').textContent = p.role;
-  document.getElementById('heroBioText').textContent = p.bio;
-  const a = document.getElementById('heroBioLink');
-  a.href = p.link; a.querySelector('span').textContent = p.name;
+  bio.href = p.link;
+  bio.querySelector('img').src = p.photo;
+  bio.querySelector('b').textContent = p.name;
+  bio.querySelector('b + span').textContent = p.role;
 };
 
 if (!reduced) {
@@ -635,7 +634,6 @@ if (!reduced) {
     bio.classList.add('out');
     const back = layers[1 - front];
     back.src = photoOf(sl); back.alt = altOf(sl); back.removeAttribute('aria-hidden');
-    back.classList.toggle('person', !!sl.planner);
     setTimeout(() => {
       rot.textContent = sl.word;
       place.textContent = sl.place;
@@ -649,14 +647,14 @@ if (!reduced) {
       front = 1 - front;
     }, 600);
   };
-  // Places stay up for 4 seconds; a planner stays up for 7, long enough to read the bio.
+  // Each place stays up for 4 seconds.
   const tick = () => {
     if (!document.hidden && !paused) {
       let next = (cur + 1) % slides.length;
       while (!ready[next] && next !== cur) next = (next + 1) % slides.length;
       if (next !== cur) { cur = next; show(cur); }
     }
-    setTimeout(tick, slides[cur].planner ? 7000 : 4000);
+    setTimeout(tick, 4000);
   };
   setTimeout(tick, 4000);
 }
@@ -687,6 +685,6 @@ if (!reduced) {
   if (!reduced && items.length > 1) setInterval(() => { if (!paused && !document.hidden) go(i + 1); }, 7000);
 })();
 </script>
-<script src="js/site.js?v=ff779079"></script>
+<script src="js/site.js?v=a8d322d6"></script>
 </body>
 </html>

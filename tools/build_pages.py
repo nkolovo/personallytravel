@@ -18,7 +18,7 @@ import urllib.parse
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from countries import COUNTRIES, LICENSES  # noqa: E402
+from countries import COUNTRIES, HOMEPAGE_DAY_PHOTOS, LICENSES  # noqa: E402
 
 SITE = "https://travelpersonally.com"
 BRAND = "Travel Personally"
@@ -59,9 +59,12 @@ def img_src(im, width):
             + urllib.parse.quote(im["file"].replace(" ", "_")) + f"?width={width}")
 
 
-def credit(im):
+def credit(im, short=False):
     if "file" not in im:
         return ""
+    if "author" not in im:
+        return (f'Photo: <a href="{commons_page(im["file"])}" rel="noopener" target="_blank">Wikimedia Commons</a>'
+                + ("" if short else " (photographer and licence on the file page)"))
     lic = im["license"]
     url = LICENSES.get(lic, "")
     lic_html = f'<a href="{url}" rel="license noopener" target="_blank">{esc(lic)}</a>' if url else esc(lic)
@@ -125,6 +128,7 @@ def itinerary(c):
     first = c["experts"][0] if c["experts"] else None
     face = (f'<img src="../{esc(first["photo"])}" alt=""/>' if first and first.get("photo")
             else esc(first["initials"]) if first else "TP")
+    photos = day_photos(c)
     tabs, panels = [], []
     for i, (title, place, stops, note, planb) in enumerate(days, 1):
         on = i == 1
@@ -135,7 +139,7 @@ def itinerary(c):
             extra += f'\n        <div class="planb"><b>Plan B</b><span>{planb}</span></div>'
         if note:
             extra += f'\n        <div class="margin-note"><p>{note}</p><span>— {esc(signer)}</span></div>'
-        panels.append(f'''      <div class="day{" active" if on else ""}" role="tabpanel" id="d{i}" aria-labelledby="t{i}"{"" if on else " hidden"}>
+        panels.append(f'''      <div class="day{" active" if on else ""}" role="tabpanel" id="d{i}" aria-labelledby="t{i}"{photo_attrs(photos[i - 1], "../")}{"" if on else " hidden"}>
         <div class="day-head"><h3>{title}</h3><span class="day-place">{place}</span></div>
         <ol class="timeline">
 {lis}
@@ -155,6 +159,7 @@ def itinerary(c):
       <a href="#start" class="btn">Plan my {esc(c["name"])} trip <span class="arrow">→</span></a>
     </div>
     <div class="doc reveal">
+{doc_cover(photos[0], "../")}
       <div class="doc-top">
         <div>
           <div class="doc-title">{it["title"]}</div>
@@ -169,6 +174,34 @@ def itinerary(c):
     </div>
   </div>
 </section>'''
+
+
+def day_photos(c):
+    """One photo per itinerary day: a number picks from the country's images."""
+    return [c["images"][p] if isinstance(p, int) else p for p in c["itinerary"].get("day_photos", [])] \
+        or [c["images"][0]] * len(c["itinerary"]["days"])
+
+
+def photo_src(im, prefix, width=1200):
+    return img_src(im, width) if "file" in im else prefix + im["src"]
+
+
+def photo_attrs(im, prefix):
+    """data-photo on a day panel: site.js swaps the cover photo to it when the day is picked."""
+    if not im:
+        return ""
+    return (f' data-photo="{esc(photo_src(im, prefix))}" data-alt="{esc(im["alt"])}"'
+            f' data-credit="{esc(photo_credit(im))}"')
+
+
+def photo_credit(im):
+    c = credit(im, short=True)
+    return im["caption"] + (". " + c if c else "")
+
+
+def doc_cover(im, prefix):
+    return (f'      <div class="doc-cover"><img src="{esc(photo_src(im, prefix))}" alt="{esc(im["alt"])}" loading="lazy"/>'
+            f'<small class="doc-credit">{photo_credit(im)}</small></div>')
 
 
 def gallery(c):
@@ -374,9 +407,23 @@ def credits_page(footer):
             f'        <li><strong>{esc(im["caption"])}</strong>'
             f'{" (on the homepage card)" if i == 0 and c["slug"] != "greece" else ""}. {credit(im)}</li>'
             for i, im in enumerate(c["images"]) if "file" in im)
+        extra = [im for im in day_photos(c) if "file" in im and im not in c["images"]]
+        extra = [im for n, im in enumerate(extra) if im not in extra[:n]]
+        if extra:
+            rows += "\n" + "\n".join(
+                f'        <li><strong>{esc(im["caption"])}</strong> (example itinerary). {credit(im)}</li>' for im in extra)
         if rows:
             sections.append(f'''    <section class="credits-country">
       <h2><a href="../{c["slug"]}/">{esc(c["name"])}</a></h2>
+      <ul>
+{rows}
+      </ul>
+    </section>''')
+    home = [im for im in HOMEPAGE_DAY_PHOTOS if im and "file" in im]
+    if home:
+        rows = "\n".join(f'        <li><strong>{esc(im["caption"])}</strong>. {credit(im)}</li>' for im in home)
+        sections.insert(0, f'''    <section class="credits-country">
+      <h2><a href="../#sample">Homepage sample trip</a></h2>
       <ul>
 {rows}
       </ul>
@@ -439,8 +486,24 @@ def card_photos():
         if not n:
             print("no homepage card for", c["slug"])
     s = card_planners(s)
+    s = homepage_day_photos(s)
     open(path, "w", encoding="utf-8").write(s)
     print("updated homepage card photos")
+
+
+def homepage_day_photos(s):
+    """The homepage sample trip: cover photo = day 1, and day panels d1..dN get
+    data-photo so the cover follows the selected day (see HOMEPAGE_DAY_PHOTOS)."""
+    s, n = re.subn(r'      <div class="doc-cover">.*?</div>\n', lambda m: doc_cover(HOMEPAGE_DAY_PHOTOS[0], "") + "\n", s, count=1)
+    if not n:
+        print("no homepage sample cover")
+    for i, im in enumerate(HOMEPAGE_DAY_PHOTOS, 1):
+        pat = re.compile(r'(<div class="day[^"]*" role="tabpanel" id="d' + str(i) + r'" aria-labelledby="t' + str(i) + r'")'
+                         r'(?: data-photo="[^"]*" data-alt="[^"]*" data-credit="[^"]*")?')
+        s, n = pat.subn(lambda m: m.group(1) + photo_attrs(im, ""), s)
+        if not n:
+            print("no homepage sample day", i)
+    return s
 
 
 def card_planners(s):

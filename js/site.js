@@ -17,8 +17,32 @@ if (nav) {
   }));
 }
 
-// Itinerary tabs
+// Itinerary tabs. A day panel with data-photo swaps the photo at the top of the
+// itinerary to that day's highlight (cross-fade); a photo that fails to load
+// leaves the previous one in place.
 const tabs = [...document.querySelectorAll('.tab')];
+const cover = document.querySelector('.doc-cover');
+const coverImg = cover && cover.querySelector('img');
+const coverCredit = cover && cover.querySelector('.doc-credit');
+let coverToken = 0;
+function showDayPhoto(panel){
+  if (!coverImg || !panel.dataset.photo) return;
+  const src = panel.dataset.photo;
+  if (coverImg.getAttribute('src') === src) return;
+  const token = ++coverToken;
+  const next = new Image();
+  next.onload = () => {
+    if (token !== coverToken) return;
+    cover.classList.add('swapping');
+    setTimeout(() => {
+      if (token !== coverToken) return;
+      coverImg.src = src; coverImg.alt = panel.dataset.alt || '';
+      if (coverCredit) coverCredit.innerHTML = panel.dataset.credit || '';
+      cover.classList.remove('swapping');
+    }, 220);
+  };
+  next.src = src;
+}
 function selectTab(tab){
   tabs.forEach(t => {
     const on = t === tab;
@@ -26,7 +50,17 @@ function selectTab(tab){
     t.tabIndex = on ? 0 : -1;
     const panel = document.getElementById(t.getAttribute('aria-controls'));
     panel.hidden = !on; panel.classList.toggle('active', on);
+    if (on) showDayPhoto(panel);
   });
+}
+// Warm the other days' photos once the itinerary scrolls into view.
+if (cover && 'IntersectionObserver' in window) {
+  const io = new IntersectionObserver(es => {
+    if (!es.some(e => e.isIntersecting)) return;
+    io.disconnect();
+    document.querySelectorAll('.day[data-photo]').forEach(p => { new Image().src = p.dataset.photo; });
+  }, {rootMargin: '300px'});
+  io.observe(cover);
 }
 tabs.forEach((t, i) => {
   t.addEventListener('click', () => selectTab(t));

@@ -823,6 +823,21 @@ STORY_PHOTOS = {
                _p("Praia da Marinha.jpg", "Golden cliffs and sea stacks above Praia da Marinha in the Algarve", "Praia da Marinha, the Algarve", "Had01", "Public domain"),
                _p("Pastel de nata.jpg", "A pastel de nata held up on a Lisbon street", "Pastel de nata, Lisbon", "Fitri Penyalai", "CC BY-SA 4.0"),
                "d4", 2, "d1"],
+  "switzerland": [_p("Bern Altstadt.jpg", "The arcaded old town of Bern seen from the Zytglogge clock tower", "Bern's old town from the Zytglogge", "WillYs Fotowerkstatt", "CC BY 3.0"),
+                  0,
+                  _p("Lavaux.jpg", "Terraced Lavaux vineyards above Lake Geneva", "The Lavaux vineyards above Lake Geneva", "Zacharie Grossen", "CC BY-SA 3.0"),
+                  2,
+                  _p("Swiss cheese fondue.JPG", "A pot of Swiss cheese fondue with bread on long forks", "Cheese fondue, Geneva", "Brücke-Osteuropa", "CC0"),
+                  "d3", 1],
+  "belgium": [0, 1, 2,
+              _p("Dinant.jpg", "Dinant's collegiate church beneath the citadel on its cliff above the Meuse", "Dinant and its citadel", "Zinneke", "CC BY-SA 3.0"),
+              _p("Moules-frites.jpg", "A pot of mussels with a cone of fries in Brussels", "Moules-frites, Brussels", "Bloguer", "CC BY-SA 4.0"),
+              "d2"],
+  "hungary": ["d1", 1, 2,
+              _p("Hungarian State Opera.jpg", "The façade of the Hungarian State Opera on Andrássy Avenue", "The Hungarian State Opera, Budapest", "Mmatwiejszyn", "CC BY-SA 4.0"),
+              _p("Gulyásleves.jpg", "A bowl of Hungarian gulyás soup", "Gulyás", "Christo", "CC BY-SA 4.0"),
+              _p("Tihany Abbey Balaton panorama at sunset.jpg", "Tihany Abbey above Lake Balaton at sunset", "Tihany Abbey and Lake Balaton", "Lukke", "CC BY-SA 3.0"),
+              0, "d4"],
 }
 
 # The other countries' stories: text in tools/stories.py, one photo per chapter here

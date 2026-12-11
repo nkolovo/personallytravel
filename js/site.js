@@ -240,3 +240,25 @@ document.querySelectorAll('.reveal').forEach((el, i) => {
   el.style.transitionDelay = (i % 4) * 80 + 'ms';
   io.observe(el);
 });
+
+// Country hero video (build_pages.py hero_media). Loads the portrait crop on tall
+// screens and the 1080p one on wide screens, fades in once it plays, and skips the
+// video for prefers-reduced-motion or Save-Data (the still frame stays).
+const heroVideo = document.querySelector('.c-hero-video');
+if (heroVideo) {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const saveData = navigator.connection && navigator.connection.saveData;
+  if (!reduce && !saveData) {
+    const tall = matchMedia('(max-aspect-ratio: 1/1)').matches;
+    const btn = document.querySelector('.c-hero-pause');
+    heroVideo.src = tall ? heroVideo.dataset.srcPortrait : heroVideo.dataset.src;
+    heroVideo.addEventListener('playing', () => { heroVideo.classList.add('on'); if (btn) btn.hidden = false; }, {once:true});
+    heroVideo.play().catch(() => {});
+    if (btn) btn.addEventListener('click', () => {
+      const pause = !heroVideo.paused;
+      pause ? heroVideo.pause() : heroVideo.play().catch(() => {});
+      btn.classList.toggle('paused', pause);
+      btn.setAttribute('aria-label', (pause ? 'Play' : 'Pause') + ' background video');
+    });
+  }
+}

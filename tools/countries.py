@@ -141,6 +141,9 @@ COUNTRIES = [
     "title": "Italy Tailor-Made Trips: Amalfi, Tuscany & Sicily | Travel Personally",
     "description": "Bespoke Italy itineraries from a local planner: the Amalfi Coast, Tuscany, Sicily and the lakes. See an example trip and start planning yours.",
     "h1": "Italy, <em>con calma</em>",
+    # Hero video (see build_pages.py hero_media): files live in videos/<slug>.mp4,
+    # <slug>-portrait.mp4 (9:16 crop for phones) and matching .jpg first frames.
+    "hero_video": True,
     "lede": "Lemon groves above the sea, long lunches among the vines and the art you came for without the queue. Italy, planned by someone who knows which door to knock on.",
     "intro": [
       "Italy rewards the traveller who slows down. Rush from Rome to Florence to Venice and you see the queues; give each place room and you find the family trattoria, the hill town at dusk and the boat that takes you to a cove no road reaches.",

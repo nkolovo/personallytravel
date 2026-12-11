@@ -18,7 +18,7 @@ import urllib.parse
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from countries import COUNTRIES, HOMEPAGE_DAY_PHOTOS, LICENSES  # noqa: E402
+from countries import COUNTRIES, HOMEPAGE_DAY_PHOTOS, HOMEPAGE_HERO_PHOTOS, LICENSES  # noqa: E402
 
 SITE = "https://travelpersonally.com"
 BRAND = "Travel Personally"
@@ -457,6 +457,15 @@ def credits_page(footer):
         rows = "\n".join(f'        <li><strong>{esc(im["caption"])}</strong>. {credit(im)}</li>' for im in home)
         sections.insert(0, f'''    <section class="credits-country">
       <h2><a href="../#sample">Homepage sample trip</a></h2>
+      <ul>
+{rows}
+      </ul>
+    </section>''')
+    hero = [im for im in HOMEPAGE_HERO_PHOTOS if "file" in im]
+    if hero:
+        rows = "\n".join(f'        <li><strong>{esc(im["caption"])}</strong>. {credit(im)}</li>' for im in hero)
+        sections.insert(0, f'''    <section class="credits-country">
+      <h2><a href="../#top">Homepage photos</a></h2>
       <ul>
 {rows}
       </ul>

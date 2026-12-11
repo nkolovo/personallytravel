@@ -702,6 +702,13 @@ HOMEPAGE_DAY_PHOTOS = [SARAKINIKO, KLEFTIKO, FOLEGANDROS,
                        {"src": "images/beautiful-view-oia-santorini-lit-up-ocean-background.jpg",
                         "alt": "Oia on Santorini lit up at dusk above the sea", "caption": "Oia, Santorini"}]
 
+# Homepage hero photos that aren't used anywhere else on the site (the rest of the hero's
+# rotating photos in index.html are the country pages' photos, already credited there).
+HOMEPAGE_HERO_PHOTOS = [
+    _p("Tram 28 (5833810313).jpg", "A yellow number 28 tram climbing a narrow street in Lisbon",
+       "Tram 28, Lisbon", "Ewan Munro", "CC BY-SA 2.0"),
+]
+
 DAY_PHOTOS = {
   "greece": [ATHENS, SARAKINIKO, KLEFTIKO, 0],
   "italy": [0, _p("Positano Sea.JPG", "Positano's houses stacked up the cliffs, seen from the sea", "Positano from the sea", "JeCCo", "CC BY 4.0"), 2, _p("Fortezza-Montalcino-SI-IT.jpg", "The medieval fortress of Montalcino", "The fortress, Montalcino", "Type17", "CC BY 2.5")],

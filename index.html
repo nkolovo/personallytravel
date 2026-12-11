@@ -143,7 +143,7 @@
     <div class="hero-copy">
       <h1>
         <span aria-hidden="true">Your</span>
-        <span class="rot-line" aria-hidden="true"><span class="rot-word" id="rotWord">Cycladic</span></span>
+        <span class="rot-line" aria-hidden="true"><span class="rot-word" id="rotWord">Greek</span></span>
         <span aria-hidden="true">Journey</span>
         <span class="visually-hidden">Your European journey, personally planned by locals, not by algorithms.</span>
       </h1>
@@ -622,18 +622,26 @@ const CHRIS = {name:'Christos', role:'your Greece specialist', photo:'images/pla
 const CLEMENS = {name:'Clemens', role:'your Austria specialist', photo:'images/planners/clemens-face.jpg', link:'austria/'};
 const CLEMENS_HU = {...CLEMENS, role:'your Hungary specialist', link:'hungary/'};
 const slides = [
-  {word:'Cycladic',    place:'Oia, Santorini',          src:'images/beautiful-view-oia-santorini-lit-up-ocean-background.jpg', alt:'Whitewashed village of Oia, Santorini, glowing at dusk above the Aegean', planner:CHRIS},
-  {word:'Amalfi',      place:'Atrani, Amalfi Coast',    src:C+'Atrani_%28Costiera_Amalfitana%2C_23-8-2011%29.jpg?width=1920', alt:'The village of Atrani tumbling down to the sea on the Amalfi Coast'},
-  {word:'Dalmatian',   place:'Dubrovnik, Croatia',      src:C+'Dubrovnik_centre_fortificat.JPG?width=1920', alt:"Dubrovnik's walled old town and harbour on the Adriatic", planner:ROBI},
-  {word:'Andalusian',  place:'Plaza de España, Seville', src:C+'Plaza_de_Espa%C3%B1a_%28Sevilla%29_-_01.jpg?width=1920', alt:'The curved, tiled Plaza de España in Seville'},
-  {word:'Tuscan',      place:"Val d'Orcia, Tuscany",    src:C+'In_Val_d%27Orcia.jpg?width=1920', alt:"Rolling hills in the Val d'Orcia, Tuscany"},
-  {word:'Cappadocian', place:'Cappadocia, Turkey',      src:C+'Hot_air_balloons_over_Cappadocia_1.jpg?width=1280', alt:'Hot air balloons drifting over the rock formations of Cappadocia'},
-  {word:'Swiss',       place:'The Matterhorn, Zermatt', src:C+'Matterhorn_Riffelsee_2005-06-11.jpg?width=960', alt:'The Matterhorn reflected in the Riffelsee'},
-  {word:'Provençal',   place:'Sénanque Abbey, Provence', src:C+'Abbaye_de_S%C3%A9nanque.jpg?width=1920', alt:'Lavender in bloom in front of Sénanque Abbey in Provence'},
-  {word:'Danube',      place:'The Parliament, Budapest', src:C+'Parliament_Building%2C_Budapest%2C_outside.jpg?width=1920', alt:'The Hungarian Parliament lit up at dusk on the Danube', planner:CLEMENS_HU},
-  {word:'Flemish',     place:'Bruges, Belgium',         src:C+'Bruegge_View_from_Rozenhoedkaai.jpg?width=960', alt:'A Bruges canal with the Belfry tower behind'},
-  {word:'Alpine',      place:'Hallstatt, Austria',      src:C+'Hallstatt_-_Gesamtansicht.jpg?width=1920', alt:'The lakeside village of Hallstatt under steep Alpine slopes', planner:CLEMENS},
-  {word:'Douro',       place:'The Douro, Porto',        src:C+'Rabelos_en_el_r%C3%ADo_Duero%2C_Vila_Nova_de_Gaia%2C_Portugal%2C_2012-05-09%2C_DD_14.JPG?width=1920', alt:'Traditional rabelo boats on the Douro River in Porto'},
+  {word:'Greek',      place:"Oia, Santorini",             src:'images/beautiful-view-oia-santorini-lit-up-ocean-background.jpg', alt:"Whitewashed village of Oia, Santorini, glowing at dusk above the Aegean", planner:CHRIS},
+  {word:'Italian',    place:"The Colosseum, Rome",        src:C+'Colosseum_in_Rome%2C_Italy_-_April_2007.jpg?width=1280', alt:"The Colosseum in Rome under a blue sky"},
+  {word:'Dalmatian',  place:"Dubrovnik, Croatia",         src:C+'Dubrovnik_centre_fortificat.JPG?width=1920', alt:"Dubrovnik's walled old town and harbour on the Adriatic", planner:ROBI},
+  {word:'Spanish',    place:"Sagrada Família, Barcelona", src:C+'Sagrada_Familia_01.jpg?width=1280', alt:"The spires of the Sagrada Família rising over Barcelona"},
+  {word:'Alpine',     place:"Hallstatt, Austria",         src:C+'Hallstatt_-_Gesamtansicht.jpg?width=1920', alt:"The lakeside village of Hallstatt under steep Alpine slopes", planner:CLEMENS},
+  {word:'French',     place:"The Eiffel Tower, Paris",    src:C+'Tour_Eiffel_Wikimedia_Commons.jpg?width=1280', alt:"The Eiffel Tower seen from the Champ de Mars, Paris"},
+  {word:'Aegean',     place:"Sarakiniko, Milos",          src:C+'Sarakiniko_Beach_on_the_island_of_Milos%2C_Greece.jpg?width=1280', alt:"The white volcanic rocks of Sarakiniko beach on Milos above a turquoise sea", planner:CHRIS},
+  {word:'Tuscan',     place:"Val d'Orcia, Tuscany",       src:C+'In_Val_d%27Orcia.jpg?width=1920', alt:"Rolling hills in the Val d'Orcia, Tuscany"},
+  {word:'Croatian',   place:"Hvar, Croatia",              src:C+'Hvar_grad.JPG?width=1280', alt:"Hvar town and its harbour, with the Pakleni islands offshore", planner:ROBI},
+  {word:'Turkish',    place:"Hagia Sophia, Istanbul",     src:C+'Hagia_Sophia_Mars_2013.jpg?width=1280', alt:"Hagia Sophia and its minarets in Istanbul"},
+  {word:'Andalusian', place:"Plaza de España, Seville",   src:C+'Plaza_de_Espa%C3%B1a_%28Sevilla%29_-_01.jpg?width=1920', alt:"The curved, tiled Plaza de España in Seville"},
+  {word:'Austrian',   place:"Schönbrunn Palace, Vienna",  src:C+'Schloss_Sch%C3%B6nbrunn_Wien_2014_%28Zuschnitt_1%29.jpg?width=1920', alt:"The yellow facade of Schönbrunn Palace in Vienna", planner:CLEMENS},
+  {word:'Portuguese', place:"Tram 28, Lisbon",            src:C+'Tram_28_%285833810313%29.jpg?width=1280', alt:"A yellow number 28 tram climbing a narrow street in Lisbon"},
+  {word:'Provençal',  place:"Sénanque Abbey, Provence",   src:C+'Abbaye_de_S%C3%A9nanque.jpg?width=1920', alt:"Lavender in bloom in front of Sénanque Abbey in Provence"},
+  {word:'Hungarian',  place:"The Parliament, Budapest",   src:C+'Parliament_Building%2C_Budapest%2C_outside.jpg?width=1920', alt:"The Hungarian Parliament lit up at dusk on the Danube", planner:CLEMENS_HU},
+  {word:'Timeless',   place:"The Acropolis, Athens",      src:C+'Attica_06-13_Athens_50_View_from_Philopappos_-_Acropolis_Hill.jpg?width=1280', alt:"The Acropolis and the Parthenon seen from Philopappos Hill, Athens", planner:CHRIS},
+  {word:'Cappadocian',place:"Cappadocia, Turkey",         src:C+'Hot_air_balloons_over_Cappadocia_1.jpg?width=1280', alt:"Hot air balloons drifting over the rock formations of Cappadocia"},
+  {word:'Swiss',      place:"The Matterhorn, Zermatt",    src:C+'Matterhorn_Riffelsee_2005-06-11.jpg?width=960', alt:"The Matterhorn reflected in the Riffelsee"},
+  {word:'Douro',      place:"The Douro, Porto",           src:C+'Rabelos_en_el_r%C3%ADo_Duero%2C_Vila_Nova_de_Gaia%2C_Portugal%2C_2012-05-09%2C_DD_14.JPG?width=1920', alt:"Traditional rabelo boats on the Douro River in Porto"},
+  {word:'Belgian',    place:"Bruges, Belgium",            src:C+'Bruegge_View_from_Rozenhoedkaai.jpg?width=960', alt:"A Bruges canal with the Belfry tower behind"},
 ];
 const photoOf = sl => sl.src;
 const altOf = sl => sl.alt;

@@ -311,6 +311,24 @@ def jsonld(c, url, hero):
     return "\n".join(f'<script type="application/ld+json">\n{json.dumps(d, ensure_ascii=False, indent=1)}\n</script>' for d in data)
 
 
+def hero_media(c, hero):
+    """The hero background: a photo, or for a country with "hero_video" a muted looping
+    video. Video files (made with ffmpeg, no audio track):
+      videos/<slug>.mp4           1920x1080, for wide screens
+      videos/<slug>-portrait.mp4  608x1080 centre crop, for portrait phones/tablets
+      videos/<slug>.jpg, videos/<slug>-portrait.jpg  first frames, shown until the video
+        plays and instead of it with JS off or prefers-reduced-motion (site.js)."""
+    if not c.get("hero_video"):
+        return f'<img class="c-hero-img" src="{img_src(hero, 2000)}" alt="{esc(hero["alt"])}" fetchpriority="high"/>'
+    v = f"../videos/{c['slug']}"
+    return (f'<picture><source media="(max-aspect-ratio: 1/1)" srcset="{v}-portrait.jpg"/>'
+            f'<img class="c-hero-img" src="{v}.jpg" alt="" fetchpriority="high"/></picture>\n'
+            f'  <video class="c-hero-video" muted loop playsinline preload="none" aria-hidden="true"'
+            f' data-src="{v}.mp4" data-src-portrait="{v}-portrait.mp4"></video>\n'
+            f'  <button class="c-hero-pause" type="button" aria-label="Pause background video" hidden>'
+            f'<span aria-hidden="true"></span></button>')
+
+
 def hero_title(c):
     """Country name on its own line above the rest of the hero title."""
     h, n = c["h1"], c["name"]
@@ -364,8 +382,8 @@ def page(c, start, footer):
 
 {nav(c['slug'])}
 
-<header class="c-hero" id="top">
-  <img class="c-hero-img" src="{img_src(hero, 2000)}" alt="{esc(hero["alt"])}" fetchpriority="high"/>
+<header class="c-hero{' has-video' if c.get("hero_video") else ''}" id="top">
+  {hero_media(c, hero)}
   <div class="wrap">
     <h1{' class="long"' if c.get("h1_long") else ""}>{hero_title(c)}</h1>
     <div class="hero-actions">
@@ -373,8 +391,7 @@ def page(c, start, footer):
       <a href="#itinerary" class="link-arrow">See an example itinerary <span>↓</span></a>
     </div>{hero_planner(c)}
   </div>
-  <p class="photo-credit">{esc(hero["caption"])}. {credit(hero)}</p>
-</header>
+{'' if c.get("hero_video") else f'  <p class="photo-credit">{esc(hero["caption"])}. {credit(hero)}</p>{chr(10)}'}</header>
 
 <section class="c-intro">
   <div class="wrap c-intro-grid">

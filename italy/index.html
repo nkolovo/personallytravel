@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&family=DM+Sans:opsz,wght@9..40,300..700&family=Caveat:wght@500;600&display=swap" rel="stylesheet"/>
-<link rel="stylesheet" href="../css/site.css?v=f13decae"/>
+<link rel="stylesheet" href="../css/site.css?v=d4f9f514"/>
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -159,8 +159,10 @@
   </div>
 </nav>
 
-<header class="c-hero" id="top">
-  <img class="c-hero-img" src="https://commons.wikimedia.org/wiki/Special:FilePath/Atrani_%28Costiera_Amalfitana%2C_23-8-2011%29.jpg?width=2000" alt="The village of Atrani tumbling down to the sea on the Amalfi Coast" fetchpriority="high"/>
+<header class="c-hero has-video" id="top">
+  <picture><source media="(max-aspect-ratio: 1/1)" srcset="../videos/italy-portrait.jpg"/><img class="c-hero-img" src="../videos/italy.jpg" alt="" fetchpriority="high"/></picture>
+  <video class="c-hero-video" muted loop playsinline preload="none" aria-hidden="true" data-src="../videos/italy.mp4" data-src-portrait="../videos/italy-portrait.mp4"></video>
+  <button class="c-hero-pause" type="button" aria-label="Pause background video" hidden><span aria-hidden="true"></span></button>
   <div class="wrap">
     <h1><span class="c-name">Italy</span><br><em>The Art of Living Beautifully</em></h1>
     <div class="hero-actions">
@@ -168,7 +170,6 @@
       <a href="#itinerary" class="link-arrow">See an example itinerary <span>↓</span></a>
     </div>
   </div>
-  <p class="photo-credit">Atrani, Amalfi Coast. Photo: <a href="https://commons.wikimedia.org/wiki/File:Atrani_%28Costiera_Amalfitana%2C_23-8-2011%29.jpg" rel="noopener" target="_blank">Paolo Costa Baldi / Wikimedia Commons</a>, <a href="https://creativecommons.org/licenses/by/3.0/" rel="license noopener" target="_blank">CC BY 3.0</a></p>
 </header>
 
 <section class="c-intro">
@@ -520,6 +521,6 @@
   </div>
 </footer>
 
-<script src="../js/site.js?v=f13decae"></script>
+<script src="../js/site.js?v=d4f9f514"></script>
 </body>
 </html>
